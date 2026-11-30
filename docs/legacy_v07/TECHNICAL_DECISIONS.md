@@ -1,0 +1,2 @@
+# Quyết định kỹ thuật
+2 slot mang theo thay dual-wield đồng thời, để giữ J/K hợp vũ khí. Kho theo loại, rèn theo loại (không RNG). Chặn vứt món cuối để tránh softlock. Gió/Light/Shadow/Magnet là puzzle-only nạp sẵn để tránh chi phí kỹ năng ngoài tiến trình. Boss dùng hộp gỗ riêng không khóa để tránh phụ thuộc vòng tròn boss -> chest -> key -> box. Save v07 riêng, challenge ghi record riêng. Giữ Built-in và IMGUI, không thêm package để giảm rủi ro upgrade; chưa thể khẳng định hiệu năng. Map layout bảng định sẵn, không phải map thủ công đầy đủ.

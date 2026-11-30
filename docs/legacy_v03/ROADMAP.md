@@ -1,0 +1,2 @@
+# Roadmap v0.3
+P0: Unity compile + all-chamber spawn audit + ten chapter playthrough; fix blockers. P1: Tune controls, level geometry, combat, economy and difficulty using real playtests. P2: richer art, lighting, menus, accessibility, audio mix and level-specific narrative. P3: more enemy patterns, unique elemental interactions, additional chapters, achievement/skin systems. P4: leaderboard/co-op only after stable release. No features after P0 assumed complete.

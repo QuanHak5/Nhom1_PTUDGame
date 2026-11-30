@@ -1,0 +1,433 @@
+name,path,width,height,provenance
+AscHeroIdle0,Assets/Resources/Art/AscHeroIdle0.png,112,112,original articulated pixel hero
+AscHeroIdle1,Assets/Resources/Art/AscHeroIdle1.png,112,112,original articulated pixel hero
+AscHeroIdle2,Assets/Resources/Art/AscHeroIdle2.png,112,112,original articulated pixel hero
+AscHeroIdle3,Assets/Resources/Art/AscHeroIdle3.png,112,112,original articulated pixel hero
+AscHeroIdle4,Assets/Resources/Art/AscHeroIdle4.png,112,112,original articulated pixel hero
+AscHeroIdle5,Assets/Resources/Art/AscHeroIdle5.png,112,112,original articulated pixel hero
+AscHeroIdle6,Assets/Resources/Art/AscHeroIdle6.png,112,112,original articulated pixel hero
+AscHeroIdle7,Assets/Resources/Art/AscHeroIdle7.png,112,112,original articulated pixel hero
+AscHeroRun0,Assets/Resources/Art/AscHeroRun0.png,112,112,original articulated pixel hero
+AscHeroRun1,Assets/Resources/Art/AscHeroRun1.png,112,112,original articulated pixel hero
+AscHeroRun2,Assets/Resources/Art/AscHeroRun2.png,112,112,original articulated pixel hero
+AscHeroRun3,Assets/Resources/Art/AscHeroRun3.png,112,112,original articulated pixel hero
+AscHeroRun4,Assets/Resources/Art/AscHeroRun4.png,112,112,original articulated pixel hero
+AscHeroRun5,Assets/Resources/Art/AscHeroRun5.png,112,112,original articulated pixel hero
+AscHeroRun6,Assets/Resources/Art/AscHeroRun6.png,112,112,original articulated pixel hero
+AscHeroRun7,Assets/Resources/Art/AscHeroRun7.png,112,112,original articulated pixel hero
+AscHeroRun8,Assets/Resources/Art/AscHeroRun8.png,112,112,original articulated pixel hero
+AscHeroRun9,Assets/Resources/Art/AscHeroRun9.png,112,112,original articulated pixel hero
+AscHeroRun10,Assets/Resources/Art/AscHeroRun10.png,112,112,original articulated pixel hero
+AscHeroRun11,Assets/Resources/Art/AscHeroRun11.png,112,112,original articulated pixel hero
+AscHeroJump0,Assets/Resources/Art/AscHeroJump0.png,112,112,original articulated pixel hero
+AscHeroJump1,Assets/Resources/Art/AscHeroJump1.png,112,112,original articulated pixel hero
+AscHeroJump2,Assets/Resources/Art/AscHeroJump2.png,112,112,original articulated pixel hero
+AscHeroJump3,Assets/Resources/Art/AscHeroJump3.png,112,112,original articulated pixel hero
+AscHeroJump4,Assets/Resources/Art/AscHeroJump4.png,112,112,original articulated pixel hero
+AscHeroJump5,Assets/Resources/Art/AscHeroJump5.png,112,112,original articulated pixel hero
+AscHeroFall0,Assets/Resources/Art/AscHeroFall0.png,112,112,original articulated pixel hero
+AscHeroFall1,Assets/Resources/Art/AscHeroFall1.png,112,112,original articulated pixel hero
+AscHeroFall2,Assets/Resources/Art/AscHeroFall2.png,112,112,original articulated pixel hero
+AscHeroFall3,Assets/Resources/Art/AscHeroFall3.png,112,112,original articulated pixel hero
+AscHeroFall4,Assets/Resources/Art/AscHeroFall4.png,112,112,original articulated pixel hero
+AscHeroFall5,Assets/Resources/Art/AscHeroFall5.png,112,112,original articulated pixel hero
+AscHeroLand0,Assets/Resources/Art/AscHeroLand0.png,112,112,original articulated pixel hero
+AscHeroLand1,Assets/Resources/Art/AscHeroLand1.png,112,112,original articulated pixel hero
+AscHeroLand2,Assets/Resources/Art/AscHeroLand2.png,112,112,original articulated pixel hero
+AscHeroLand3,Assets/Resources/Art/AscHeroLand3.png,112,112,original articulated pixel hero
+AscHeroLand4,Assets/Resources/Art/AscHeroLand4.png,112,112,original articulated pixel hero
+AscHeroLand5,Assets/Resources/Art/AscHeroLand5.png,112,112,original articulated pixel hero
+AscHeroDouble0,Assets/Resources/Art/AscHeroDouble0.png,112,112,original articulated pixel hero
+AscHeroDouble1,Assets/Resources/Art/AscHeroDouble1.png,112,112,original articulated pixel hero
+AscHeroDouble2,Assets/Resources/Art/AscHeroDouble2.png,112,112,original articulated pixel hero
+AscHeroDouble3,Assets/Resources/Art/AscHeroDouble3.png,112,112,original articulated pixel hero
+AscHeroDouble4,Assets/Resources/Art/AscHeroDouble4.png,112,112,original articulated pixel hero
+AscHeroDouble5,Assets/Resources/Art/AscHeroDouble5.png,112,112,original articulated pixel hero
+AscHeroDash0,Assets/Resources/Art/AscHeroDash0.png,112,112,original articulated pixel hero
+AscHeroDash1,Assets/Resources/Art/AscHeroDash1.png,112,112,original articulated pixel hero
+AscHeroDash2,Assets/Resources/Art/AscHeroDash2.png,112,112,original articulated pixel hero
+AscHeroDash3,Assets/Resources/Art/AscHeroDash3.png,112,112,original articulated pixel hero
+AscHeroDash4,Assets/Resources/Art/AscHeroDash4.png,112,112,original articulated pixel hero
+AscHeroDash5,Assets/Resources/Art/AscHeroDash5.png,112,112,original articulated pixel hero
+AscHeroDash6,Assets/Resources/Art/AscHeroDash6.png,112,112,original articulated pixel hero
+AscHeroDash7,Assets/Resources/Art/AscHeroDash7.png,112,112,original articulated pixel hero
+AscHeroClimb0,Assets/Resources/Art/AscHeroClimb0.png,112,112,original articulated pixel hero
+AscHeroClimb1,Assets/Resources/Art/AscHeroClimb1.png,112,112,original articulated pixel hero
+AscHeroClimb2,Assets/Resources/Art/AscHeroClimb2.png,112,112,original articulated pixel hero
+AscHeroClimb3,Assets/Resources/Art/AscHeroClimb3.png,112,112,original articulated pixel hero
+AscHeroClimb4,Assets/Resources/Art/AscHeroClimb4.png,112,112,original articulated pixel hero
+AscHeroClimb5,Assets/Resources/Art/AscHeroClimb5.png,112,112,original articulated pixel hero
+AscHeroClimb6,Assets/Resources/Art/AscHeroClimb6.png,112,112,original articulated pixel hero
+AscHeroClimb7,Assets/Resources/Art/AscHeroClimb7.png,112,112,original articulated pixel hero
+AscHeroPush0,Assets/Resources/Art/AscHeroPush0.png,112,112,original articulated pixel hero
+AscHeroPush1,Assets/Resources/Art/AscHeroPush1.png,112,112,original articulated pixel hero
+AscHeroPush2,Assets/Resources/Art/AscHeroPush2.png,112,112,original articulated pixel hero
+AscHeroPush3,Assets/Resources/Art/AscHeroPush3.png,112,112,original articulated pixel hero
+AscHeroPush4,Assets/Resources/Art/AscHeroPush4.png,112,112,original articulated pixel hero
+AscHeroPush5,Assets/Resources/Art/AscHeroPush5.png,112,112,original articulated pixel hero
+AscHeroPush6,Assets/Resources/Art/AscHeroPush6.png,112,112,original articulated pixel hero
+AscHeroPush7,Assets/Resources/Art/AscHeroPush7.png,112,112,original articulated pixel hero
+AscHeroPull0,Assets/Resources/Art/AscHeroPull0.png,112,112,original articulated pixel hero
+AscHeroPull1,Assets/Resources/Art/AscHeroPull1.png,112,112,original articulated pixel hero
+AscHeroPull2,Assets/Resources/Art/AscHeroPull2.png,112,112,original articulated pixel hero
+AscHeroPull3,Assets/Resources/Art/AscHeroPull3.png,112,112,original articulated pixel hero
+AscHeroPull4,Assets/Resources/Art/AscHeroPull4.png,112,112,original articulated pixel hero
+AscHeroPull5,Assets/Resources/Art/AscHeroPull5.png,112,112,original articulated pixel hero
+AscHeroPull6,Assets/Resources/Art/AscHeroPull6.png,112,112,original articulated pixel hero
+AscHeroPull7,Assets/Resources/Art/AscHeroPull7.png,112,112,original articulated pixel hero
+AscHeroLift0,Assets/Resources/Art/AscHeroLift0.png,112,112,original articulated pixel hero
+AscHeroLift1,Assets/Resources/Art/AscHeroLift1.png,112,112,original articulated pixel hero
+AscHeroLift2,Assets/Resources/Art/AscHeroLift2.png,112,112,original articulated pixel hero
+AscHeroLift3,Assets/Resources/Art/AscHeroLift3.png,112,112,original articulated pixel hero
+AscHeroLift4,Assets/Resources/Art/AscHeroLift4.png,112,112,original articulated pixel hero
+AscHeroLift5,Assets/Resources/Art/AscHeroLift5.png,112,112,original articulated pixel hero
+AscHeroCarry0,Assets/Resources/Art/AscHeroCarry0.png,112,112,original articulated pixel hero
+AscHeroCarry1,Assets/Resources/Art/AscHeroCarry1.png,112,112,original articulated pixel hero
+AscHeroCarry2,Assets/Resources/Art/AscHeroCarry2.png,112,112,original articulated pixel hero
+AscHeroCarry3,Assets/Resources/Art/AscHeroCarry3.png,112,112,original articulated pixel hero
+AscHeroCarry4,Assets/Resources/Art/AscHeroCarry4.png,112,112,original articulated pixel hero
+AscHeroCarry5,Assets/Resources/Art/AscHeroCarry5.png,112,112,original articulated pixel hero
+AscHeroCarry6,Assets/Resources/Art/AscHeroCarry6.png,112,112,original articulated pixel hero
+AscHeroCarry7,Assets/Resources/Art/AscHeroCarry7.png,112,112,original articulated pixel hero
+AscHeroPlace0,Assets/Resources/Art/AscHeroPlace0.png,112,112,original articulated pixel hero
+AscHeroPlace1,Assets/Resources/Art/AscHeroPlace1.png,112,112,original articulated pixel hero
+AscHeroPlace2,Assets/Resources/Art/AscHeroPlace2.png,112,112,original articulated pixel hero
+AscHeroPlace3,Assets/Resources/Art/AscHeroPlace3.png,112,112,original articulated pixel hero
+AscHeroPlace4,Assets/Resources/Art/AscHeroPlace4.png,112,112,original articulated pixel hero
+AscHeroPlace5,Assets/Resources/Art/AscHeroPlace5.png,112,112,original articulated pixel hero
+AscHeroHurt0,Assets/Resources/Art/AscHeroHurt0.png,112,112,original articulated pixel hero
+AscHeroHurt1,Assets/Resources/Art/AscHeroHurt1.png,112,112,original articulated pixel hero
+AscHeroHurt2,Assets/Resources/Art/AscHeroHurt2.png,112,112,original articulated pixel hero
+AscHeroHurt3,Assets/Resources/Art/AscHeroHurt3.png,112,112,original articulated pixel hero
+AscHeroHurt4,Assets/Resources/Art/AscHeroHurt4.png,112,112,original articulated pixel hero
+AscHeroHurt5,Assets/Resources/Art/AscHeroHurt5.png,112,112,original articulated pixel hero
+AscHeroDeath0,Assets/Resources/Art/AscHeroDeath0.png,112,112,original articulated pixel hero
+AscHeroDeath1,Assets/Resources/Art/AscHeroDeath1.png,112,112,original articulated pixel hero
+AscHeroDeath2,Assets/Resources/Art/AscHeroDeath2.png,112,112,original articulated pixel hero
+AscHeroDeath3,Assets/Resources/Art/AscHeroDeath3.png,112,112,original articulated pixel hero
+AscHeroDeath4,Assets/Resources/Art/AscHeroDeath4.png,112,112,original articulated pixel hero
+AscHeroDeath5,Assets/Resources/Art/AscHeroDeath5.png,112,112,original articulated pixel hero
+AscHeroDeath6,Assets/Resources/Art/AscHeroDeath6.png,112,112,original articulated pixel hero
+AscHeroDeath7,Assets/Resources/Art/AscHeroDeath7.png,112,112,original articulated pixel hero
+AscHeroDeath8,Assets/Resources/Art/AscHeroDeath8.png,112,112,original articulated pixel hero
+AscHeroDeath9,Assets/Resources/Art/AscHeroDeath9.png,112,112,original articulated pixel hero
+AscHeroVictory0,Assets/Resources/Art/AscHeroVictory0.png,112,112,original articulated pixel hero
+AscHeroVictory1,Assets/Resources/Art/AscHeroVictory1.png,112,112,original articulated pixel hero
+AscHeroVictory2,Assets/Resources/Art/AscHeroVictory2.png,112,112,original articulated pixel hero
+AscHeroVictory3,Assets/Resources/Art/AscHeroVictory3.png,112,112,original articulated pixel hero
+AscHeroVictory4,Assets/Resources/Art/AscHeroVictory4.png,112,112,original articulated pixel hero
+AscHeroVictory5,Assets/Resources/Art/AscHeroVictory5.png,112,112,original articulated pixel hero
+AscHeroVictory6,Assets/Resources/Art/AscHeroVictory6.png,112,112,original articulated pixel hero
+AscHeroVictory7,Assets/Resources/Art/AscHeroVictory7.png,112,112,original articulated pixel hero
+AscHeroVictory8,Assets/Resources/Art/AscHeroVictory8.png,112,112,original articulated pixel hero
+AscHeroVictory9,Assets/Resources/Art/AscHeroVictory9.png,112,112,original articulated pixel hero
+AscHeroCharge0,Assets/Resources/Art/AscHeroCharge0.png,112,112,original articulated pixel hero
+AscHeroCharge1,Assets/Resources/Art/AscHeroCharge1.png,112,112,original articulated pixel hero
+AscHeroCharge2,Assets/Resources/Art/AscHeroCharge2.png,112,112,original articulated pixel hero
+AscHeroCharge3,Assets/Resources/Art/AscHeroCharge3.png,112,112,original articulated pixel hero
+AscHeroCharge4,Assets/Resources/Art/AscHeroCharge4.png,112,112,original articulated pixel hero
+AscHeroCharge5,Assets/Resources/Art/AscHeroCharge5.png,112,112,original articulated pixel hero
+AscHeroCast0,Assets/Resources/Art/AscHeroCast0.png,112,112,original articulated pixel hero
+AscHeroCast1,Assets/Resources/Art/AscHeroCast1.png,112,112,original articulated pixel hero
+AscHeroCast2,Assets/Resources/Art/AscHeroCast2.png,112,112,original articulated pixel hero
+AscHeroCast3,Assets/Resources/Art/AscHeroCast3.png,112,112,original articulated pixel hero
+AscHeroCast4,Assets/Resources/Art/AscHeroCast4.png,112,112,original articulated pixel hero
+AscHeroCast5,Assets/Resources/Art/AscHeroCast5.png,112,112,original articulated pixel hero
+AscHeroSwordAttack0,Assets/Resources/Art/AscHeroSwordAttack0.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSwordAttack1,Assets/Resources/Art/AscHeroSwordAttack1.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSwordAttack2,Assets/Resources/Art/AscHeroSwordAttack2.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSwordAttack3,Assets/Resources/Art/AscHeroSwordAttack3.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSwordAttack4,Assets/Resources/Art/AscHeroSwordAttack4.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSwordAttack5,Assets/Resources/Art/AscHeroSwordAttack5.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSwordSpecial0,Assets/Resources/Art/AscHeroSwordSpecial0.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSwordSpecial1,Assets/Resources/Art/AscHeroSwordSpecial1.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSwordSpecial2,Assets/Resources/Art/AscHeroSwordSpecial2.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSwordSpecial3,Assets/Resources/Art/AscHeroSwordSpecial3.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSwordSpecial4,Assets/Resources/Art/AscHeroSwordSpecial4.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSwordSpecial5,Assets/Resources/Art/AscHeroSwordSpecial5.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroStaffAttack0,Assets/Resources/Art/AscHeroStaffAttack0.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroStaffAttack1,Assets/Resources/Art/AscHeroStaffAttack1.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroStaffAttack2,Assets/Resources/Art/AscHeroStaffAttack2.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroStaffAttack3,Assets/Resources/Art/AscHeroStaffAttack3.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroStaffAttack4,Assets/Resources/Art/AscHeroStaffAttack4.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroStaffAttack5,Assets/Resources/Art/AscHeroStaffAttack5.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroStaffSpecial0,Assets/Resources/Art/AscHeroStaffSpecial0.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroStaffSpecial1,Assets/Resources/Art/AscHeroStaffSpecial1.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroStaffSpecial2,Assets/Resources/Art/AscHeroStaffSpecial2.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroStaffSpecial3,Assets/Resources/Art/AscHeroStaffSpecial3.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroStaffSpecial4,Assets/Resources/Art/AscHeroStaffSpecial4.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroStaffSpecial5,Assets/Resources/Art/AscHeroStaffSpecial5.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroBowAttack0,Assets/Resources/Art/AscHeroBowAttack0.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroBowAttack1,Assets/Resources/Art/AscHeroBowAttack1.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroBowAttack2,Assets/Resources/Art/AscHeroBowAttack2.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroBowAttack3,Assets/Resources/Art/AscHeroBowAttack3.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroBowAttack4,Assets/Resources/Art/AscHeroBowAttack4.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroBowAttack5,Assets/Resources/Art/AscHeroBowAttack5.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroBowSpecial0,Assets/Resources/Art/AscHeroBowSpecial0.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroBowSpecial1,Assets/Resources/Art/AscHeroBowSpecial1.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroBowSpecial2,Assets/Resources/Art/AscHeroBowSpecial2.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroBowSpecial3,Assets/Resources/Art/AscHeroBowSpecial3.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroBowSpecial4,Assets/Resources/Art/AscHeroBowSpecial4.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroBowSpecial5,Assets/Resources/Art/AscHeroBowSpecial5.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSpearAttack0,Assets/Resources/Art/AscHeroSpearAttack0.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSpearAttack1,Assets/Resources/Art/AscHeroSpearAttack1.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSpearAttack2,Assets/Resources/Art/AscHeroSpearAttack2.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSpearAttack3,Assets/Resources/Art/AscHeroSpearAttack3.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSpearAttack4,Assets/Resources/Art/AscHeroSpearAttack4.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSpearAttack5,Assets/Resources/Art/AscHeroSpearAttack5.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSpearSpecial0,Assets/Resources/Art/AscHeroSpearSpecial0.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSpearSpecial1,Assets/Resources/Art/AscHeroSpearSpecial1.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSpearSpecial2,Assets/Resources/Art/AscHeroSpearSpecial2.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSpearSpecial3,Assets/Resources/Art/AscHeroSpearSpecial3.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSpearSpecial4,Assets/Resources/Art/AscHeroSpearSpecial4.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSpearSpecial5,Assets/Resources/Art/AscHeroSpearSpecial5.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSaberAttack0,Assets/Resources/Art/AscHeroSaberAttack0.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSaberAttack1,Assets/Resources/Art/AscHeroSaberAttack1.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSaberAttack2,Assets/Resources/Art/AscHeroSaberAttack2.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSaberAttack3,Assets/Resources/Art/AscHeroSaberAttack3.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSaberAttack4,Assets/Resources/Art/AscHeroSaberAttack4.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSaberAttack5,Assets/Resources/Art/AscHeroSaberAttack5.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSaberSpecial0,Assets/Resources/Art/AscHeroSaberSpecial0.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSaberSpecial1,Assets/Resources/Art/AscHeroSaberSpecial1.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSaberSpecial2,Assets/Resources/Art/AscHeroSaberSpecial2.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSaberSpecial3,Assets/Resources/Art/AscHeroSaberSpecial3.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSaberSpecial4,Assets/Resources/Art/AscHeroSaberSpecial4.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroSaberSpecial5,Assets/Resources/Art/AscHeroSaberSpecial5.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroAxeAttack0,Assets/Resources/Art/AscHeroAxeAttack0.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroAxeAttack1,Assets/Resources/Art/AscHeroAxeAttack1.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroAxeAttack2,Assets/Resources/Art/AscHeroAxeAttack2.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroAxeAttack3,Assets/Resources/Art/AscHeroAxeAttack3.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroAxeAttack4,Assets/Resources/Art/AscHeroAxeAttack4.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroAxeAttack5,Assets/Resources/Art/AscHeroAxeAttack5.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroAxeSpecial0,Assets/Resources/Art/AscHeroAxeSpecial0.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroAxeSpecial1,Assets/Resources/Art/AscHeroAxeSpecial1.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroAxeSpecial2,Assets/Resources/Art/AscHeroAxeSpecial2.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroAxeSpecial3,Assets/Resources/Art/AscHeroAxeSpecial3.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroAxeSpecial4,Assets/Resources/Art/AscHeroAxeSpecial4.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscHeroAxeSpecial5,Assets/Resources/Art/AscHeroAxeSpecial5.png,112,112,"weapon-free combat pose, rig-driven arm"
+AscUpperArm,Assets/Resources/Art/AscUpperArm.png,32,20,rig armor plate
+AscForearm,Assets/Resources/Art/AscForearm.png,32,20,rig armor plate
+AscHand,Assets/Resources/Art/AscHand.png,32,20,rig armor plate
+AscGripBow,Assets/Resources/Art/AscGripBow.png,192,192,"keyed bow limbs, string separately animated"
+V12Portrait,Assets/Resources/Art/V12Portrait.png,96,96,new portrait crop
+AscArrowFlame0,Assets/Resources/Art/AscArrowFlame0.png,112,48,original elemental projectile frame
+AscArrowFlame1,Assets/Resources/Art/AscArrowFlame1.png,112,48,original elemental projectile frame
+AscArrowFlame2,Assets/Resources/Art/AscArrowFlame2.png,112,48,original elemental projectile frame
+AscArrowFlame3,Assets/Resources/Art/AscArrowFlame3.png,112,48,original elemental projectile frame
+AscOrbFlame0,Assets/Resources/Art/AscOrbFlame0.png,96,96,original elemental projectile frame
+AscOrbFlame1,Assets/Resources/Art/AscOrbFlame1.png,96,96,original elemental projectile frame
+AscOrbFlame2,Assets/Resources/Art/AscOrbFlame2.png,96,96,original elemental projectile frame
+AscOrbFlame3,Assets/Resources/Art/AscOrbFlame3.png,96,96,original elemental projectile frame
+AscWaveFlame0,Assets/Resources/Art/AscWaveFlame0.png,96,96,original elemental projectile frame
+AscWaveFlame1,Assets/Resources/Art/AscWaveFlame1.png,96,96,original elemental projectile frame
+AscWaveFlame2,Assets/Resources/Art/AscWaveFlame2.png,96,96,original elemental projectile frame
+AscWaveFlame3,Assets/Resources/Art/AscWaveFlame3.png,96,96,original elemental projectile frame
+AscArrowFrost0,Assets/Resources/Art/AscArrowFrost0.png,112,48,original elemental projectile frame
+AscArrowFrost1,Assets/Resources/Art/AscArrowFrost1.png,112,48,original elemental projectile frame
+AscArrowFrost2,Assets/Resources/Art/AscArrowFrost2.png,112,48,original elemental projectile frame
+AscArrowFrost3,Assets/Resources/Art/AscArrowFrost3.png,112,48,original elemental projectile frame
+AscOrbFrost0,Assets/Resources/Art/AscOrbFrost0.png,96,96,original elemental projectile frame
+AscOrbFrost1,Assets/Resources/Art/AscOrbFrost1.png,96,96,original elemental projectile frame
+AscOrbFrost2,Assets/Resources/Art/AscOrbFrost2.png,96,96,original elemental projectile frame
+AscOrbFrost3,Assets/Resources/Art/AscOrbFrost3.png,96,96,original elemental projectile frame
+AscWaveFrost0,Assets/Resources/Art/AscWaveFrost0.png,96,96,original elemental projectile frame
+AscWaveFrost1,Assets/Resources/Art/AscWaveFrost1.png,96,96,original elemental projectile frame
+AscWaveFrost2,Assets/Resources/Art/AscWaveFrost2.png,96,96,original elemental projectile frame
+AscWaveFrost3,Assets/Resources/Art/AscWaveFrost3.png,96,96,original elemental projectile frame
+AscArrowStorm0,Assets/Resources/Art/AscArrowStorm0.png,112,48,original elemental projectile frame
+AscArrowStorm1,Assets/Resources/Art/AscArrowStorm1.png,112,48,original elemental projectile frame
+AscArrowStorm2,Assets/Resources/Art/AscArrowStorm2.png,112,48,original elemental projectile frame
+AscArrowStorm3,Assets/Resources/Art/AscArrowStorm3.png,112,48,original elemental projectile frame
+AscOrbStorm0,Assets/Resources/Art/AscOrbStorm0.png,96,96,original elemental projectile frame
+AscOrbStorm1,Assets/Resources/Art/AscOrbStorm1.png,96,96,original elemental projectile frame
+AscOrbStorm2,Assets/Resources/Art/AscOrbStorm2.png,96,96,original elemental projectile frame
+AscOrbStorm3,Assets/Resources/Art/AscOrbStorm3.png,96,96,original elemental projectile frame
+AscWaveStorm0,Assets/Resources/Art/AscWaveStorm0.png,96,96,original elemental projectile frame
+AscWaveStorm1,Assets/Resources/Art/AscWaveStorm1.png,96,96,original elemental projectile frame
+AscWaveStorm2,Assets/Resources/Art/AscWaveStorm2.png,96,96,original elemental projectile frame
+AscWaveStorm3,Assets/Resources/Art/AscWaveStorm3.png,96,96,original elemental projectile frame
+AscArrowArcane0,Assets/Resources/Art/AscArrowArcane0.png,112,48,original elemental projectile frame
+AscArrowArcane1,Assets/Resources/Art/AscArrowArcane1.png,112,48,original elemental projectile frame
+AscArrowArcane2,Assets/Resources/Art/AscArrowArcane2.png,112,48,original elemental projectile frame
+AscArrowArcane3,Assets/Resources/Art/AscArrowArcane3.png,112,48,original elemental projectile frame
+AscOrbArcane0,Assets/Resources/Art/AscOrbArcane0.png,96,96,original elemental projectile frame
+AscOrbArcane1,Assets/Resources/Art/AscOrbArcane1.png,96,96,original elemental projectile frame
+AscOrbArcane2,Assets/Resources/Art/AscOrbArcane2.png,96,96,original elemental projectile frame
+AscOrbArcane3,Assets/Resources/Art/AscOrbArcane3.png,96,96,original elemental projectile frame
+AscWaveArcane0,Assets/Resources/Art/AscWaveArcane0.png,96,96,original elemental projectile frame
+AscWaveArcane1,Assets/Resources/Art/AscWaveArcane1.png,96,96,original elemental projectile frame
+AscWaveArcane2,Assets/Resources/Art/AscWaveArcane2.png,96,96,original elemental projectile frame
+AscWaveArcane3,Assets/Resources/Art/AscWaveArcane3.png,96,96,original elemental projectile frame
+V08BossFire0,Assets/Resources/Art/V08BossFire0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossFire1,Assets/Resources/Art/V08BossFire1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossFire2,Assets/Resources/Art/V08BossFire2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossFire3,Assets/Resources/Art/V08BossFire3.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossFireWind,Assets/Resources/Art/V08BossFireWind.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossFireHurt,Assets/Resources/Art/V08BossFireHurt.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossFireAttack0,Assets/Resources/Art/V08BossFireAttack0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossFireAttack1,Assets/Resources/Art/V08BossFireAttack1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossFireAttack2,Assets/Resources/Art/V08BossFireAttack2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossFireDeath0,Assets/Resources/Art/V08BossFireDeath0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossFireDeath1,Assets/Resources/Art/V08BossFireDeath1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossFireDeath2,Assets/Resources/Art/V08BossFireDeath2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossFireDeath3,Assets/Resources/Art/V08BossFireDeath3.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIce0,Assets/Resources/Art/V08BossIce0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIce1,Assets/Resources/Art/V08BossIce1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIce2,Assets/Resources/Art/V08BossIce2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIce3,Assets/Resources/Art/V08BossIce3.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIceWind,Assets/Resources/Art/V08BossIceWind.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIceHurt,Assets/Resources/Art/V08BossIceHurt.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIceAttack0,Assets/Resources/Art/V08BossIceAttack0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIceAttack1,Assets/Resources/Art/V08BossIceAttack1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIceAttack2,Assets/Resources/Art/V08BossIceAttack2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIceDeath0,Assets/Resources/Art/V08BossIceDeath0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIceDeath1,Assets/Resources/Art/V08BossIceDeath1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIceDeath2,Assets/Resources/Art/V08BossIceDeath2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossIceDeath3,Assets/Resources/Art/V08BossIceDeath3.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadow0,Assets/Resources/Art/V08BossShadow0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadow1,Assets/Resources/Art/V08BossShadow1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadow2,Assets/Resources/Art/V08BossShadow2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadow3,Assets/Resources/Art/V08BossShadow3.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadowWind,Assets/Resources/Art/V08BossShadowWind.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadowHurt,Assets/Resources/Art/V08BossShadowHurt.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadowAttack0,Assets/Resources/Art/V08BossShadowAttack0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadowAttack1,Assets/Resources/Art/V08BossShadowAttack1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadowAttack2,Assets/Resources/Art/V08BossShadowAttack2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadowDeath0,Assets/Resources/Art/V08BossShadowDeath0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadowDeath1,Assets/Resources/Art/V08BossShadowDeath1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadowDeath2,Assets/Resources/Art/V08BossShadowDeath2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossShadowDeath3,Assets/Resources/Art/V08BossShadowDeath3.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStorm0,Assets/Resources/Art/V08BossStorm0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStorm1,Assets/Resources/Art/V08BossStorm1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStorm2,Assets/Resources/Art/V08BossStorm2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStorm3,Assets/Resources/Art/V08BossStorm3.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStormWind,Assets/Resources/Art/V08BossStormWind.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStormHurt,Assets/Resources/Art/V08BossStormHurt.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStormAttack0,Assets/Resources/Art/V08BossStormAttack0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStormAttack1,Assets/Resources/Art/V08BossStormAttack1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStormAttack2,Assets/Resources/Art/V08BossStormAttack2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStormDeath0,Assets/Resources/Art/V08BossStormDeath0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStormDeath1,Assets/Resources/Art/V08BossStormDeath1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStormDeath2,Assets/Resources/Art/V08BossStormDeath2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossStormDeath3,Assets/Resources/Art/V08BossStormDeath3.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyal0,Assets/Resources/Art/V08BossRoyal0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyal1,Assets/Resources/Art/V08BossRoyal1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyal2,Assets/Resources/Art/V08BossRoyal2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyal3,Assets/Resources/Art/V08BossRoyal3.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyalWind,Assets/Resources/Art/V08BossRoyalWind.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyalHurt,Assets/Resources/Art/V08BossRoyalHurt.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyalAttack0,Assets/Resources/Art/V08BossRoyalAttack0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyalAttack1,Assets/Resources/Art/V08BossRoyalAttack1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyalAttack2,Assets/Resources/Art/V08BossRoyalAttack2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyalDeath0,Assets/Resources/Art/V08BossRoyalDeath0.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyalDeath1,Assets/Resources/Art/V08BossRoyalDeath1.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyalDeath2,Assets/Resources/Art/V08BossRoyalDeath2.png,144,144,"original boss silhouette, animation and pixel bevels"
+V08BossRoyalDeath3,Assets/Resources/Art/V08BossRoyalDeath3.png,144,144,"original boss silhouette, animation and pixel bevels"
+DFoeSlimeDeath0,Assets/Resources/Art/DFoeSlimeDeath0.png,96,96,new monster defeat dissolve
+DFoeSlimeDeath1,Assets/Resources/Art/DFoeSlimeDeath1.png,96,96,new monster defeat dissolve
+DFoeSlimeDeath2,Assets/Resources/Art/DFoeSlimeDeath2.png,96,96,new monster defeat dissolve
+DFoeSlimeDeath3,Assets/Resources/Art/DFoeSlimeDeath3.png,96,96,new monster defeat dissolve
+DFoeSkeletonDeath0,Assets/Resources/Art/DFoeSkeletonDeath0.png,96,96,new monster defeat dissolve
+DFoeSkeletonDeath1,Assets/Resources/Art/DFoeSkeletonDeath1.png,96,96,new monster defeat dissolve
+DFoeSkeletonDeath2,Assets/Resources/Art/DFoeSkeletonDeath2.png,96,96,new monster defeat dissolve
+DFoeSkeletonDeath3,Assets/Resources/Art/DFoeSkeletonDeath3.png,96,96,new monster defeat dissolve
+DFoeBatDeath0,Assets/Resources/Art/DFoeBatDeath0.png,96,96,new monster defeat dissolve
+DFoeBatDeath1,Assets/Resources/Art/DFoeBatDeath1.png,96,96,new monster defeat dissolve
+DFoeBatDeath2,Assets/Resources/Art/DFoeBatDeath2.png,96,96,new monster defeat dissolve
+DFoeBatDeath3,Assets/Resources/Art/DFoeBatDeath3.png,96,96,new monster defeat dissolve
+DFoeMageDeath0,Assets/Resources/Art/DFoeMageDeath0.png,96,96,new monster defeat dissolve
+DFoeMageDeath1,Assets/Resources/Art/DFoeMageDeath1.png,96,96,new monster defeat dissolve
+DFoeMageDeath2,Assets/Resources/Art/DFoeMageDeath2.png,96,96,new monster defeat dissolve
+DFoeMageDeath3,Assets/Resources/Art/DFoeMageDeath3.png,96,96,new monster defeat dissolve
+DFoeArcherDeath0,Assets/Resources/Art/DFoeArcherDeath0.png,96,96,new monster defeat dissolve
+DFoeArcherDeath1,Assets/Resources/Art/DFoeArcherDeath1.png,96,96,new monster defeat dissolve
+DFoeArcherDeath2,Assets/Resources/Art/DFoeArcherDeath2.png,96,96,new monster defeat dissolve
+DFoeArcherDeath3,Assets/Resources/Art/DFoeArcherDeath3.png,96,96,new monster defeat dissolve
+DFoeShieldDeath0,Assets/Resources/Art/DFoeShieldDeath0.png,96,96,new monster defeat dissolve
+DFoeShieldDeath1,Assets/Resources/Art/DFoeShieldDeath1.png,96,96,new monster defeat dissolve
+DFoeShieldDeath2,Assets/Resources/Art/DFoeShieldDeath2.png,96,96,new monster defeat dissolve
+DFoeShieldDeath3,Assets/Resources/Art/DFoeShieldDeath3.png,96,96,new monster defeat dissolve
+AscFoeSlime0,Assets/Resources/Art/AscFoeSlime0.png,96,96,existing monster art with new state motion
+AscFoeSlime1,Assets/Resources/Art/AscFoeSlime1.png,96,96,existing monster art with new state motion
+AscFoeSlime2,Assets/Resources/Art/AscFoeSlime2.png,96,96,existing monster art with new state motion
+AscFoeSlime3,Assets/Resources/Art/AscFoeSlime3.png,96,96,existing monster art with new state motion
+AscFoeSlimeWind,Assets/Resources/Art/AscFoeSlimeWind.png,96,96,existing monster art with new state motion
+AscFoeSlimeHurt,Assets/Resources/Art/AscFoeSlimeHurt.png,96,96,existing monster art with new state motion
+AscFoeSlimeAttack0,Assets/Resources/Art/AscFoeSlimeAttack0.png,96,96,existing monster art with new state motion
+AscFoeSlimeAttack1,Assets/Resources/Art/AscFoeSlimeAttack1.png,96,96,existing monster art with new state motion
+AscFoeSlimeAttack2,Assets/Resources/Art/AscFoeSlimeAttack2.png,96,96,existing monster art with new state motion
+AscFoeSkeleton0,Assets/Resources/Art/AscFoeSkeleton0.png,96,96,existing monster art with new state motion
+AscFoeSkeleton1,Assets/Resources/Art/AscFoeSkeleton1.png,96,96,existing monster art with new state motion
+AscFoeSkeleton2,Assets/Resources/Art/AscFoeSkeleton2.png,96,96,existing monster art with new state motion
+AscFoeSkeleton3,Assets/Resources/Art/AscFoeSkeleton3.png,96,96,existing monster art with new state motion
+AscFoeSkeletonWind,Assets/Resources/Art/AscFoeSkeletonWind.png,96,96,existing monster art with new state motion
+AscFoeSkeletonHurt,Assets/Resources/Art/AscFoeSkeletonHurt.png,96,96,existing monster art with new state motion
+AscFoeSkeletonAttack0,Assets/Resources/Art/AscFoeSkeletonAttack0.png,96,96,existing monster art with new state motion
+AscFoeSkeletonAttack1,Assets/Resources/Art/AscFoeSkeletonAttack1.png,96,96,existing monster art with new state motion
+AscFoeSkeletonAttack2,Assets/Resources/Art/AscFoeSkeletonAttack2.png,96,96,existing monster art with new state motion
+AscFoeBat0,Assets/Resources/Art/AscFoeBat0.png,96,96,existing monster art with new state motion
+AscFoeBat1,Assets/Resources/Art/AscFoeBat1.png,96,96,existing monster art with new state motion
+AscFoeBat2,Assets/Resources/Art/AscFoeBat2.png,96,96,existing monster art with new state motion
+AscFoeBat3,Assets/Resources/Art/AscFoeBat3.png,96,96,existing monster art with new state motion
+AscFoeBatWind,Assets/Resources/Art/AscFoeBatWind.png,96,96,existing monster art with new state motion
+AscFoeBatHurt,Assets/Resources/Art/AscFoeBatHurt.png,96,96,existing monster art with new state motion
+AscFoeBatAttack0,Assets/Resources/Art/AscFoeBatAttack0.png,96,96,existing monster art with new state motion
+AscFoeBatAttack1,Assets/Resources/Art/AscFoeBatAttack1.png,96,96,existing monster art with new state motion
+AscFoeBatAttack2,Assets/Resources/Art/AscFoeBatAttack2.png,96,96,existing monster art with new state motion
+AscFoeMage0,Assets/Resources/Art/AscFoeMage0.png,96,96,existing monster art with new state motion
+AscFoeMage1,Assets/Resources/Art/AscFoeMage1.png,96,96,existing monster art with new state motion
+AscFoeMage2,Assets/Resources/Art/AscFoeMage2.png,96,96,existing monster art with new state motion
+AscFoeMage3,Assets/Resources/Art/AscFoeMage3.png,96,96,existing monster art with new state motion
+AscFoeMageWind,Assets/Resources/Art/AscFoeMageWind.png,96,96,existing monster art with new state motion
+AscFoeMageHurt,Assets/Resources/Art/AscFoeMageHurt.png,96,96,existing monster art with new state motion
+AscFoeMageAttack0,Assets/Resources/Art/AscFoeMageAttack0.png,96,96,existing monster art with new state motion
+AscFoeMageAttack1,Assets/Resources/Art/AscFoeMageAttack1.png,96,96,existing monster art with new state motion
+AscFoeMageAttack2,Assets/Resources/Art/AscFoeMageAttack2.png,96,96,existing monster art with new state motion
+AscFoeArcher0,Assets/Resources/Art/AscFoeArcher0.png,96,96,existing monster art with new state motion
+AscFoeArcher1,Assets/Resources/Art/AscFoeArcher1.png,96,96,existing monster art with new state motion
+AscFoeArcher2,Assets/Resources/Art/AscFoeArcher2.png,96,96,existing monster art with new state motion
+AscFoeArcher3,Assets/Resources/Art/AscFoeArcher3.png,96,96,existing monster art with new state motion
+AscFoeArcherWind,Assets/Resources/Art/AscFoeArcherWind.png,96,96,existing monster art with new state motion
+AscFoeArcherHurt,Assets/Resources/Art/AscFoeArcherHurt.png,96,96,existing monster art with new state motion
+AscFoeArcherAttack0,Assets/Resources/Art/AscFoeArcherAttack0.png,96,96,existing monster art with new state motion
+AscFoeArcherAttack1,Assets/Resources/Art/AscFoeArcherAttack1.png,96,96,existing monster art with new state motion
+AscFoeArcherAttack2,Assets/Resources/Art/AscFoeArcherAttack2.png,96,96,existing monster art with new state motion
+AscFoeShield0,Assets/Resources/Art/AscFoeShield0.png,96,96,existing monster art with new state motion
+AscFoeShield1,Assets/Resources/Art/AscFoeShield1.png,96,96,existing monster art with new state motion
+AscFoeShield2,Assets/Resources/Art/AscFoeShield2.png,96,96,existing monster art with new state motion
+AscFoeShield3,Assets/Resources/Art/AscFoeShield3.png,96,96,existing monster art with new state motion
+AscFoeShieldWind,Assets/Resources/Art/AscFoeShieldWind.png,96,96,existing monster art with new state motion
+AscFoeShieldHurt,Assets/Resources/Art/AscFoeShieldHurt.png,96,96,existing monster art with new state motion
+AscFoeShieldAttack0,Assets/Resources/Art/AscFoeShieldAttack0.png,96,96,existing monster art with new state motion
+AscFoeShieldAttack1,Assets/Resources/Art/AscFoeShieldAttack1.png,96,96,existing monster art with new state motion
+AscFoeShieldAttack2,Assets/Resources/Art/AscFoeShieldAttack2.png,96,96,existing monster art with new state motion
+AscLandmarkCrypt,Assets/Resources/Art/AscLandmarkCrypt.png,192,160,unique architectural landmark
+AscCeilingCrypt,Assets/Resources/Art/AscCeilingCrypt.png,96,48,ceiling silhouette tile
+AscDecorCrypt,Assets/Resources/Art/AscDecorCrypt.png,80,88,individual foreground set dressing
+AscLandmarkMoss,Assets/Resources/Art/AscLandmarkMoss.png,192,160,unique architectural landmark
+AscCeilingMoss,Assets/Resources/Art/AscCeilingMoss.png,96,48,ceiling silhouette tile
+AscDecorMoss,Assets/Resources/Art/AscDecorMoss.png,80,88,individual foreground set dressing
+AscLandmarkCrystal,Assets/Resources/Art/AscLandmarkCrystal.png,192,160,unique architectural landmark
+AscCeilingCrystal,Assets/Resources/Art/AscCeilingCrystal.png,96,48,ceiling silhouette tile
+AscDecorCrystal,Assets/Resources/Art/AscDecorCrystal.png,80,88,individual foreground set dressing
+AscLandmarkEmber,Assets/Resources/Art/AscLandmarkEmber.png,192,160,unique architectural landmark
+AscCeilingEmber,Assets/Resources/Art/AscCeilingEmber.png,96,48,ceiling silhouette tile
+AscDecorEmber,Assets/Resources/Art/AscDecorEmber.png,80,88,individual foreground set dressing
+AscLandmarkIce,Assets/Resources/Art/AscLandmarkIce.png,192,160,unique architectural landmark
+AscCeilingIce,Assets/Resources/Art/AscCeilingIce.png,96,48,ceiling silhouette tile
+AscDecorIce,Assets/Resources/Art/AscDecorIce.png,80,88,individual foreground set dressing
+AscLandmarkStorm,Assets/Resources/Art/AscLandmarkStorm.png,192,160,unique architectural landmark
+AscCeilingStorm,Assets/Resources/Art/AscCeilingStorm.png,96,48,ceiling silhouette tile
+AscDecorStorm,Assets/Resources/Art/AscDecorStorm.png,80,88,individual foreground set dressing
+AscLandmarkTemple,Assets/Resources/Art/AscLandmarkTemple.png,192,160,unique architectural landmark
+AscCeilingTemple,Assets/Resources/Art/AscCeilingTemple.png,96,48,ceiling silhouette tile
+AscDecorTemple,Assets/Resources/Art/AscDecorTemple.png,80,88,individual foreground set dressing
+AscLandmarkBlood,Assets/Resources/Art/AscLandmarkBlood.png,192,160,unique architectural landmark
+AscCeilingBlood,Assets/Resources/Art/AscCeilingBlood.png,96,48,ceiling silhouette tile
+AscDecorBlood,Assets/Resources/Art/AscDecorBlood.png,80,88,individual foreground set dressing
+AscLandmarkVoid,Assets/Resources/Art/AscLandmarkVoid.png,192,160,unique architectural landmark
+AscCeilingVoid,Assets/Resources/Art/AscCeilingVoid.png,96,48,ceiling silhouette tile
+AscDecorVoid,Assets/Resources/Art/AscDecorVoid.png,80,88,individual foreground set dressing
+AscLandmarkRoyal,Assets/Resources/Art/AscLandmarkRoyal.png,192,160,unique architectural landmark
+AscCeilingRoyal,Assets/Resources/Art/AscCeilingRoyal.png,96,48,ceiling silhouette tile
+AscDecorRoyal,Assets/Resources/Art/AscDecorRoyal.png,80,88,individual foreground set dressing

@@ -1,0 +1,1681 @@
+[
+  {
+    "level": 4,
+    "boxes": [
+      {
+        "id": "B01",
+        "rune": "Flame",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01:UPPER_RELAY",
+          "B01:LOWER_RELAY",
+          "B01:MIRROR",
+          "B01:FREE_CHARGE",
+          "B01:REACTION"
+        ]
+      },
+      {
+        "id": "B02",
+        "rune": "Wood",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01",
+          "B02:BOW_TARGET",
+          "B02:LINK"
+        ]
+      },
+      {
+        "id": "B03",
+        "rune": "Frost",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B03:CAGE",
+          "B03:FREE_STATION",
+          "B03:REACTION"
+        ]
+      },
+      {
+        "id": "B04",
+        "rune": "Stone",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B03",
+          "B04:BOW_TARGET"
+        ]
+      },
+      {
+        "id": "B05",
+        "rune": "Wood",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B04",
+          "B05:WEAPON_TARGET"
+        ]
+      }
+    ],
+    "model": {
+      "SPAWN": [],
+      "R1:NORMALS": [
+        "SPAWN"
+      ],
+      "B01:UPPER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:LOWER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:MIRROR": [
+        "SPAWN"
+      ],
+      "B01:FREE_CHARGE": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR"
+      ],
+      "B01:REACTION": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR",
+        "B01:FREE_CHARGE"
+      ],
+      "B01": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR",
+        "B01:FREE_CHARGE",
+        "B01:REACTION"
+      ],
+      "B02:FREE_BOW": [
+        "SPAWN"
+      ],
+      "B02:BOW_TARGET": [
+        "B02:FREE_BOW"
+      ],
+      "B02:LINK": [
+        "B01"
+      ],
+      "B02": [
+        "SPAWN",
+        "B01",
+        "B02:BOW_TARGET",
+        "B02:LINK"
+      ],
+      "GATE1": [
+        "R1:NORMALS",
+        "B01",
+        "B02"
+      ],
+      "CROSSING": [
+        "GATE1"
+      ],
+      "R2:NORMALS": [
+        "CROSSING"
+      ],
+      "B03:KEY": [
+        "R2:NORMALS"
+      ],
+      "B03:CAGE": [
+        "B03:KEY"
+      ],
+      "B03:FREE_STATION": [
+        "CROSSING",
+        "B03:CAGE"
+      ],
+      "B03:REACTION": [
+        "CROSSING",
+        "B03:CAGE",
+        "B03:FREE_STATION"
+      ],
+      "B03": [
+        "CROSSING",
+        "B03:CAGE",
+        "B03:FREE_STATION",
+        "B03:REACTION"
+      ],
+      "B04:FREE_BOW": [
+        "CROSSING"
+      ],
+      "B04:BOW_TARGET": [
+        "B04:FREE_BOW"
+      ],
+      "B04": [
+        "CROSSING",
+        "B03",
+        "B04:BOW_TARGET"
+      ],
+      "B05:FREE_WEAPON": [
+        "CROSSING"
+      ],
+      "B05:WEAPON_TARGET": [
+        "B05:FREE_WEAPON"
+      ],
+      "B05": [
+        "CROSSING",
+        "B04",
+        "B05:WEAPON_TARGET"
+      ],
+      "GATE2": [
+        "R2:NORMALS",
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "EXIT": [
+        "GATE2"
+      ]
+    }
+  },
+  {
+    "level": 5,
+    "boxes": [
+      {
+        "id": "B01",
+        "rune": "Frost",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01:UPPER_RELAY",
+          "B01:LOWER_RELAY",
+          "B01:MIRROR",
+          "B01:FREE_CHARGE",
+          "B01:REACTION"
+        ]
+      },
+      {
+        "id": "B02",
+        "rune": "Wood",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01",
+          "B02:BOW_TARGET",
+          "B02:LINK"
+        ]
+      },
+      {
+        "id": "B03",
+        "rune": "Frost",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B03:CAGE",
+          "B03:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B04",
+        "rune": "Stone",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B03",
+          "B04:BOW_TARGET"
+        ]
+      },
+      {
+        "id": "B05",
+        "rune": "Flame",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B04",
+          "B05:WEAPON_TARGET",
+          "B05:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B06",
+        "rune": "Wood",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B05"
+        ]
+      }
+    ],
+    "model": {
+      "SPAWN": [],
+      "R1:NORMALS": [
+        "SPAWN"
+      ],
+      "B01:UPPER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:LOWER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:MIRROR": [
+        "SPAWN"
+      ],
+      "B01:FREE_CHARGE": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR"
+      ],
+      "B01:REACTION": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR",
+        "B01:FREE_CHARGE"
+      ],
+      "B01": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR",
+        "B01:FREE_CHARGE",
+        "B01:REACTION"
+      ],
+      "B02:FREE_BOW": [
+        "SPAWN"
+      ],
+      "B02:BOW_TARGET": [
+        "B02:FREE_BOW"
+      ],
+      "B02:LINK": [
+        "B01"
+      ],
+      "B02": [
+        "SPAWN",
+        "B01",
+        "B02:BOW_TARGET",
+        "B02:LINK"
+      ],
+      "GATE1": [
+        "R1:NORMALS",
+        "B01",
+        "B02"
+      ],
+      "CROSSING": [
+        "GATE1"
+      ],
+      "R2:NORMALS": [
+        "CROSSING"
+      ],
+      "B03:KEY": [
+        "R2:NORMALS"
+      ],
+      "B03:CAGE": [
+        "B03:KEY"
+      ],
+      "B03:FREE_CHARGE": [
+        "CROSSING",
+        "B03:CAGE"
+      ],
+      "B03": [
+        "CROSSING",
+        "B03:CAGE",
+        "B03:FREE_CHARGE"
+      ],
+      "B04:FREE_BOW": [
+        "CROSSING"
+      ],
+      "B04:BOW_TARGET": [
+        "B04:FREE_BOW"
+      ],
+      "B04": [
+        "CROSSING",
+        "B03",
+        "B04:BOW_TARGET"
+      ],
+      "B05:FREE_WEAPON": [
+        "CROSSING"
+      ],
+      "B05:WEAPON_TARGET": [
+        "B05:FREE_WEAPON"
+      ],
+      "B05:FREE_CHARGE": [
+        "CROSSING",
+        "B04",
+        "B05:WEAPON_TARGET"
+      ],
+      "B05": [
+        "CROSSING",
+        "B04",
+        "B05:WEAPON_TARGET",
+        "B05:FREE_CHARGE"
+      ],
+      "B06": [
+        "CROSSING",
+        "B05"
+      ],
+      "ARENA": [
+        "R2:NORMALS",
+        "B03",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "PHASE1_PLATE": [
+        "ARENA"
+      ],
+      "PHASE1_FIGHT": [
+        "PHASE1_PLATE"
+      ],
+      "PHASE2_PLATE": [
+        "PHASE1_FIGHT"
+      ],
+      "PHASE2_FIGHT": [
+        "PHASE2_PLATE"
+      ],
+      "GATE2": [
+        "R2:NORMALS",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "PHASE2_FIGHT"
+      ],
+      "EXIT": [
+        "GATE2"
+      ]
+    }
+  },
+  {
+    "level": 6,
+    "boxes": [
+      {
+        "id": "B01",
+        "rune": "Storm",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01:UPPER_RELAY",
+          "B01:LOWER_RELAY",
+          "B01:MIRROR",
+          "B01:FREE_CHARGE",
+          "B01:REACTION"
+        ]
+      },
+      {
+        "id": "B02",
+        "rune": "Stone",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01",
+          "B02:BOW_TARGET",
+          "B02:LINK"
+        ]
+      },
+      {
+        "id": "B03",
+        "rune": "Wood",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B02",
+          "B03:WEAPON_TARGET"
+        ]
+      },
+      {
+        "id": "B04",
+        "rune": "Storm",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B04:CAGE",
+          "B04:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B05",
+        "rune": "Flame",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B04",
+          "B05:BOW_TARGET",
+          "B05:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B06",
+        "rune": "Wood",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B05"
+        ]
+      }
+    ],
+    "model": {
+      "SPAWN": [],
+      "R1:NORMALS": [
+        "SPAWN"
+      ],
+      "B01:UPPER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:LOWER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:MIRROR": [
+        "SPAWN"
+      ],
+      "B01:FREE_CHARGE": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR"
+      ],
+      "B01:REACTION": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR",
+        "B01:FREE_CHARGE"
+      ],
+      "B01": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR",
+        "B01:FREE_CHARGE",
+        "B01:REACTION"
+      ],
+      "B02:FREE_BOW": [
+        "SPAWN"
+      ],
+      "B02:BOW_TARGET": [
+        "B02:FREE_BOW"
+      ],
+      "B02:LINK": [
+        "B01"
+      ],
+      "B02": [
+        "SPAWN",
+        "B01",
+        "B02:BOW_TARGET",
+        "B02:LINK"
+      ],
+      "B03:FREE_WEAPON": [
+        "SPAWN"
+      ],
+      "B03:WEAPON_TARGET": [
+        "B03:FREE_WEAPON"
+      ],
+      "B03": [
+        "SPAWN",
+        "B02",
+        "B03:WEAPON_TARGET"
+      ],
+      "GATE1": [
+        "R1:NORMALS",
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "CROSSING": [
+        "GATE1"
+      ],
+      "R2:NORMALS": [
+        "CROSSING"
+      ],
+      "B04:KEY": [
+        "R2:NORMALS"
+      ],
+      "B04:CAGE": [
+        "B04:KEY"
+      ],
+      "B04:FREE_CHARGE": [
+        "CROSSING",
+        "B04:CAGE"
+      ],
+      "B04": [
+        "CROSSING",
+        "B04:CAGE",
+        "B04:FREE_CHARGE"
+      ],
+      "B05:FREE_BOW": [
+        "CROSSING"
+      ],
+      "B05:BOW_TARGET": [
+        "B05:FREE_BOW"
+      ],
+      "B05:FREE_CHARGE": [
+        "CROSSING",
+        "B04",
+        "B05:BOW_TARGET"
+      ],
+      "B05": [
+        "CROSSING",
+        "B04",
+        "B05:BOW_TARGET",
+        "B05:FREE_CHARGE"
+      ],
+      "B06": [
+        "CROSSING",
+        "B05"
+      ],
+      "GATE2": [
+        "R2:NORMALS",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "EXIT": [
+        "GATE2"
+      ]
+    }
+  },
+  {
+    "level": 7,
+    "boxes": [
+      {
+        "id": "B01",
+        "rune": "Wood",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01:UPPER_RELAY",
+          "B01:LOWER_RELAY",
+          "B01:MIRROR"
+        ]
+      },
+      {
+        "id": "B02",
+        "rune": "Stone",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01",
+          "B02:BOW_TARGET",
+          "B02:LINK"
+        ]
+      },
+      {
+        "id": "B03",
+        "rune": "Wind",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B02",
+          "B03:WEAPON_TARGET",
+          "B03:REACTION"
+        ]
+      },
+      {
+        "id": "B04",
+        "rune": "Frost",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B03",
+          "B04:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B05",
+        "rune": "Wood",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B04"
+        ]
+      },
+      {
+        "id": "B06",
+        "rune": "Frost",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B06:CAGE",
+          "B06:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B07",
+        "rune": "Storm",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B06",
+          "B07:BOW_TARGET",
+          "B07:LINK"
+        ]
+      },
+      {
+        "id": "B08",
+        "rune": "Wood",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B07"
+        ]
+      }
+    ],
+    "model": {
+      "SPAWN": [],
+      "R1:NORMALS": [
+        "SPAWN"
+      ],
+      "B01:UPPER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:LOWER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:MIRROR": [
+        "SPAWN"
+      ],
+      "B01": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR"
+      ],
+      "B02:FREE_BOW": [
+        "SPAWN"
+      ],
+      "B02:BOW_TARGET": [
+        "B02:FREE_BOW"
+      ],
+      "B02:LINK": [
+        "B01"
+      ],
+      "B02": [
+        "SPAWN",
+        "B01",
+        "B02:BOW_TARGET",
+        "B02:LINK"
+      ],
+      "B03:FREE_WEAPON": [
+        "SPAWN"
+      ],
+      "B03:WEAPON_TARGET": [
+        "B03:FREE_WEAPON"
+      ],
+      "B03:REACTION": [
+        "SPAWN",
+        "B02",
+        "B03:WEAPON_TARGET"
+      ],
+      "B03": [
+        "SPAWN",
+        "B02",
+        "B03:WEAPON_TARGET",
+        "B03:REACTION"
+      ],
+      "B04:FREE_CHARGE": [
+        "SPAWN",
+        "B03"
+      ],
+      "B04": [
+        "SPAWN",
+        "B03",
+        "B04:FREE_CHARGE"
+      ],
+      "B05": [
+        "SPAWN",
+        "B04"
+      ],
+      "GATE1": [
+        "R1:NORMALS",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "CROSSING": [
+        "GATE1"
+      ],
+      "R2:NORMALS": [
+        "CROSSING"
+      ],
+      "B06:KEY": [
+        "R2:NORMALS"
+      ],
+      "B06:CAGE": [
+        "B06:KEY"
+      ],
+      "B06:FREE_CHARGE": [
+        "CROSSING",
+        "B06:CAGE"
+      ],
+      "B06": [
+        "CROSSING",
+        "B06:CAGE",
+        "B06:FREE_CHARGE"
+      ],
+      "B07:FREE_BOW": [
+        "CROSSING"
+      ],
+      "B07:BOW_TARGET": [
+        "B07:FREE_BOW"
+      ],
+      "B07:LINK": [
+        "B06"
+      ],
+      "B07": [
+        "CROSSING",
+        "B06",
+        "B07:BOW_TARGET",
+        "B07:LINK"
+      ],
+      "B08": [
+        "CROSSING",
+        "B07"
+      ],
+      "ARENA": [
+        "R2:NORMALS",
+        "B06",
+        "B07",
+        "B08"
+      ],
+      "PHASE1_PLATE": [
+        "ARENA"
+      ],
+      "PHASE1_FIGHT": [
+        "PHASE1_PLATE"
+      ],
+      "PHASE2_PLATE": [
+        "PHASE1_FIGHT"
+      ],
+      "PHASE2_FIGHT": [
+        "PHASE2_PLATE"
+      ],
+      "GATE2": [
+        "R2:NORMALS",
+        "B06",
+        "B07",
+        "B08",
+        "PHASE2_FIGHT"
+      ],
+      "EXIT": [
+        "GATE2"
+      ]
+    }
+  },
+  {
+    "level": 8,
+    "boxes": [
+      {
+        "id": "B01",
+        "rune": "Flame",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01:UPPER_RELAY",
+          "B01:LOWER_RELAY",
+          "B01:MIRROR",
+          "B01:FREE_CHARGE",
+          "B01:REACTION"
+        ]
+      },
+      {
+        "id": "B02",
+        "rune": "Frost",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01",
+          "B02:BOW_TARGET",
+          "B02:LINK"
+        ]
+      },
+      {
+        "id": "B03",
+        "rune": "Light",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B02",
+          "B03:WEAPON_TARGET",
+          "B03:REACTION"
+        ]
+      },
+      {
+        "id": "B04",
+        "rune": "Stone",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B03"
+        ]
+      },
+      {
+        "id": "B05",
+        "rune": "Wood",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B04"
+        ]
+      },
+      {
+        "id": "B06",
+        "rune": "Flame",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B06:MIRROR",
+          "B06:CAGE",
+          "B06:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B07",
+        "rune": "Frost",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B06",
+          "B07:BOW_TARGET",
+          "B07:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B08",
+        "rune": "Stone",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B07",
+          "B08:CAGE"
+        ]
+      },
+      {
+        "id": "B09",
+        "rune": "Wood",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B08"
+        ]
+      }
+    ],
+    "model": {
+      "SPAWN": [],
+      "R1:NORMALS": [
+        "SPAWN"
+      ],
+      "B01:UPPER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:LOWER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:MIRROR": [
+        "SPAWN"
+      ],
+      "B01:FREE_CHARGE": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR"
+      ],
+      "B01:REACTION": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR",
+        "B01:FREE_CHARGE"
+      ],
+      "B01": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR",
+        "B01:FREE_CHARGE",
+        "B01:REACTION"
+      ],
+      "B02:FREE_BOW": [
+        "SPAWN"
+      ],
+      "B02:BOW_TARGET": [
+        "B02:FREE_BOW"
+      ],
+      "B02:LINK": [
+        "B01"
+      ],
+      "B02": [
+        "SPAWN",
+        "B01",
+        "B02:BOW_TARGET",
+        "B02:LINK"
+      ],
+      "B03:FREE_WEAPON": [
+        "SPAWN"
+      ],
+      "B03:WEAPON_TARGET": [
+        "B03:FREE_WEAPON"
+      ],
+      "B03:REACTION": [
+        "SPAWN",
+        "B02",
+        "B03:WEAPON_TARGET"
+      ],
+      "B03": [
+        "SPAWN",
+        "B02",
+        "B03:WEAPON_TARGET",
+        "B03:REACTION"
+      ],
+      "B04": [
+        "SPAWN",
+        "B03"
+      ],
+      "B05": [
+        "SPAWN",
+        "B04"
+      ],
+      "GATE1": [
+        "R1:NORMALS",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "CROSSING": [
+        "GATE1"
+      ],
+      "R2:NORMALS": [
+        "CROSSING"
+      ],
+      "B06:MIRROR": [
+        "CROSSING"
+      ],
+      "B06:KEY": [
+        "R2:NORMALS"
+      ],
+      "B06:CAGE": [
+        "B06:KEY"
+      ],
+      "B06:FREE_CHARGE": [
+        "CROSSING",
+        "B06:MIRROR",
+        "B06:CAGE"
+      ],
+      "B06": [
+        "CROSSING",
+        "B06:MIRROR",
+        "B06:CAGE",
+        "B06:FREE_CHARGE"
+      ],
+      "B07:FREE_BOW": [
+        "CROSSING"
+      ],
+      "B07:BOW_TARGET": [
+        "B07:FREE_BOW"
+      ],
+      "B07:FREE_CHARGE": [
+        "CROSSING",
+        "B06",
+        "B07:BOW_TARGET"
+      ],
+      "B07": [
+        "CROSSING",
+        "B06",
+        "B07:BOW_TARGET",
+        "B07:FREE_CHARGE"
+      ],
+      "B08:KEY": [
+        "B07"
+      ],
+      "B08:CAGE": [
+        "B08:KEY"
+      ],
+      "B08": [
+        "CROSSING",
+        "B07",
+        "B08:CAGE"
+      ],
+      "B09": [
+        "CROSSING",
+        "B08"
+      ],
+      "ARENA": [
+        "R2:NORMALS",
+        "B06",
+        "B07",
+        "B08",
+        "B09"
+      ],
+      "PHASE1_PLATE": [
+        "ARENA"
+      ],
+      "PHASE1_FIGHT": [
+        "PHASE1_PLATE"
+      ],
+      "PHASE2_PLATE": [
+        "PHASE1_FIGHT"
+      ],
+      "PHASE2_FIGHT": [
+        "PHASE2_PLATE"
+      ],
+      "GATE2": [
+        "R2:NORMALS",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "PHASE2_FIGHT"
+      ],
+      "EXIT": [
+        "GATE2"
+      ]
+    }
+  },
+  {
+    "level": 9,
+    "boxes": [
+      {
+        "id": "B01",
+        "rune": "Storm",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01:UPPER_RELAY",
+          "B01:LOWER_RELAY",
+          "B01:MIRROR",
+          "B01:FREE_CHARGE",
+          "B01:REACTION"
+        ]
+      },
+      {
+        "id": "B02",
+        "rune": "Flame",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01",
+          "B02:BOW_TARGET",
+          "B02:LINK",
+          "B02:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B03",
+        "rune": "Shadow",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B02",
+          "B03:REACTION"
+        ]
+      },
+      {
+        "id": "B04",
+        "rune": "Magnet",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B03",
+          "B04:REACTION"
+        ]
+      },
+      {
+        "id": "B05",
+        "rune": "Wind",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B04",
+          "B05:REACTION"
+        ]
+      },
+      {
+        "id": "B06",
+        "rune": "Storm",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B06:MIRROR",
+          "B06:CAGE",
+          "B06:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B07",
+        "rune": "Flame",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B06",
+          "B07:BOW_TARGET",
+          "B07:LINK"
+        ]
+      },
+      {
+        "id": "B08",
+        "rune": "Frost",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B07",
+          "B08:CAGE",
+          "B08:WEAPON_TARGET",
+          "B08:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B09",
+        "rune": "Stone",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B08"
+        ]
+      },
+      {
+        "id": "B10",
+        "rune": "Wood",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B09"
+        ]
+      }
+    ],
+    "model": {
+      "SPAWN": [],
+      "R1:NORMALS": [
+        "SPAWN"
+      ],
+      "B01:UPPER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:LOWER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:MIRROR": [
+        "SPAWN"
+      ],
+      "B01:FREE_CHARGE": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR"
+      ],
+      "B01:REACTION": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR",
+        "B01:FREE_CHARGE"
+      ],
+      "B01": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR",
+        "B01:FREE_CHARGE",
+        "B01:REACTION"
+      ],
+      "B02:FREE_BOW": [
+        "SPAWN"
+      ],
+      "B02:BOW_TARGET": [
+        "B02:FREE_BOW"
+      ],
+      "B02:LINK": [
+        "B01"
+      ],
+      "B02:FREE_CHARGE": [
+        "SPAWN",
+        "B01",
+        "B02:BOW_TARGET",
+        "B02:LINK"
+      ],
+      "B02": [
+        "SPAWN",
+        "B01",
+        "B02:BOW_TARGET",
+        "B02:LINK",
+        "B02:FREE_CHARGE"
+      ],
+      "B03:REACTION": [
+        "SPAWN",
+        "B02"
+      ],
+      "B03": [
+        "SPAWN",
+        "B02",
+        "B03:REACTION"
+      ],
+      "B04:REACTION": [
+        "SPAWN",
+        "B03"
+      ],
+      "B04": [
+        "SPAWN",
+        "B03",
+        "B04:REACTION"
+      ],
+      "B05:REACTION": [
+        "SPAWN",
+        "B04"
+      ],
+      "B05": [
+        "SPAWN",
+        "B04",
+        "B05:REACTION"
+      ],
+      "GATE1": [
+        "R1:NORMALS",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "CROSSING": [
+        "GATE1"
+      ],
+      "R2:NORMALS": [
+        "CROSSING"
+      ],
+      "B06:MIRROR": [
+        "CROSSING"
+      ],
+      "B06:KEY": [
+        "R2:NORMALS"
+      ],
+      "B06:CAGE": [
+        "B06:KEY"
+      ],
+      "B06:FREE_CHARGE": [
+        "CROSSING",
+        "B06:MIRROR",
+        "B06:CAGE"
+      ],
+      "B06": [
+        "CROSSING",
+        "B06:MIRROR",
+        "B06:CAGE",
+        "B06:FREE_CHARGE"
+      ],
+      "B07:FREE_BOW": [
+        "CROSSING"
+      ],
+      "B07:BOW_TARGET": [
+        "B07:FREE_BOW"
+      ],
+      "B07:LINK": [
+        "B06"
+      ],
+      "B07": [
+        "CROSSING",
+        "B06",
+        "B07:BOW_TARGET",
+        "B07:LINK"
+      ],
+      "B08:KEY": [
+        "B07"
+      ],
+      "B08:CAGE": [
+        "B08:KEY"
+      ],
+      "B08:FREE_WEAPON": [
+        "CROSSING"
+      ],
+      "B08:WEAPON_TARGET": [
+        "B08:FREE_WEAPON"
+      ],
+      "B08:FREE_CHARGE": [
+        "CROSSING",
+        "B07",
+        "B08:CAGE",
+        "B08:WEAPON_TARGET"
+      ],
+      "B08": [
+        "CROSSING",
+        "B07",
+        "B08:CAGE",
+        "B08:WEAPON_TARGET",
+        "B08:FREE_CHARGE"
+      ],
+      "B09": [
+        "CROSSING",
+        "B08"
+      ],
+      "B10": [
+        "CROSSING",
+        "B09"
+      ],
+      "ARENA": [
+        "R2:NORMALS",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10"
+      ],
+      "PHASE1_PLATE": [
+        "ARENA"
+      ],
+      "PHASE1_FIGHT": [
+        "PHASE1_PLATE"
+      ],
+      "PHASE2_PLATE": [
+        "PHASE1_FIGHT"
+      ],
+      "PHASE2_FIGHT": [
+        "PHASE2_PLATE"
+      ],
+      "GATE2": [
+        "R2:NORMALS",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "PHASE2_FIGHT"
+      ],
+      "EXIT": [
+        "GATE2"
+      ]
+    }
+  },
+  {
+    "level": 10,
+    "boxes": [
+      {
+        "id": "B01",
+        "rune": "Stone",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B01:UPPER_RELAY",
+          "B01:LOWER_RELAY",
+          "B01:MIRROR"
+        ]
+      },
+      {
+        "id": "B02",
+        "rune": "Frost",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B02:BOW_TARGET",
+          "B02:LINK"
+        ]
+      },
+      {
+        "id": "B03",
+        "rune": "Magnet",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B03:REACTION"
+        ]
+      },
+      {
+        "id": "B04",
+        "rune": "Light",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B04:REACTION"
+        ]
+      },
+      {
+        "id": "B05",
+        "rune": "Wood",
+        "room": 1,
+        "requirements": [
+          "SPAWN"
+        ]
+      },
+      {
+        "id": "B06",
+        "rune": "Wind",
+        "room": 1,
+        "requirements": [
+          "SPAWN",
+          "B06:REACTION"
+        ]
+      },
+      {
+        "id": "B07",
+        "rune": "Flame",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B07:MIRROR",
+          "B07:CAGE",
+          "B07:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B08",
+        "rune": "Frost",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B07",
+          "B08:BOW_TARGET",
+          "B08:FREE_CHARGE"
+        ]
+      },
+      {
+        "id": "B09",
+        "rune": "Storm",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B08",
+          "B09:CAGE",
+          "B09:WEAPON_TARGET",
+          "B09:LINK"
+        ]
+      },
+      {
+        "id": "B10",
+        "rune": "Stone",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B09"
+        ]
+      },
+      {
+        "id": "B11",
+        "rune": "Shadow",
+        "room": 2,
+        "requirements": [
+          "CROSSING",
+          "B10",
+          "B11:REACTION"
+        ]
+      }
+    ],
+    "model": {
+      "SPAWN": [],
+      "R1:NORMALS": [
+        "SPAWN"
+      ],
+      "B01:UPPER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:LOWER_RELAY": [
+        "SPAWN"
+      ],
+      "B01:MIRROR": [
+        "SPAWN"
+      ],
+      "B01": [
+        "SPAWN",
+        "B01:UPPER_RELAY",
+        "B01:LOWER_RELAY",
+        "B01:MIRROR"
+      ],
+      "B02:FREE_BOW": [
+        "SPAWN"
+      ],
+      "B02:BOW_TARGET": [
+        "B02:FREE_BOW"
+      ],
+      "B02:LINK": [
+        "B01"
+      ],
+      "B02": [
+        "SPAWN",
+        "B02:BOW_TARGET",
+        "B02:LINK"
+      ],
+      "B03:REACTION": [
+        "SPAWN"
+      ],
+      "B03": [
+        "SPAWN",
+        "B03:REACTION"
+      ],
+      "B04:REACTION": [
+        "SPAWN"
+      ],
+      "B04": [
+        "SPAWN",
+        "B04:REACTION"
+      ],
+      "B05": [
+        "SPAWN"
+      ],
+      "B06:REACTION": [
+        "SPAWN"
+      ],
+      "B06": [
+        "SPAWN",
+        "B06:REACTION"
+      ],
+      "GATE1": [
+        "R1:NORMALS",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "CROSSING": [
+        "GATE1"
+      ],
+      "R2:NORMALS": [
+        "CROSSING"
+      ],
+      "B07:MIRROR": [
+        "CROSSING"
+      ],
+      "B07:KEY": [
+        "R2:NORMALS"
+      ],
+      "B07:CAGE": [
+        "B07:KEY"
+      ],
+      "B07:FREE_CHARGE": [
+        "CROSSING",
+        "B07:MIRROR",
+        "B07:CAGE"
+      ],
+      "B07": [
+        "CROSSING",
+        "B07:MIRROR",
+        "B07:CAGE",
+        "B07:FREE_CHARGE"
+      ],
+      "B08:FREE_BOW": [
+        "CROSSING"
+      ],
+      "B08:BOW_TARGET": [
+        "B08:FREE_BOW"
+      ],
+      "B08:FREE_CHARGE": [
+        "CROSSING",
+        "B07",
+        "B08:BOW_TARGET"
+      ],
+      "B08": [
+        "CROSSING",
+        "B07",
+        "B08:BOW_TARGET",
+        "B08:FREE_CHARGE"
+      ],
+      "B09:KEY": [
+        "B08"
+      ],
+      "B09:CAGE": [
+        "B09:KEY"
+      ],
+      "B09:FREE_WEAPON": [
+        "CROSSING"
+      ],
+      "B09:WEAPON_TARGET": [
+        "B09:FREE_WEAPON"
+      ],
+      "B09:LINK": [
+        "B08"
+      ],
+      "B09": [
+        "CROSSING",
+        "B08",
+        "B09:CAGE",
+        "B09:WEAPON_TARGET",
+        "B09:LINK"
+      ],
+      "B10": [
+        "CROSSING",
+        "B09"
+      ],
+      "B11:REACTION": [
+        "CROSSING",
+        "B10"
+      ],
+      "B11": [
+        "CROSSING",
+        "B10",
+        "B11:REACTION"
+      ],
+      "ARENA": [
+        "R2:NORMALS",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11"
+      ],
+      "PHASE1_PLATE": [
+        "ARENA"
+      ],
+      "PHASE1_FIGHT": [
+        "PHASE1_PLATE"
+      ],
+      "PHASE2_PLATE": [
+        "PHASE1_FIGHT"
+      ],
+      "PHASE2_FIGHT": [
+        "PHASE2_PLATE"
+      ],
+      "PHASE3_PLATE": [
+        "PHASE2_FIGHT"
+      ],
+      "PHASE3_FIGHT": [
+        "PHASE3_PLATE"
+      ],
+      "GATE2": [
+        "R2:NORMALS",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "PHASE3_FIGHT"
+      ],
+      "EXIT": [
+        "GATE2"
+      ]
+    }
+  }
+]

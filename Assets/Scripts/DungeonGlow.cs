@@ -1,0 +1,2 @@
+using UnityEngine;
+namespace BoxPusher { public sealed class DungeonGlow:MonoBehaviour { SpriteRenderer view; float strength,seed;public void Setup(float alpha){view=GetComponent<SpriteRenderer>();strength=alpha;seed=transform.position.x*.37f;}private void Update(){if(!view)return;var c=view.color;c.a=strength*(.85f+.15f*Mathf.Sin(Time.time*3.1f+seed));view.color=c;} } }

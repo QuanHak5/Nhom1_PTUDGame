@@ -1,0 +1,2 @@
+using UnityEngine;
+namespace BoxPusher { public sealed class DungeonArenaGate:MonoBehaviour { DungeonRoom room; public void Setup(DungeonRoom r){room=r;} private void Update(){if(!room||!room.BossReady)return;GetComponent<Collider2D>().enabled=false;GetComponent<SpriteRenderer>().enabled=false;room.Run.Notice("Đã mở đấu trường cuối ải. Dùng hộp nguyên tố phá giáp boss!");DemoAudio.Play("Door");enabled=false;} } }

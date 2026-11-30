@@ -1,0 +1,2 @@
+# Dependencies v0.3
+DungeonDesign -> DungeonFactory -> DungeonRun, DungeonRoom, Player, Box, art/audio. DungeonRoom requires correct DungeonSeal count, enemy rewards/count, chest, talent; DungeonSeal -> DungeonRuneBox; Player -> DungeonRuneBox.CanMove, Box handling, DungeonFerry.CarrySpeed; DungeonRun -> hero, enemies, chest, runes, PlayerPrefs. DungeonCrossing/Ferry -> room 1 Open. Check all references when changing an enum, room data, ability, box type, scene name or save key. Legacy scripts kept but not active campaign logic.

@@ -1,0 +1,23 @@
+PASS: 63 distinct RGBA sprites, point filtering and metadata
+PASS: 26 distinct Ogg Vorbis stereo loops, 26 editable MIDI scores
+PASS: renderer routing, 10 level-specific music pairs, boss cues, difficulty wiring and legacy save namespace, menu actions, hotfix retained
+NOT RUN: Unity import/compile, visual fidelity, actual crossfade audio, gameplay difficulty and all ten playthroughs
+PASS: required PNG sprites and import metadata: 568
+PASS: required WAV clips and metadata: 63
+PASS: unique asset GUIDs: 2863
+PASS: scene indices and Build Settings GUIDs: 11
+PASS: lexical delimiter balance for C# files (not compilation)
+NOT RUN: Unity import/compile, runtime, spawn audit, playthrough, gameplay balance, Windows build.
+PASS: authored Level01/02 branches; 7 wood boxes, 5 enemies; spawn/seal positions on design surfaces; 6 ladder routes
+PASS: bridge source wiring, cage/key linkage, theoretical dash travel 3.22m and lower floor recovery threshold (not collision test)
+PASS: 2 explicit dependency models have complete exit closure; each mandatory node blocks exit; no gold/chest dependencies
+PASS: 10 PNG assets, alpha mode, SHA256, point filtering and no mipmaps
+PASS: five boss pattern branches, locked target/aim, dedicated telegraph and line-of-sight damage predicate (source check)
+NOT RUN: Unity compile, physics, playthrough, boss warning render, timing, art parity, FPS, Windows build; levels 04–10 layout overhaul pending.
+PASS: all 2663 PNG and 71 WAV decode and have import metadata
+PASS: 59 indexed transparent hero frames; charge state wired
+PASS: 20 unique upper routes; theoretical jump apex 1.23m; platform gap and elevation checks
+PASS: 20 widened tunnels; intermediate exit step below theoretical apex; recovery threshold checked
+PASS: isolated save, supported version, Windows DX11
+NOT RUN: Unity C# compilation, actual physics, runtime spawn audit, ten-stage playthrough, GPU performance or build.
+PASS: v12 170 transparent PNGs, pickup and cooldown wiring, route relay, ladder and frame animation source contracts (static only)

@@ -1,0 +1,278 @@
+asset,runtime path,width,height,method
+V09GripSword,Assets/Resources/Art/V09GripSword.png,192,192,"ImageGen, keyed, centered at authored grip"
+DShopSword,Assets/Resources/Art/DShopSword.png,96,96,"ImageGen, keyed, icon"
+V07HeldSword,Assets/Resources/Art/V07HeldSword.png,80,100,"ImageGen, keyed, reserve slot"
+V09GripBow,Assets/Resources/Art/V09GripBow.png,192,192,"ImageGen, keyed, centered at authored grip"
+DShopBow,Assets/Resources/Art/DShopBow.png,96,96,"ImageGen, keyed, icon"
+V07HeldBow,Assets/Resources/Art/V07HeldBow.png,80,100,"ImageGen, keyed, reserve slot"
+V09GripStaff,Assets/Resources/Art/V09GripStaff.png,192,192,"ImageGen, keyed, centered at authored grip"
+DShopStaff,Assets/Resources/Art/DShopStaff.png,96,96,"ImageGen, keyed, icon"
+V07HeldStaff,Assets/Resources/Art/V07HeldStaff.png,80,100,"ImageGen, keyed, reserve slot"
+V09GripSpear,Assets/Resources/Art/V09GripSpear.png,192,192,"ImageGen, keyed, centered at authored grip"
+DShopSpear,Assets/Resources/Art/DShopSpear.png,96,96,"ImageGen, keyed, icon"
+V07HeldSpear,Assets/Resources/Art/V07HeldSpear.png,80,100,"ImageGen, keyed, reserve slot"
+V09GripAxe,Assets/Resources/Art/V09GripAxe.png,192,192,"ImageGen, keyed, centered at authored grip"
+DShopAxe,Assets/Resources/Art/DShopAxe.png,96,96,"ImageGen, keyed, icon"
+V07HeldAxe,Assets/Resources/Art/V07HeldAxe.png,80,100,"ImageGen, keyed, reserve slot"
+V09GripSaber,Assets/Resources/Art/V09GripSaber.png,192,192,"ImageGen, keyed, centered at authored grip"
+DShopSaber,Assets/Resources/Art/DShopSaber.png,96,96,"ImageGen, keyed, icon"
+V07HeldSaber,Assets/Resources/Art/V07HeldSaber.png,80,100,"ImageGen, keyed, reserve slot"
+DBoxWood,Assets/Resources/Art/DBoxWood.png,72,72,"ImageGen, keyed, 9 material-specific silhouettes"
+DBoxStone,Assets/Resources/Art/DBoxStone.png,72,72,"ImageGen, keyed, 9 material-specific silhouettes"
+DBoxFlame,Assets/Resources/Art/DBoxFlame.png,72,72,"ImageGen, keyed, 9 material-specific silhouettes"
+DBoxFrost,Assets/Resources/Art/DBoxFrost.png,72,72,"ImageGen, keyed, 9 material-specific silhouettes"
+DBoxStorm,Assets/Resources/Art/DBoxStorm.png,72,72,"ImageGen, keyed, 9 material-specific silhouettes"
+DBoxWind,Assets/Resources/Art/DBoxWind.png,72,72,"ImageGen, keyed, 9 material-specific silhouettes"
+DBoxLight,Assets/Resources/Art/DBoxLight.png,72,72,"ImageGen, keyed, 9 material-specific silhouettes"
+DBoxShadow,Assets/Resources/Art/DBoxShadow.png,72,72,"ImageGen, keyed, 9 material-specific silhouettes"
+DBoxMagnet,Assets/Resources/Art/DBoxMagnet.png,72,72,"ImageGen, keyed, 9 material-specific silhouettes"
+V11ChestLegend,Assets/Resources/Art/V11ChestLegend.png,80,72,"ImageGen, keyed, chest"
+V12Portrait,Assets/Resources/Art/V12Portrait.png,96,96,"Existing ImageGen hero, portrait crop"
+V10BGCrypt,Assets/Resources/Art/V10BGCrypt.png,640,360,Hand-authored pixel architecture/atmosphere
+V10MidCrypt,Assets/Resources/Art/V10MidCrypt.png,640,360,Hand-authored transparent midground
+V10TileCrypt,Assets/Resources/Art/V10TileCrypt.png,64,64,Hand-authored modular brick texture
+V10EdgeCrypt,Assets/Resources/Art/V10EdgeCrypt.png,64,12,Hand-authored terrain surface trim
+V10ColumnCrypt,Assets/Resources/Art/V10ColumnCrypt.png,40,256,"Hand-authored column, bevel and capital"
+V12ArchCrypt,Assets/Resources/Art/V12ArchCrypt.png,128,128,Hand-authored biome arch
+V12BraceCrypt,Assets/Resources/Art/V12BraceCrypt.png,64,64,Hand-authored platform bracket
+V12PropCrypt,Assets/Resources/Art/V12PropCrypt.png,96,96,Hand-authored biome-specific scenery
+V10BGMoss,Assets/Resources/Art/V10BGMoss.png,640,360,Hand-authored pixel architecture/atmosphere
+V10MidMoss,Assets/Resources/Art/V10MidMoss.png,640,360,Hand-authored transparent midground
+V10TileMoss,Assets/Resources/Art/V10TileMoss.png,64,64,Hand-authored modular brick texture
+V10EdgeMoss,Assets/Resources/Art/V10EdgeMoss.png,64,12,Hand-authored terrain surface trim
+V10ColumnMoss,Assets/Resources/Art/V10ColumnMoss.png,40,256,"Hand-authored column, bevel and capital"
+V12ArchMoss,Assets/Resources/Art/V12ArchMoss.png,128,128,Hand-authored biome arch
+V12BraceMoss,Assets/Resources/Art/V12BraceMoss.png,64,64,Hand-authored platform bracket
+V12PropMoss,Assets/Resources/Art/V12PropMoss.png,96,96,Hand-authored biome-specific scenery
+V10BGCrystal,Assets/Resources/Art/V10BGCrystal.png,640,360,Hand-authored pixel architecture/atmosphere
+V10MidCrystal,Assets/Resources/Art/V10MidCrystal.png,640,360,Hand-authored transparent midground
+V10TileCrystal,Assets/Resources/Art/V10TileCrystal.png,64,64,Hand-authored modular brick texture
+V10EdgeCrystal,Assets/Resources/Art/V10EdgeCrystal.png,64,12,Hand-authored terrain surface trim
+V10ColumnCrystal,Assets/Resources/Art/V10ColumnCrystal.png,40,256,"Hand-authored column, bevel and capital"
+V12ArchCrystal,Assets/Resources/Art/V12ArchCrystal.png,128,128,Hand-authored biome arch
+V12BraceCrystal,Assets/Resources/Art/V12BraceCrystal.png,64,64,Hand-authored platform bracket
+V12PropCrystal,Assets/Resources/Art/V12PropCrystal.png,96,96,Hand-authored biome-specific scenery
+V10BGEmber,Assets/Resources/Art/V10BGEmber.png,640,360,Hand-authored pixel architecture/atmosphere
+V10MidEmber,Assets/Resources/Art/V10MidEmber.png,640,360,Hand-authored transparent midground
+V10TileEmber,Assets/Resources/Art/V10TileEmber.png,64,64,Hand-authored modular brick texture
+V10EdgeEmber,Assets/Resources/Art/V10EdgeEmber.png,64,12,Hand-authored terrain surface trim
+V10ColumnEmber,Assets/Resources/Art/V10ColumnEmber.png,40,256,"Hand-authored column, bevel and capital"
+V12ArchEmber,Assets/Resources/Art/V12ArchEmber.png,128,128,Hand-authored biome arch
+V12BraceEmber,Assets/Resources/Art/V12BraceEmber.png,64,64,Hand-authored platform bracket
+V12PropEmber,Assets/Resources/Art/V12PropEmber.png,96,96,Hand-authored biome-specific scenery
+V10BGIce,Assets/Resources/Art/V10BGIce.png,640,360,Hand-authored pixel architecture/atmosphere
+V10MidIce,Assets/Resources/Art/V10MidIce.png,640,360,Hand-authored transparent midground
+V10TileIce,Assets/Resources/Art/V10TileIce.png,64,64,Hand-authored modular brick texture
+V10EdgeIce,Assets/Resources/Art/V10EdgeIce.png,64,12,Hand-authored terrain surface trim
+V10ColumnIce,Assets/Resources/Art/V10ColumnIce.png,40,256,"Hand-authored column, bevel and capital"
+V12ArchIce,Assets/Resources/Art/V12ArchIce.png,128,128,Hand-authored biome arch
+V12BraceIce,Assets/Resources/Art/V12BraceIce.png,64,64,Hand-authored platform bracket
+V12PropIce,Assets/Resources/Art/V12PropIce.png,96,96,Hand-authored biome-specific scenery
+V10BGStorm,Assets/Resources/Art/V10BGStorm.png,640,360,Hand-authored pixel architecture/atmosphere
+V10MidStorm,Assets/Resources/Art/V10MidStorm.png,640,360,Hand-authored transparent midground
+V10TileStorm,Assets/Resources/Art/V10TileStorm.png,64,64,Hand-authored modular brick texture
+V10EdgeStorm,Assets/Resources/Art/V10EdgeStorm.png,64,12,Hand-authored terrain surface trim
+V10ColumnStorm,Assets/Resources/Art/V10ColumnStorm.png,40,256,"Hand-authored column, bevel and capital"
+V12ArchStorm,Assets/Resources/Art/V12ArchStorm.png,128,128,Hand-authored biome arch
+V12BraceStorm,Assets/Resources/Art/V12BraceStorm.png,64,64,Hand-authored platform bracket
+V12PropStorm,Assets/Resources/Art/V12PropStorm.png,96,96,Hand-authored biome-specific scenery
+V10BGTemple,Assets/Resources/Art/V10BGTemple.png,640,360,Hand-authored pixel architecture/atmosphere
+V10MidTemple,Assets/Resources/Art/V10MidTemple.png,640,360,Hand-authored transparent midground
+V10TileTemple,Assets/Resources/Art/V10TileTemple.png,64,64,Hand-authored modular brick texture
+V10EdgeTemple,Assets/Resources/Art/V10EdgeTemple.png,64,12,Hand-authored terrain surface trim
+V10ColumnTemple,Assets/Resources/Art/V10ColumnTemple.png,40,256,"Hand-authored column, bevel and capital"
+V12ArchTemple,Assets/Resources/Art/V12ArchTemple.png,128,128,Hand-authored biome arch
+V12BraceTemple,Assets/Resources/Art/V12BraceTemple.png,64,64,Hand-authored platform bracket
+V12PropTemple,Assets/Resources/Art/V12PropTemple.png,96,96,Hand-authored biome-specific scenery
+V10BGBlood,Assets/Resources/Art/V10BGBlood.png,640,360,Hand-authored pixel architecture/atmosphere
+V10MidBlood,Assets/Resources/Art/V10MidBlood.png,640,360,Hand-authored transparent midground
+V10TileBlood,Assets/Resources/Art/V10TileBlood.png,64,64,Hand-authored modular brick texture
+V10EdgeBlood,Assets/Resources/Art/V10EdgeBlood.png,64,12,Hand-authored terrain surface trim
+V10ColumnBlood,Assets/Resources/Art/V10ColumnBlood.png,40,256,"Hand-authored column, bevel and capital"
+V12ArchBlood,Assets/Resources/Art/V12ArchBlood.png,128,128,Hand-authored biome arch
+V12BraceBlood,Assets/Resources/Art/V12BraceBlood.png,64,64,Hand-authored platform bracket
+V12PropBlood,Assets/Resources/Art/V12PropBlood.png,96,96,Hand-authored biome-specific scenery
+V10BGVoid,Assets/Resources/Art/V10BGVoid.png,640,360,Hand-authored pixel architecture/atmosphere
+V10MidVoid,Assets/Resources/Art/V10MidVoid.png,640,360,Hand-authored transparent midground
+V10TileVoid,Assets/Resources/Art/V10TileVoid.png,64,64,Hand-authored modular brick texture
+V10EdgeVoid,Assets/Resources/Art/V10EdgeVoid.png,64,12,Hand-authored terrain surface trim
+V10ColumnVoid,Assets/Resources/Art/V10ColumnVoid.png,40,256,"Hand-authored column, bevel and capital"
+V12ArchVoid,Assets/Resources/Art/V12ArchVoid.png,128,128,Hand-authored biome arch
+V12BraceVoid,Assets/Resources/Art/V12BraceVoid.png,64,64,Hand-authored platform bracket
+V12PropVoid,Assets/Resources/Art/V12PropVoid.png,96,96,Hand-authored biome-specific scenery
+V10BGRoyal,Assets/Resources/Art/V10BGRoyal.png,640,360,Hand-authored pixel architecture/atmosphere
+V10MidRoyal,Assets/Resources/Art/V10MidRoyal.png,640,360,Hand-authored transparent midground
+V10TileRoyal,Assets/Resources/Art/V10TileRoyal.png,64,64,Hand-authored modular brick texture
+V10EdgeRoyal,Assets/Resources/Art/V10EdgeRoyal.png,64,12,Hand-authored terrain surface trim
+V10ColumnRoyal,Assets/Resources/Art/V10ColumnRoyal.png,40,256,"Hand-authored column, bevel and capital"
+V12ArchRoyal,Assets/Resources/Art/V12ArchRoyal.png,128,128,Hand-authored biome arch
+V12BraceRoyal,Assets/Resources/Art/V12BraceRoyal.png,64,64,Hand-authored platform bracket
+V12PropRoyal,Assets/Resources/Art/V12PropRoyal.png,96,96,Hand-authored biome-specific scenery
+V12FXAxe0_0,Assets/Resources/Art/V12FXAxe0_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe0_1,Assets/Resources/Art/V12FXAxe0_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe0_2,Assets/Resources/Art/V12FXAxe0_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe0_3,Assets/Resources/Art/V12FXAxe0_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe0_4,Assets/Resources/Art/V12FXAxe0_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe0_5,Assets/Resources/Art/V12FXAxe0_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe0_6,Assets/Resources/Art/V12FXAxe0_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe0_7,Assets/Resources/Art/V12FXAxe0_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe1_0,Assets/Resources/Art/V12FXAxe1_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe1_1,Assets/Resources/Art/V12FXAxe1_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe1_2,Assets/Resources/Art/V12FXAxe1_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe1_3,Assets/Resources/Art/V12FXAxe1_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe1_4,Assets/Resources/Art/V12FXAxe1_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe1_5,Assets/Resources/Art/V12FXAxe1_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe1_6,Assets/Resources/Art/V12FXAxe1_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe1_7,Assets/Resources/Art/V12FXAxe1_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe2_0,Assets/Resources/Art/V12FXAxe2_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe2_1,Assets/Resources/Art/V12FXAxe2_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe2_2,Assets/Resources/Art/V12FXAxe2_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe2_3,Assets/Resources/Art/V12FXAxe2_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe2_4,Assets/Resources/Art/V12FXAxe2_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe2_5,Assets/Resources/Art/V12FXAxe2_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe2_6,Assets/Resources/Art/V12FXAxe2_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXAxe2_7,Assets/Resources/Art/V12FXAxe2_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow0_0,Assets/Resources/Art/V12FXBow0_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow0_1,Assets/Resources/Art/V12FXBow0_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow0_2,Assets/Resources/Art/V12FXBow0_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow0_3,Assets/Resources/Art/V12FXBow0_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow0_4,Assets/Resources/Art/V12FXBow0_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow0_5,Assets/Resources/Art/V12FXBow0_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow0_6,Assets/Resources/Art/V12FXBow0_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow0_7,Assets/Resources/Art/V12FXBow0_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow1_0,Assets/Resources/Art/V12FXBow1_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow1_1,Assets/Resources/Art/V12FXBow1_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow1_2,Assets/Resources/Art/V12FXBow1_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow1_3,Assets/Resources/Art/V12FXBow1_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow1_4,Assets/Resources/Art/V12FXBow1_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow1_5,Assets/Resources/Art/V12FXBow1_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow1_6,Assets/Resources/Art/V12FXBow1_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow1_7,Assets/Resources/Art/V12FXBow1_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow2_0,Assets/Resources/Art/V12FXBow2_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow2_1,Assets/Resources/Art/V12FXBow2_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow2_2,Assets/Resources/Art/V12FXBow2_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow2_3,Assets/Resources/Art/V12FXBow2_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow2_4,Assets/Resources/Art/V12FXBow2_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow2_5,Assets/Resources/Art/V12FXBow2_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow2_6,Assets/Resources/Art/V12FXBow2_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXBow2_7,Assets/Resources/Art/V12FXBow2_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber0_0,Assets/Resources/Art/V12FXSaber0_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber0_1,Assets/Resources/Art/V12FXSaber0_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber0_2,Assets/Resources/Art/V12FXSaber0_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber0_3,Assets/Resources/Art/V12FXSaber0_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber0_4,Assets/Resources/Art/V12FXSaber0_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber0_5,Assets/Resources/Art/V12FXSaber0_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber0_6,Assets/Resources/Art/V12FXSaber0_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber0_7,Assets/Resources/Art/V12FXSaber0_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber1_0,Assets/Resources/Art/V12FXSaber1_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber1_1,Assets/Resources/Art/V12FXSaber1_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber1_2,Assets/Resources/Art/V12FXSaber1_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber1_3,Assets/Resources/Art/V12FXSaber1_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber1_4,Assets/Resources/Art/V12FXSaber1_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber1_5,Assets/Resources/Art/V12FXSaber1_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber1_6,Assets/Resources/Art/V12FXSaber1_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber1_7,Assets/Resources/Art/V12FXSaber1_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber2_0,Assets/Resources/Art/V12FXSaber2_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber2_1,Assets/Resources/Art/V12FXSaber2_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber2_2,Assets/Resources/Art/V12FXSaber2_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber2_3,Assets/Resources/Art/V12FXSaber2_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber2_4,Assets/Resources/Art/V12FXSaber2_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber2_5,Assets/Resources/Art/V12FXSaber2_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber2_6,Assets/Resources/Art/V12FXSaber2_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSaber2_7,Assets/Resources/Art/V12FXSaber2_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear0_0,Assets/Resources/Art/V12FXSpear0_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear0_1,Assets/Resources/Art/V12FXSpear0_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear0_2,Assets/Resources/Art/V12FXSpear0_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear0_3,Assets/Resources/Art/V12FXSpear0_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear0_4,Assets/Resources/Art/V12FXSpear0_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear0_5,Assets/Resources/Art/V12FXSpear0_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear0_6,Assets/Resources/Art/V12FXSpear0_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear0_7,Assets/Resources/Art/V12FXSpear0_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear1_0,Assets/Resources/Art/V12FXSpear1_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear1_1,Assets/Resources/Art/V12FXSpear1_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear1_2,Assets/Resources/Art/V12FXSpear1_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear1_3,Assets/Resources/Art/V12FXSpear1_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear1_4,Assets/Resources/Art/V12FXSpear1_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear1_5,Assets/Resources/Art/V12FXSpear1_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear1_6,Assets/Resources/Art/V12FXSpear1_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear1_7,Assets/Resources/Art/V12FXSpear1_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear2_0,Assets/Resources/Art/V12FXSpear2_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear2_1,Assets/Resources/Art/V12FXSpear2_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear2_2,Assets/Resources/Art/V12FXSpear2_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear2_3,Assets/Resources/Art/V12FXSpear2_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear2_4,Assets/Resources/Art/V12FXSpear2_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear2_5,Assets/Resources/Art/V12FXSpear2_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear2_6,Assets/Resources/Art/V12FXSpear2_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSpear2_7,Assets/Resources/Art/V12FXSpear2_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff0_0,Assets/Resources/Art/V12FXStaff0_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff0_1,Assets/Resources/Art/V12FXStaff0_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff0_2,Assets/Resources/Art/V12FXStaff0_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff0_3,Assets/Resources/Art/V12FXStaff0_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff0_4,Assets/Resources/Art/V12FXStaff0_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff0_5,Assets/Resources/Art/V12FXStaff0_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff0_6,Assets/Resources/Art/V12FXStaff0_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff0_7,Assets/Resources/Art/V12FXStaff0_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff1_0,Assets/Resources/Art/V12FXStaff1_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff1_1,Assets/Resources/Art/V12FXStaff1_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff1_2,Assets/Resources/Art/V12FXStaff1_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff1_3,Assets/Resources/Art/V12FXStaff1_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff1_4,Assets/Resources/Art/V12FXStaff1_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff1_5,Assets/Resources/Art/V12FXStaff1_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff1_6,Assets/Resources/Art/V12FXStaff1_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff1_7,Assets/Resources/Art/V12FXStaff1_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff2_0,Assets/Resources/Art/V12FXStaff2_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff2_1,Assets/Resources/Art/V12FXStaff2_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff2_2,Assets/Resources/Art/V12FXStaff2_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff2_3,Assets/Resources/Art/V12FXStaff2_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff2_4,Assets/Resources/Art/V12FXStaff2_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff2_5,Assets/Resources/Art/V12FXStaff2_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff2_6,Assets/Resources/Art/V12FXStaff2_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXStaff2_7,Assets/Resources/Art/V12FXStaff2_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword0_0,Assets/Resources/Art/V12FXSword0_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword0_1,Assets/Resources/Art/V12FXSword0_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword0_2,Assets/Resources/Art/V12FXSword0_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword0_3,Assets/Resources/Art/V12FXSword0_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword0_4,Assets/Resources/Art/V12FXSword0_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword0_5,Assets/Resources/Art/V12FXSword0_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword0_6,Assets/Resources/Art/V12FXSword0_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword0_7,Assets/Resources/Art/V12FXSword0_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword1_0,Assets/Resources/Art/V12FXSword1_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword1_1,Assets/Resources/Art/V12FXSword1_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword1_2,Assets/Resources/Art/V12FXSword1_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword1_3,Assets/Resources/Art/V12FXSword1_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword1_4,Assets/Resources/Art/V12FXSword1_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword1_5,Assets/Resources/Art/V12FXSword1_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword1_6,Assets/Resources/Art/V12FXSword1_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword1_7,Assets/Resources/Art/V12FXSword1_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword2_0,Assets/Resources/Art/V12FXSword2_0.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword2_1,Assets/Resources/Art/V12FXSword2_1.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword2_2,Assets/Resources/Art/V12FXSword2_2.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword2_3,Assets/Resources/Art/V12FXSword2_3.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword2_4,Assets/Resources/Art/V12FXSword2_4.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword2_5,Assets/Resources/Art/V12FXSword2_5.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword2_6,Assets/Resources/Art/V12FXSword2_6.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12FXSword2_7,Assets/Resources/Art/V12FXSword2_7.png,96,96,Alpha-layered glow/core enhancement of 8-frame v12 sequence
+V12SpellFlame_0,Assets/Resources/Art/V12SpellFlame_0.png,128,128,Original animated elemental FX
+V12SpellFlame_1,Assets/Resources/Art/V12SpellFlame_1.png,128,128,Original animated elemental FX
+V12SpellFlame_2,Assets/Resources/Art/V12SpellFlame_2.png,128,128,Original animated elemental FX
+V12SpellFlame_3,Assets/Resources/Art/V12SpellFlame_3.png,128,128,Original animated elemental FX
+V12SpellFlame_4,Assets/Resources/Art/V12SpellFlame_4.png,128,128,Original animated elemental FX
+V12SpellFlame_5,Assets/Resources/Art/V12SpellFlame_5.png,128,128,Original animated elemental FX
+V12SpellFlame_6,Assets/Resources/Art/V12SpellFlame_6.png,128,128,Original animated elemental FX
+V12SpellFlame_7,Assets/Resources/Art/V12SpellFlame_7.png,128,128,Original animated elemental FX
+V12SpellFrost_0,Assets/Resources/Art/V12SpellFrost_0.png,128,128,Original animated elemental FX
+V12SpellFrost_1,Assets/Resources/Art/V12SpellFrost_1.png,128,128,Original animated elemental FX
+V12SpellFrost_2,Assets/Resources/Art/V12SpellFrost_2.png,128,128,Original animated elemental FX
+V12SpellFrost_3,Assets/Resources/Art/V12SpellFrost_3.png,128,128,Original animated elemental FX
+V12SpellFrost_4,Assets/Resources/Art/V12SpellFrost_4.png,128,128,Original animated elemental FX
+V12SpellFrost_5,Assets/Resources/Art/V12SpellFrost_5.png,128,128,Original animated elemental FX
+V12SpellFrost_6,Assets/Resources/Art/V12SpellFrost_6.png,128,128,Original animated elemental FX
+V12SpellFrost_7,Assets/Resources/Art/V12SpellFrost_7.png,128,128,Original animated elemental FX
+V12SpellStorm_0,Assets/Resources/Art/V12SpellStorm_0.png,128,128,Original animated elemental FX
+V12SpellStorm_1,Assets/Resources/Art/V12SpellStorm_1.png,128,128,Original animated elemental FX
+V12SpellStorm_2,Assets/Resources/Art/V12SpellStorm_2.png,128,128,Original animated elemental FX
+V12SpellStorm_3,Assets/Resources/Art/V12SpellStorm_3.png,128,128,Original animated elemental FX
+V12SpellStorm_4,Assets/Resources/Art/V12SpellStorm_4.png,128,128,Original animated elemental FX
+V12SpellStorm_5,Assets/Resources/Art/V12SpellStorm_5.png,128,128,Original animated elemental FX
+V12SpellStorm_6,Assets/Resources/Art/V12SpellStorm_6.png,128,128,Original animated elemental FX
+V12SpellStorm_7,Assets/Resources/Art/V12SpellStorm_7.png,128,128,Original animated elemental FX

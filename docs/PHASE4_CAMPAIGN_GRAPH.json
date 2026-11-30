@@ -1,0 +1,249 @@
+[
+  {
+    "level": 1,
+    "width": 34,
+    "split": 15,
+    "next": 17.4,
+    "floor": [
+      [
+        0,
+        15,
+        0
+      ],
+      [
+        17.4,
+        34,
+        0
+      ],
+      [
+        7,
+        12,
+        1.7
+      ]
+    ],
+    "boxes": 3,
+    "rooms": [
+      1,
+      2
+    ],
+    "box_positions": [
+      {
+        "id": "L01-B01",
+        "room": "a",
+        "spawn": [
+          4.2,
+          0.0
+        ],
+        "seal": [
+          6.7,
+          0.0
+        ]
+      },
+      {
+        "id": "L01-B02",
+        "room": "b",
+        "spawn": [
+          20.3,
+          0.0
+        ],
+        "seal": [
+          23.1,
+          0.0
+        ]
+      },
+      {
+        "id": "L01-B03",
+        "room": "b",
+        "spawn": [
+          27.0,
+          0.0
+        ],
+        "seal": [
+          25.2,
+          0.0
+        ]
+      }
+    ],
+    "dependency_design_model": {
+      "SPAWN": [],
+      "SLIME_A": [
+        "SPAWN"
+      ],
+      "RELAY": [
+        "SPAWN"
+      ],
+      "B01": [
+        "RELAY"
+      ],
+      "BRIDGE": [
+        "B01"
+      ],
+      "GATE_A": [
+        "SLIME_A",
+        "B01"
+      ],
+      "ROOM_B": [
+        "GATE_A",
+        "BRIDGE"
+      ],
+      "SLIME_B": [
+        "ROOM_B"
+      ],
+      "B02": [
+        "ROOM_B"
+      ],
+      "B03": [
+        "B02"
+      ],
+      "EXIT": [
+        "B03",
+        "SLIME_B"
+      ]
+    }
+  },
+  {
+    "level": 2,
+    "width": 44,
+    "split": 18,
+    "next": 21.2,
+    "floor": [
+      [
+        0,
+        8,
+        0
+      ],
+      [
+        8,
+        13,
+        0
+      ],
+      [
+        8,
+        13,
+        -1.35
+      ],
+      [
+        13,
+        18,
+        0
+      ],
+      [
+        21.2,
+        44,
+        0
+      ],
+      [
+        28,
+        35,
+        1.9
+      ]
+    ],
+    "boxes": 4,
+    "rooms": [
+      2,
+      2
+    ],
+    "box_positions": [
+      {
+        "id": "L02-B01",
+        "room": "a",
+        "spawn": [
+          4.5,
+          0.0
+        ],
+        "seal": [
+          6.6,
+          0.0
+        ]
+      },
+      {
+        "id": "L02-B02",
+        "room": "a",
+        "spawn": [
+          14.3,
+          0.0
+        ],
+        "seal": [
+          16.0,
+          0.0
+        ]
+      },
+      {
+        "id": "L02-B03",
+        "room": "b",
+        "spawn": [
+          25.4,
+          0.0
+        ],
+        "seal": [
+          27.7,
+          0.0
+        ]
+      },
+      {
+        "id": "L02-B04",
+        "room": "b",
+        "spawn": [
+          36.1,
+          0.0
+        ],
+        "seal": [
+          38.1,
+          0.0
+        ]
+      }
+    ],
+    "dependency_design_model": {
+      "SPAWN": [],
+      "SLIME_A": [
+        "SPAWN"
+      ],
+      "LOW_RELAY": [
+        "SPAWN"
+      ],
+      "B01": [
+        "LOW_RELAY"
+      ],
+      "B02": [
+        "B01"
+      ],
+      "MELEE_A_RC2": [
+        "SPAWN"
+      ],
+      "GATE_A": [
+        "B02",
+        "SLIME_A",
+        "MELEE_A_RC2"
+      ],
+      "ROOM_B": [
+        "GATE_A"
+      ],
+      "GUARD": [
+        "ROOM_B"
+      ],
+      "KEY": [
+        "GUARD"
+      ],
+      "CAGE": [
+        "KEY"
+      ],
+      "B03": [
+        "CAGE"
+      ],
+      "B04": [
+        "B03"
+      ],
+      "SLIME_B": [
+        "ROOM_B"
+      ],
+      "MELEE_B_RC2": [
+        "ROOM_B"
+      ],
+      "EXIT": [
+        "B04",
+        "SLIME_B",
+        "MELEE_B_RC2"
+      ]
+    }
+  }
+]

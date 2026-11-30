@@ -1,0 +1,125 @@
+PASS 1: 285 poses x 4 outfits x 2 layers (2,280) + menu, scarf, hair, blink, rig, vine assets decode and metadata present.
+PASS 2: 24 weapon materials, 216 aura frames, 576 combat effect frames. This validates resources, not hitbox execution.
+PASS 3: 10 biome materials + 10 variants + 10 edges, vine sequence, single current hero generation and outfit arms wired in source.
+PASS 4: 1,010 assets absent from active project; no archived GUID in inspected serialized text/C#; unique remaining GUIDs: 5683
+PASS 5: RC3 art replacement hashes, 18 SFX file headers and peak levels, 36 mastered tracks, audio routing. No subjective listening.
+PASS 6: archived assets AND metadata byte-identical to RC2; 11 scenes and selected puzzle/save/input/difficulty files unchanged; retained art GUIDs unchanged; version-only ProjectSettings change.
+NOT RUN: Unity compilation, runtime import/dependency audit, Play Mode, graphics review, audio listening, campaign, save migration, profiler, build.
+
+--- RC2 active gameplay regression ---
+PASS: 36 rune/input combinations (3 ordinary accepted); selected-element call, locked/carry/station/link guards and seal charge/type checks wired. Model, not C# execution.
+PASS: 2–6 mirror circuit geometry; each node exactly one valid orientation among 4/8; all nodes reachable in ideal gallery model; no duplicate orientations.
+PASS: 14 plans support new gallery enemies; 7 first-room lever layouts use existing gallery/pit/decks (ideal geometry, no physical reachability claim).
+PASS: normal ranged attack source parity with 7.5/9 baseline, 18 independent projectile distance simulations; retains wall sweep.
+PASS: 19 RGBA assets, hashes, GUIDs; all ladder renderers route to vines; 2-chip top HUD and mouse guard at four logical widths; record isolation wiring.
+NOT RUN: Unity compiler, Play Mode, geometry/collision traversal, input feel, actual charge and enemy combat, all 10 clears, FPS, Windows build.
+
+--- Historical suite, unchanged ---
+check_ascension_contract.py: FAIL (legacy expectation; see RC3_QA.md)
+Traceback (most recent call last):
+  File "/tmp/rc3/tools/check_ascension_contract.py", line 7, in <module>
+    path=p/r['path'];assert path.exists() and Path(str(path)+'.meta').exists(),r
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'name': 'AscHeroIdle0', 'path': 'Assets/Resources/Art/AscHeroIdle0.png', 'width': '112', 'height': '112', 'provenance': 'original articulated pixel hero'}
+
+check_combat_fidelity.py: FAIL (legacy expectation; see RC3_QA.md)
+PASS: 728 PNGs / 106 sequences; all sequences have distinct frame payloads, hashes, metadata, transparent backgrounds and opaque pixels.
+Traceback (most recent call last):
+  File "/tmp/rc3/tools/check_combat_fidelity.py", line 20, in <module>
+    assert 'CFAura' in rig and 'dungeon.WeaponElement>0' in rig and 'dungeon.SpearExtension' in rig and 'CFX' in fx and 'CFImpact' in combat and '"P16CF"+shape' in bolt
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+check_phase2_acceptance.py: FAIL (legacy expectation; see RC3_QA.md)
+Traceback (most recent call last):
+  File "/tmp/rc3/tools/check_phase2_acceptance.py", line 9, in <module>
+    f=p/r['path'];assert f.is_file() and f.with_suffix('.png.meta').is_file();assert hashlib.sha256(f.read_bytes()).hexdigest()==r['sha256']
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+check_phase3_crystal.py: PASS
+PASS: 14 new art modules, SHA256, RGBA, point filtering, no mipmaps
+PASS: authored source contains 5 boxes on supported surfaces, 6 climb paths, 7 enemies, independent Level03 entry; 2.4/0/-1.4 tiers
+PASS: authored dependency MODEL has no cycle, reaches EXIT with no gold/chest; removing each mandatory model node blocks EXIT (not a runtime proof).
+PASS: lower floor above fall threshold, lift top matches high floor and horizontal gap 0.025m; mandatory climbs use ladders/lift rather than double jump (ideal geometry only).
+PASS: unique Unity asset GUIDs: 5683
+NOT RUN: Unity compile, input/physics playthrough, cage/mirror interaction, station gameplay, lift contact, actual time 8–12 minutes, frame rate, visual parity.
+
+check_phase4_campaign.py: PASS
+PASS: authored Level01/02 branches; 7 wood boxes, 7 enemies; spawn/seal positions on design surfaces; 6 climb routes
+PASS: bridge source wiring, cage/key linkage, theoretical dash travel 3.22m and lower floor recovery threshold (not collision test)
+PASS: 2 explicit dependency models have complete exit closure; each mandatory node blocks exit; no gold/chest dependencies
+PASS: 10 PNG assets, alpha mode, SHA256, point filtering and no mipmaps
+PASS: five boss pattern branches, locked target/aim, dedicated telegraph and line-of-sight damage predicate (source check)
+NOT RUN: Unity compile, physics, playthrough, boss warning render, timing, art parity, FPS, Windows build; levels 04–10 layout overhaul pending.
+
+check_phase5_rpg.py: PASS
+PASS: 6 distinct special icons and 1 original footstep, hashes and import metadata
+PASS: source wiring for all 5 confirmations, retained ownership, costs and HUD, rank perks, backup, five audio channels, display and accessibility settings
+PASS: abstract inventory model for 480 two-slot ownership states; drop/pick/scene-commit conservation (not Unity runtime)
+PASS: abstract 60 rank/mastery combinations, positive costs/cooldowns
+PASS: 29 integer and 40 float progression key names, isolated Unity editor QA is included but not executed
+NOT RUN: Unity compile, actual purchases, rank combat, save migration, render 720p/1080p, audio mixer, 10-level gameplay, FPS. Phase 4 map overhaul remains incomplete; optional extended magic excluded.
+
+check_rc2.py: PASS
+PASS: 36 rune/input combinations (3 ordinary accepted); selected-element call, locked/carry/station/link guards and seal charge/type checks wired. Model, not C# execution.
+PASS: 2–6 mirror circuit geometry; each node exactly one valid orientation among 4/8; all nodes reachable in ideal gallery model; no duplicate orientations.
+PASS: 14 plans support new gallery enemies; 7 first-room lever layouts use existing gallery/pit/decks (ideal geometry, no physical reachability claim).
+PASS: normal ranged attack source parity with 7.5/9 baseline, 18 independent projectile distance simulations; retains wall sweep.
+PASS: 19 RGBA assets, hashes, GUIDs; all ladder renderers route to vines; 2-chip top HUD and mouse guard at four logical widths; record isolation wiring.
+NOT RUN: Unity compiler, Play Mode, geometry/collision traversal, input feel, actual charge and enemy combat, all 10 clears, FPS, Windows build.
+
+check_release1.py: FAIL (legacy expectation; see RC3_QA.md)
+Traceback (most recent call last):
+  File "/tmp/rc3/tools/check_release1.py", line 11, in <module>
+    f=p/x['path']; assert hashlib.sha256(f.read_bytes()).hexdigest()==x['sha256']; meta=Path(str(f)+'.meta'); assert meta.exists()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+check_v015_upgrade.py: FAIL (legacy expectation; see RC3_QA.md)
+PASS: 63 distinct RGBA sprites, point filtering and metadata
+Traceback (most recent call last):
+  File "/tmp/rc3/tools/check_v015_upgrade.py", line 13, in <module>
+    f=audio/(n+'.ogg');assert f.stat().st_size>40000;assert 'loadType: 2' in Path(str(f)+'.meta').read_text();assert (p/'docs/music_scores'/(n+'.mid')).exists()
+                              ~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 517, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/rc3/Assets/Resources/Audio/P15MenuMusic.ogg'
+
+check_v016_upgrade.py: FAIL (legacy expectation; see RC3_QA.md)
+Traceback (most recent call last):
+  File "/tmp/rc3/tools/check_v016_upgrade.py", line 8, in <module>
+    f=P/r['path'];assert hashlib.sha256(f.read_bytes()).hexdigest()==r['sha256'];im=Image.open(f);assert im.mode=='RGBA' and im.size==(int(r['width']),int(r['height']));im.verify();m=f.with_suffix('.png.meta').read_text();assert 'filterMode: 0' in m and 'enableMipMap: 0' in m
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+check_v020_world.py: PASS
+PASS: exact C# coordinate export; 14 distinct room slot layouts, 55 new ordinary crates plus 12 preserved early crates = 67; 5 dedicated boss crates remain separate
+PASS: all 110 new spawn/seal endpoints supported by authored planes; distinct same-tier positions, low floor above recovery threshold, upper decks fit before room/arena gates
+PASS: 7 authored dependency MODELS reach exit without gold/chest; each of 55 ordinary crates mandatory; 10 cage sources, 10 mirror locks, 10 link dependencies, 1 new station. Not a playthrough.
+PASS: 200 PNG, checksums, point filtering; 152 inherited sprite revisions preserve alpha geometry; 40 new phase effects, 7 landmark modules, 1 warning
+PASS: source wiring for attack budget, projectile lifecycle cap, locked snapshot ellipse warning/impact, mode selection, station-only charge, ladder selection, versioned records and backup
+NOT RUN: Unity import/compile/Play Mode, real collider traversal, attack behavior and boss clearance, save migration in Editor, audio, frame rate, visual acceptance or Windows build.
+
+check_v10_contract.py: PASS
+PASS: no gold / chest predicate in gate and boss; all required rune talents unlocked or Level03/04 station provided
+PASS: crate counts by chapter: [3, 4, 5, 5, 6, 6, 8, 9, 10, 11] total 67
+PASS: acyclic prior-seal dependencies: 7 unlocks, 5 charges, 3 key sources
+PASS: tutorial fade, additional rewards, DX11 settings, per-boss attack switch, progress map present
+NOT RUN: C# compiler, Unity editor, runtime audit, jump and carry verification, GPU / FPS
+
+check_v12_contract.py: FAIL (legacy expectation; see RC3_QA.md)
+PASS: all 5471 PNG and 65 WAV decode and have import metadata
+Traceback (most recent call last):
+  File "/tmp/rc3/tools/check_v12_contract.py", line 15, in <module>
+    assert (a/(n+'.png')).exists(),n
+           ~~~~~~~~~~~~~~~~~~~~~^^
+AssertionError: V11HeroCharge0
+
+validate_project.py: FAIL (legacy expectation; see RC3_QA.md)
+Traceback (most recent call last):
+  File "/tmp/rc3/tools/validate_project.py", line 15, in <module>
+    p=art/(n+'.png'); assert p.is_file() and p.with_suffix('.png.meta').is_file(), n
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DHeroPSpear4

@@ -1,0 +1,4 @@
+PASS reference mirror orientations: A=2 (2 rotations from start), B=0 (3 rotations from start).
+PASS ideal jump height 1.227 m; elevated seals .92 m / .73 + .79 m; high relay requires double jump and box.
+PASS mandatory skill cost <= first chest reward, independent of optional coin pickup.
+NOT VERIFIED: actual paths, clearance at runtime, collisions, player controls, timing, AI and balance.

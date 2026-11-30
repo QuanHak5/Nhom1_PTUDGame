@@ -1,0 +1,10 @@
+PASS 1: 2280 pose sprites, 285 pose keys, four different silhouettes for every key.
+PASS 2: 128 distinct loop frames, eight 16-frame sequences.
+PASS 3: 32 menu frames, 48 scarf frames, 12 arm sprites, four portraits and runtime/menu cosmetic-layer references.
+PASS 4: 5707 unique asset GUIDs; all C# lexical delimiter checks (not compilation).
+PASS 5: 2376 PNGs replaced vs RC4, 128 added; 104 obsolete overlays and metadata byte-exact in archive. Existing meta, scenes, input, anchors, audio and other gameplay scripts preserved.
+PASS 2: 11 optical circuits have an intended solution, scrambled starts not solved, 6 absorber placements verified; 2 one-turn alternative receiver paths observed (allowed optical solutions, not forced sequence).
+PASS 3: 11 boss phases modeled, dual-pad/manual activation routing checked in source; no added mana or shop dependency.
+PASS 4: contextual relay registry, hints, boss retry, AI separation/guard, axe break, exact element gate and RC4 record/backup hooks present.
+PASS 6: inherited RC4 optical and boss model + source contract checks executed above.
+NOT RUN: Unity compilation/import, gameplay, visual acceptance, FPS, save round-trip, Windows build, beta, store approval.

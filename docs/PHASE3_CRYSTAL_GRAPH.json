@@ -1,0 +1,189 @@
+{
+  "boxes": [
+    {
+      "room": "a",
+      "id": "B01",
+      "rune": "Stone",
+      "spawn": [
+        4.1,
+        0.0
+      ],
+      "seal": [
+        7.3,
+        0.0
+      ]
+    },
+    {
+      "room": "a",
+      "id": "B02",
+      "rune": "Wood",
+      "spawn": [
+        14.2,
+        0.0
+      ],
+      "seal": [
+        19.6,
+        0.0
+      ]
+    },
+    {
+      "room": "b",
+      "id": "B03",
+      "rune": "Storm",
+      "spawn": [
+        28.5,
+        0.0
+      ],
+      "seal": [
+        34.5,
+        0.0
+      ]
+    },
+    {
+      "room": "b",
+      "id": "B04",
+      "rune": "Frost",
+      "spawn": [
+        38.5,
+        -1.4
+      ],
+      "seal": [
+        42.0,
+        -1.4
+      ]
+    },
+    {
+      "room": "b",
+      "id": "B05",
+      "rune": "Wood",
+      "spawn": [
+        49.0,
+        2.4
+      ],
+      "seal": [
+        53.0,
+        2.4
+      ]
+    }
+  ],
+  "surfaces": [
+    [
+      0,
+      36,
+      0
+    ],
+    [
+      44,
+      60,
+      0
+    ],
+    [
+      36,
+      44,
+      -1.4
+    ],
+    [
+      8,
+      17,
+      2.4
+    ],
+    [
+      26,
+      32,
+      2.4
+    ],
+    [
+      47,
+      55,
+      2.4
+    ]
+  ],
+  "dependencies_design_model": {
+    "SPAWN": [],
+    "BOW": [
+      "SPAWN"
+    ],
+    "COMBAT_A": [
+      "BOW",
+      "MELEE_A_RC2"
+    ],
+    "MELEE_A_RC2": [
+      "SPAWN"
+    ],
+    "RELAY_A": [
+      "SPAWN"
+    ],
+    "B01": [
+      "COMBAT_A",
+      "RELAY_A"
+    ],
+    "ARROW": [
+      "BOW"
+    ],
+    "B02": [
+      "B01",
+      "ARROW"
+    ],
+    "GATE1": [
+      "B01",
+      "B02",
+      "COMBAT_A"
+    ],
+    "COMBAT_B": [
+      "GATE1",
+      "MELEE_B_RC2"
+    ],
+    "MELEE_B_RC2": [
+      "GATE1"
+    ],
+    "K01": [
+      "COMBAT_B"
+    ],
+    "CAGE01": [
+      "K01"
+    ],
+    "MIRROR": [
+      "COMBAT_B"
+    ],
+    "STORM_CHARGE": [
+      "CAGE01",
+      "MIRROR"
+    ],
+    "B03": [
+      "STORM_CHARGE"
+    ],
+    "LIFT": [
+      "B03"
+    ],
+    "FROST_CHARGE": [
+      "GATE1"
+    ],
+    "B04": [
+      "B03",
+      "FROST_CHARGE"
+    ],
+    "BRIDGE": [
+      "B04"
+    ],
+    "RELAY_B": [
+      "LIFT",
+      "BRIDGE"
+    ],
+    "B05": [
+      "B04",
+      "RELAY_B"
+    ],
+    "SHORTCUT": [
+      "B05"
+    ],
+    "GATE2": [
+      "B03",
+      "B04",
+      "B05",
+      "COMBAT_B"
+    ],
+    "EXIT": [
+      "GATE2"
+    ]
+  }
+}

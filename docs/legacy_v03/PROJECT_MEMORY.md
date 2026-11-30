@@ -1,0 +1,11 @@
+# Bộ nhớ chính thức v0.3 — Elemental Dungeons
+- User yêu cầu chuyển từ robot công nghiệp sang chiến binh tóc xanh, hầm ngục fantasy đa dạng, hành động/giải đố, quái, rương, vàng, shop, kỹ năng nhiệm vụ và hộp nguyên tố. Giữ side-scrolling 2D và cơ chế vật lý của nhóm.
+- Unity 6000.6.2f1; giữ nguyên các package, ProjectSettings và GUID Scene gốc. Không tự nâng cấp render pipeline. Legacy Input Manager vẫn dùng như v0.2.
+- Runtime entry: DemoScene.Awake -> DungeonFactory.Build. Source scenes `Assets/Scenes/MainMenu.unity` và `Level01..10.unity`, `baked=0`. Không mở cảnh generated của v0.2; không chạy legacy generator/smoke cho campaign mới. Legacy code giữ để tham khảo.
+- DungeonDesign là catalog 10 chương/biome, 2 phòng mỗi chương, 5 loại hộp và 9 kỹ năng/trang bị. DungeonFactory tạo layout, quái, rương, bệ, cổng, cầu/bè, trap, vật trang trí.
+- Player/Box giữ cơ chế Rigidbody2D từ nhóm; mở rộng Dash, DoubleJump, rune movement, sprite frame animation. DungeonRun quản lý state, UI, combat, shop, lưu tiến trình, checkpoint. DungeonRoom/DungeonSeal kiểm tra các điều kiện mở cửa.
+- Cửa yêu cầu tất cả quái chết, tất cả seal đúng, chest mở, thêm talent bắt buộc ở phòng 1 chương 2–7. Seal latch. T reset crate positions và giữ seal; hộp rơi tự quay lại. Heavy khóa trục X trước khi học Might. Q sạc hộp gần nhất chưa sạc; nếu không có hộp gần mới cast spell đã chọn.
+- Gold/kỹ năng ghi khi hoàn thành màn. Save prefix `BPA.Dungeon.v03.`; không thay thế tiến độ v0.2. Chết sau checkpoint có thể hồi sinh, giữ state của run, trừ điểm. Restart toàn màn hủy thay đổi chưa lưu.
+- Sprite PNG và WAV gốc được tạo bằng tools/generate_dungeon_assets.py; không dùng tài nguyên lấy từ Soul Knight hay Shutterstock. Cần lưu giấy phép cho asset nhập sau này.
+- Trạng thái: đã tạo source và thực hiện kiểm tra tĩnh; **chưa chạy Unity, chưa xác nhận compile, runtime, cân bằng hoặc build EXE**. Thực hiện test plan và lưu lỗi thật trước khi phát triển thêm. Không coi giả định là kết quả test.
+- Tài liệu lịch sử trước v0.3 được lưu `docs/legacy_v02/`.

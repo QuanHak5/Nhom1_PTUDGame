@@ -1,0 +1,18 @@
+PASS: required PNG sprites and import metadata: 485
+PASS: required WAV clips and metadata: 53
+PASS: unique asset GUIDs: 652
+PASS: scene indices and Build Settings GUIDs: 11
+PASS: lexical delimiter balance for C# files (not compilation)
+PASS: arithmetic lower bound of first chamber chest alone covers mandatory talent for chapters 2–7
+NOT RUN: Unity import/compile, runtime, spawn audit, playthrough, gameplay balance, Windows build.
+Chapter 01: 3 seals, combined room widths 67 units, boss arena False
+Chapter 02: 4 seals, combined room widths 76 units, boss arena False
+Chapter 03: 5 seals, combined room widths 104 units, boss arena False
+Chapter 04: 5 seals, combined room widths 104 units, boss arena False
+Chapter 05: 6 seals, combined room widths 132 units, boss arena True
+Chapter 06: 6 seals, combined room widths 114 units, boss arena False
+Chapter 07: 7 seals, combined room widths 159 units, boss arena True
+Chapter 08: 8 seals, combined room widths 170 units, boss arena True
+Chapter 09: 9 seals, combined room widths 181 units, boss arena True
+Chapter 10: 10 seals, combined room widths 192 units, boss arena True
+PASS: source contracts and arithmetic. NOT a compile, runtime or solution test.

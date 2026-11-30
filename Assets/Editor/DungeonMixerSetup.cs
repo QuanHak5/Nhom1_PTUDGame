@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Assemblies;
 using UnityEngine.Audio;
 namespace BoxPusher.Editor {
  public static class DungeonMixerSetup {
@@ -13,7 +14,7 @@ namespace BoxPusher.Editor {
    if(EditorApplication.isPlayingOrWillChangePlaymode){Debug.LogWarning("Stop Play mode before creating the mixer.");return;}
    if(AssetDatabase.LoadAssetAtPath<AudioMixer>(path)){Debug.Log("DungeonMixer already exists; existing settings preserved.");return;}
    try{
-    var t=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("UnityEditor.Audio.AudioMixerController",false)).FirstOrDefault(a=>a!=null);
+    var t=CurrentAssemblies.GetLoadedAssemblies().Select(a=>a.GetType("UnityEditor.Audio.AudioMixerController",false)).FirstOrDefault(a=>a!=null);
     if(t==null)throw new InvalidOperationException("AudioMixerController unavailable in this editor version.");
     const BindingFlags flags=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static|BindingFlags.Instance;
     var make=t.GetMethod("CreateMixerControllerAtPath",flags);var create=t.GetMethod("CreateNewGroup",flags);var add=t.GetMethod("AddChildToParent",flags);

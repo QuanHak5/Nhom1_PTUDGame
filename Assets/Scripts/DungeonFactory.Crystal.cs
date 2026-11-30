@@ -7,9 +7,7 @@ namespace BoxPusher
         private void BuildCrystalDungeon(Camera cam)
         {
             const float width=60f, split=24f, pitLeft=36f,pitRight=44f, low=-1.4f,high=2.4f;
-            var player=SceneFactory.CreateActor(SceneFactory.PlayerPrefab,root);
-            player.transform.position=new Vector2(1.7f,.64f);player.GetComponent<Rigidbody2D>().position=player.transform.position;
-            var hero=player.GetComponent<Player>();run.Setup(level,hero,58f,0);
+            var hero=CampaignHero(58f);
             var a=CrystalRoom(0,0,split,23.4f,new Vector2(20.8f,.5f));
             var b=CrystalRoom(1,split,56f,55.4f,new Vector2(54.4f,.5f));
             Floor(0,pitLeft,-1,1);Floor(pitRight,width-pitRight,-1,1);Floor(pitLeft,pitRight-pitLeft,low-.8f,.8f);
@@ -87,21 +85,36 @@ namespace BoxPusher
             Draw("Khung cổng","V12Arch"+biome,new Vector2(gateX,3.8f),new Vector2(1.5f,7.6f),-1);
             var chest=Draw("Rương chiến đấu","V11ChestRare",reward,new Vector2(.95f,.78f),4);r.SetChest(chest,reward,DungeonDesign.ChestGold(level,index));return r;
         }
-        private DungeonSeal CrystalBox(DungeonRoom r,string id,Rune rune,Vector2 spawn,Vector2 at)
+        private DungeonRuneBox SpawnCrystalCrate(string id,Rune rune,Vector2 spawn,
+            DungeonPositionId placement=DungeonPositionId.None,float minX=0f,float maxX=0f)
         {
             var actor=SceneFactory.CreateActor(rune==Rune.Stone?SceneFactory.HeavyPrefab:rune==Rune.Wood?SceneFactory.BoxPrefab:SceneFactory.EnergyPrefab,root);
-            actor.name=id+" • "+rune;Vector2 pos=spawn+Vector2.up*.48f;actor.transform.position=pos;actor.GetComponent<Rigidbody2D>().position=pos;
-            var box=actor.AddComponent<DungeonRuneBox>();box.Setup(run,rune,pos);run.Crates.Add(box);
-            var o=Obj("Seal "+id,at);var lamp=DemoArt.Paint(o,"DSeal"+rune,new Vector2(1.25f,.32f),3);var s=o.AddComponent<DungeonSeal>();s.Setup(r,rune,r.Seals.Count,lamp);s.PuzzleCrate=box;r.Seals.Add(s);
+            actor.name=id+" • "+rune;
+            Vector2 pos=PlaceAnchor(actor.transform,placement,spawn+Vector2.up*.48f,minX,maxX);
+            actor.transform.position=pos;actor.GetComponent<Rigidbody2D>().position=pos;
+            var box=actor.AddComponent<DungeonRuneBox>();box.Setup(run,rune,pos);run.Crates.Add(box);return box;
+        }
+        private DungeonSeal CrystalBox(DungeonRoom r,string id,Rune rune,Vector2 spawn,Vector2 at,bool optional=false,
+            DungeonPositionId placement=DungeonPositionId.None,float minX=0f,float maxX=0f)
+        {
+            var box=SpawnCrystalCrate(id,rune,spawn,placement,minX,maxX);
+            var o=Obj("Seal "+id,at);var lamp=DemoArt.Paint(o,"DSeal"+rune,new Vector2(1.25f,.32f),3);var s=o.AddComponent<DungeonSeal>();s.Setup(r,rune,r.Seals.Count,lamp,optional);s.PuzzleCrate=box;if(!optional)r.Seals.Add(s);
             Draw("Dấu ấn "+id,"DIcon"+rune,at+Vector2.up*1.55f,Vector2.one*.42f,-2);return s;
         }
-        private void CrystalRelay(DungeonSeal seal,string id,Vector2 floor)
-        {var v=Draw(id,"RC2Lever"+seal.Element+"Off",floor+Vector2.up*.34f,new Vector2(.56f,.68f),6);var relay=v.gameObject.AddComponent<DungeonRelay>();relay.Setup(run,seal,floor.y);seal.RequireRelay(relay);}
+        private DungeonRelay CrystalRelay(DungeonSeal seal,string id,Vector2 floor)
+        {var v=Draw(id,"RC2Lever"+seal.Element+"Off",floor+Vector2.up*.34f,new Vector2(.56f,.68f),6);var relay=v.gameObject.AddComponent<DungeonRelay>();relay.Setup(run,seal,floor.y);seal.RequireRelay(relay);return relay;}
         private void CrystalSupply(Vector2 p){Draw("Giá cung miễn phí","DShopBow",p,Vector2.one*.65f,5);run.BowSupplies.Add(p);}
         private void CrystalEnemy(DungeonRoom r,Foe kind,float x,float y,float left,float right)
         {var v=Draw(kind.ToString(),"AscFoe"+kind+"0",new Vector2(x,y),kind==Foe.Bat?new Vector2(1.12f,.86f):new Vector2(.95f,1),7);var e=v.gameObject.AddComponent<DungeonEnemy>();e.Setup(r,kind,v.transform.position,left,right);r.Enemies.Add(e);}
-        private void CrystalBonus(DungeonRoom room,DungeonSeal seal,Vector2 p,int gold)
-        {var c=Draw("Rương nhánh tùy chọn","V11ChestRare",p,new Vector2(.86f,.76f),4).gameObject.AddComponent<DungeonBonusChest>();c.Setup(run,gold,room);c.RequiredSeal=seal;run.BonusChests.Add(c);}
+        private DungeonBonusChest CrystalBonus(DungeonRoom room,DungeonSeal seal,Vector2 p,int gold,
+            DungeonPositionId placement=DungeonPositionId.None,float minX=0f,float maxX=0f)
+        {
+            var actor=Draw("Rương nhánh tùy chọn","V11ChestRare",p,new Vector2(.86f,.76f),4).gameObject;
+            if(placement!=DungeonPositionId.None)
+                actor.transform.position=PlaceAnchor(actor.transform,placement,p,minX,maxX);
+            var c=actor.AddComponent<DungeonBonusChest>();
+            c.Setup(run,gold,room);c.RequiredSeal=seal;run.BonusChests.Add(c);return c;
+        }
         private void CrystalDeck(string name,float x,float w,float y)
         {var v=Draw(name,"P3Stone",new Vector2(x+w*.5f,y-.11f),new Vector2(w,.22f),2,null,true);var c=v.gameObject.AddComponent<BoxCollider2D>();c.size=new Vector2(w,.22f);c.usedByEffector=true;v.gameObject.AddComponent<PlatformEffector2D>().useOneWay=true;
          Draw("Viền gạch pha lê","P3Edge",new Vector2(x+w*.5f,y-.025f),new Vector2(w,.13f),3,null,true);

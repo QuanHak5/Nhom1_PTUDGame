@@ -28,7 +28,7 @@ Các script và asset mới có `.meta` đi kèm. Các Scene, Prefab và GUID đ
 | Ca | Kết quả |
 | --- | --- |
 | Biên dịch | Unity 6000.6.2f1 Batch Mode biên dịch C# thành công. Sau chỉnh sửa, log biên dịch không còn `UAC0009` và `UAC0005`. |
-| Edit Mode | Kiểm tra schema và render Direct3D11 cho Level01–Level10, mỗi màn có năm lớp nền đúng biome. Bật/tắt chế độ giữ mục chọn và nháp; đổi màn và đóng cửa sổ dọn Preview Scene. Chỉ xem giữ nguyên dữ liệu Level Override. |
+| Edit Mode | Kiểm tra sơ đồ và render Direct3D11 cho Level01–Level10, mỗi màn có năm lớp nền đúng biome. Bật/tắt chế độ giữ mục chọn và nháp. Đổi màn và đóng cửa sổ dọn Preview Scene. Chỉ xem giữ nguyên dữ liệu Level Override. |
 | Chỉnh tọa độ | Apply, Revert, Về mặc định, Unity Undo/Redo và từ chối tọa độ ngoài vùng đã chạy. Sprite Player cập nhật sau Apply, Undo và Redo. Nháp bị loại khi vào Play. |
 | Play Mode | Đã nạp Level01–Level10, mỗi màn có đúng một Player và một `DungeonRun`. Đã chạy Reset hộp, Retry và kiểm tra chuyển màn. |
 | Đường chính và rương | Level01 và Level02 đạt Victory khi bỏ qua nhánh phụ. Rương Level01 nhận 22 vàng một lần. Rương hầm và ban công Level02 nhận lần lượt 18 và 30 vàng, mỗi rương một lần. |
@@ -45,4 +45,6 @@ Các script và asset mới có `.meta` đi kèm. Các Scene, Prefab và GUID đ
 
 ## Trạng thái Git
 
-Bản này đã hoàn tất kiểm thử và sẵn sàng commit vào `feature/ha-level-01-02`. Trạng thái đồng bộ GitHub được xác minh sau khi push.
+- Commit triển khai `c20ea9cedac567c4bbb88070ee44d39a4f5d3d1b` đã được push lên `origin/feature/ha-level-01-02`. GitHub trả đúng hash qua `git ls-remote` và nhánh local theo dõi đúng upstream. [Commit triển khai](https://github.com/QuanHak5/Nhom1_PTUDGame/commit/c20ea9cedac567c4bbb88070ee44d39a4f5d3d1b)
+- Cập nhật này ghi lại kết quả bàn giao trên cùng nhánh. Nhánh `main` vẫn ở commit RC6 ban đầu tại thời điểm kiểm tra.
+- Chưa lên lịch tắt Windows. Phiên kiểm thử không xác minh được trạng thái lưu của các ứng dụng desktop. Windows cũng ngầm bật `/f` khi dùng `shutdown /s /t 60`, có thể đóng ứng dụng đang có dữ liệu chưa lưu. [Tài liệu Microsoft](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/shutdown)

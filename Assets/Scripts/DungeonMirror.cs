@@ -17,6 +17,8 @@ namespace BoxPusher
         private readonly System.Collections.Generic.List<SpriteRenderer> absorberViews=new();
         public int MirrorCount=>mirrors==null?0:mirrors.Length;
         public int OrientationCount=>steps;
+        public bool Solved=>solved;
+        public int ReachedMirrors {get;private set;}
         private Vector2 Point(int i)=>(Vector2)mirrors[i].transform.position;
         private static Vector2 Reflect(Vector2 incoming,float angle){float rad=angle*Mathf.Deg2Rad;var tangent=new Vector2(Mathf.Cos(rad),Mathf.Sin(rad));return (2*Vector2.Dot(incoming,tangent)*tangent-incoming).normalized;}
         private float Angle(int i)=>solutionAngles[i]+180f*turns[i]/steps;
@@ -77,14 +79,19 @@ namespace BoxPusher
             for(int i=0;i<mirrors.Length;i++)mirrors[i].transform.rotation=Quaternion.Euler(0,0,Angle(i)-45f);
             foreach(var beam in beams)beam.enabled=false;foreach(var a in absorberViews)a.color=new Color(1,.28f,.28f);
             Vector2 at=source,dir=(Point(0)-source).normalized;int last=-1;bool reaches=false;var visited=new bool[mirrors.Length];
+            ReachedMirrors=0;
             for(int segment=0;segment<beams.Length;segment++){
                 int hit=-1;float best=6f;Vector2 end=at+dir*1.8f;
                 for(int j=0;j<mirrors.Length;j++){if(j==last)continue;float d=RayHit(at,dir,Point(j),.105f);if(d<best){best=d;hit=j;end=Point(j);}}
                 float targetHit=RayHit(at,dir,target,.13f);if(targetHit<best){best=targetHit;hit=-2;end=target;}
                 for(int j=0;j<absorbers.Count;j++){float d=RayHit(at,dir,absorbers[j],.18f);if(d<best){best=d;hit=-3-j;end=absorbers[j];}}
                 Line(segment,at,end,true);
-                if(hit==-2){reaches=true;break;}if(hit<=-3){absorberViews[-3-hit].color=new Color(1,.72f,.30f);break;}
-                if(hit<0||visited[hit])break;visited[hit]=true;last=hit;at=end;dir=Reflect(dir,Angle(hit));
+                if(hit==-2){reaches=true;if(run.Level==2||run.Level==3)for(int j=0;j<visited.Length;j++)if(!visited[j])reaches=false;break;}if(hit<=-3){absorberViews[-3-hit].color=new Color(1,.72f,.30f);break;}
+                if(hit<0||visited[hit])break;visited[hit]=true;ReachedMirrors++;last=hit;at=end;dir=Reflect(dir,Angle(hit));
+            }
+            if(run.Level==2||run.Level==3){
+                for(int i=0;i<mirrors.Length;i++)mirrors[i].color=visited[i]?new Color(.55f,1f,.85f):Color.white;
+                receiver.color=reaches?Color.green:ReachedMirrors>0?new Color(1f,.68f,.28f):new Color(.48f,.74f,.92f);
             }
             if(reaches&&!solved){solved=true;crate.UnlockPuzzle();if(door){door.enabled=false;var col=door.GetComponent<BoxCollider2D>();if(col)col.enabled=false;}receiver.color=Color.green;run.Burst(target,Color.cyan);DemoAudio.Play("Rune");run.Notice(crate.Caged?"Đã mở khóa ánh sáng. Còn điều kiện khóa khác.":"Tia sáng tới đích! Box đã được giải phóng.");}
         }

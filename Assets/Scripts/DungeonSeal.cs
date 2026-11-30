@@ -20,7 +20,7 @@ namespace BoxPusher
         public int RelayCount=>relays.Count;
         public int RelaysLit{get{int n=0;foreach(var relay in relays)if(relay&&relay.Lit)n++;return n;}}
         public bool RelayPending=>RelaysLit<RelayCount;
-        public string RelayHintRC4(){foreach(var r in relays)if(r&&!r.Lit)return "Cần còn thiếu tại X "+r.transform.position.x.ToString("0.0")+", Y "+r.transform.position.y.ToString("0.0")+" • leo dây hoặc xuống hầm, click cần.";return "Đã bật đủ cần gạt.";}
+        public string RelayHintRC4(){foreach(var r in relays)if(r&&!r.Lit)return (r.CircuitHint!=null?r.CircuitHint+" • ":"")+"Cần còn thiếu tại X "+r.transform.position.x.ToString("0.0")+", Y "+r.transform.position.y.ToString("0.0")+" • leo dây hoặc xuống hầm, click cần.";return "Đã bật đủ cần gạt.";}
         public void RequireRelay(DungeonRelay target){if(target&&!relays.Contains(target))relays.Add(target);}
         private float dwell;
         private readonly Collider2D[] hits=new Collider2D[16];

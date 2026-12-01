@@ -44,15 +44,31 @@ namespace BoxPusher
             var lightLock=Draw("Khóa ánh sáng B03","DCage",new Vector2(28.5f,.7f),new Vector2(1.38f,1.5f),6,new Color(.45f,.82f,1,.74f));
             Vector2 src=new Vector2(31.2f,2.0f);
             var ma=Draw("Gương A","DMirror",new Vector2(31.2f,.92f),Vector2.one*.58f,7);
-            var mb=Draw("Gương B","DMirror",new Vector2(33.1f,.92f),Vector2.one*.58f,7);
+            var mb=Draw("Gương B","DMirror",new Vector2(32.15f,1.38f),Vector2.one*.58f,7);
+            var mc=Draw("Gương C","DMirror",new Vector2(33.1f,.92f),Vector2.one*.58f,7);
             var rec=Draw("Tinh thể nhận sáng","DReceiver",new Vector2(33.1f,2.0f),Vector2.one*.58f,7);
             Draw("Nguồn sáng","DReceiver",src,Vector2.one*.52f,7,Color.yellow);
-            var rays=new SpriteRenderer[3];for(int i=0;i<3;i++)rays[i]=Draw("Tia phản chiếu","Solid",src,Vector2.one,6,new Color(1,.83f,.4f,.8f));
-            var circuit=Obj("R03 • mạch gương",Vector2.zero).AddComponent<DungeonMirror>();circuit.Setup(run,s3.PuzzleCrate,ma,mb,rec,rays,src,lightLock);run.Mirrors.Add(circuit);
+            var rays=new SpriteRenderer[4];for(int i=0;i<4;i++)rays[i]=Draw("Tia phản chiếu","Solid",src,Vector2.one,6,new Color(1,.83f,.4f,.8f));
+            var circuit=Obj("R03 • mạch gương",Vector2.zero).AddComponent<DungeonMirror>();circuit.SetupChain(run,s3.PuzzleCrate,new[]{ma,mb,mc},rec,rays,src,lightLock,4,52);run.Mirrors.Add(circuit);
             BuildCrystalChargeStation("Trạm nạp Sét",new Vector2(30.0f,.56f),s3.PuzzleCrate);
+            CrystalCircuitLamp(new Vector2(32.2f,2.28f),circuit);
+            for(int j=0;j<3;j++)Draw("Hào quang gương pha lê","V09Light",new[]{new Vector2(31.2f,.92f),new Vector2(32.15f,1.38f),new Vector2(33.1f,.92f)}[j],Vector2.one*1.2f,5).gameObject.AddComponent<LevelPuzzleGlow>().Setup(null,circuit,Color.cyan);
             // Lower basin: safe floor, frost charge and bridge that latches after the frost seal.
             var s4=CrystalBox(b,"B04",Rune.Frost,new Vector2(38.5f,low),new Vector2(42.0f,low));
             BuildCrystalChargeStation("Trạm nạp Băng",new Vector2(39.8f,low+.56f),s4.PuzzleCrate);
+            // Optional upper alcove is physically revealed by the Frost seal. Storm is
+            // already required by the ordered seals, so both elements feed this branch.
+            var alcove=Draw("Sàn hốc pha lê bí mật","P3Stone",new Vector2(34.4f,high-.11f),new Vector2(3.1f,.22f),3,null,true);
+            var alcoveCollider = alcove.gameObject.AddComponent<BoxCollider2D>();
+            alcoveCollider.size = alcove.size;
+            alcoveCollider.usedByEffector = true;
+            var alcoveEffector = alcove.gameObject.AddComponent<PlatformEffector2D>();
+            alcoveEffector.useOneWay = true;
+            alcoveEffector.surfaceArc = 180;
+            alcove.gameObject.AddComponent<DungeonSealReward>().Setup(run,s4,false);
+            CrystalLadder("Thang lên hốc bí mật",35.25f,0,high);
+            CrystalBonus(b,s4,new Vector2(34.6f,high+.52f),48);
+            TutorialMark(new Vector2(35.1f,1.75f),"Nhánh bí mật ↑: giải Sét rồi Băng để hiện sàn và rương");
             var bridge=Draw("BRIDGE • cầu Băng","DTileIce",new Vector2(40,-.11f),new Vector2(8,.22f),3,null,true);
             var bc=bridge.gameObject.AddComponent<BoxCollider2D>();bc.size=new Vector2(8,.22f);bc.usedByEffector=true;var eff=bridge.gameObject.AddComponent<PlatformEffector2D>();eff.useOneWay=true;eff.surfaceArc=180;
             bridge.gameObject.AddComponent<DungeonSealReward>().Setup(run,s4);
@@ -72,7 +88,7 @@ namespace BoxPusher
             TutorialMark(new Vector2(3,1.8f),"I • SẢNH ĐÓN — cung miễn phí");
             TutorialMark(new Vector2(9.2f,1.7f),DungeonKeys.Text(21)+"/"+DungeonKeys.Text(3)+" leo kho • bật ấn trên cao");
             TutorialMark(new Vector2(26.2f,1.7f),"II • KHO CHÌA — leo thang, nhặt chìa");
-            TutorialMark(new Vector2(32.2f,1.8f),"Xoay gương • "+DungeonKeys.Text(7)+" tại trạm Sét");
+            TutorialMark(new Vector2(32.2f,1.8f),"Dẫn tia A → B → C → tinh thể; đèn xanh là đúng • "+DungeonKeys.Text(7)+" nạp Sét");
             TutorialMark(new Vector2(40.2f,low+.9f),"III • HỒ NGẦM — "+DungeonKeys.Text(7)+" nạp Băng");
             TutorialMark(new Vector2(46,1.1f),"IV • THANG SÉT — chờ bệ nâng");
             cam.gameObject.AddComponent<FollowCamera>().Configure(hero.transform,width);
@@ -122,7 +138,10 @@ namespace BoxPusher
         private void CrystalLadder(string name,float x,float bottom,float top)
         {run.LaddersV12.Add(new Vector3(x,bottom+.55f,top+.60f));Draw(name,"RC2Vine",new Vector2(x,(bottom+top)*.5f),new Vector2(.42f,top-bottom),-1,null,true);}
         private void BuildCrystalChargeStation(string name,Vector2 p,DungeonRuneBox box)
-        {var v=Draw(name,"P3Station",p,new Vector2(.72f,1.12f),4,DungeonDesign.RuneColor(box.Element));var s=v.gameObject.AddComponent<CrystalChargeStation>();s.Setup(run,box);run.CrystalStations.Add(s);}
+        {var v=Draw(name,"P3Station",p,new Vector2(.72f,1.12f),4,DungeonDesign.RuneColor(box.Element));var s=v.gameObject.AddComponent<CrystalChargeStation>();s.Setup(run,box);run.CrystalStations.Add(s);
+         Draw("Ánh trạm nạp","V09Light",p,Vector2.one*2f,3).gameObject.AddComponent<LevelPuzzleGlow>().Setup(box,null,DungeonDesign.RuneColor(box.Element));}
+        private void CrystalCircuitLamp(Vector2 at,DungeonMirror circuit)
+        {var v=Draw("Báo mạch pha lê","V09Light",at,Vector2.one*.72f,8);v.gameObject.AddComponent<LevelCircuitIndicator>().Setup(circuit);}
         private void CrystalScenery(int i)
         {float[] xs={4.7f,14.5f,28.8f,40f,51.2f};float x=xs[i];float baseY=i==3?-1.4f:0;
          Draw("Cụm tinh thể mới","P15PropCrystal",new Vector2(x+1.6f,baseY+.6f),new Vector2(1.8f,1.35f),-4);

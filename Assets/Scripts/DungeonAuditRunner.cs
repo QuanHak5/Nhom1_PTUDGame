@@ -35,7 +35,7 @@ namespace BoxPusher
                     else for(int i=0;i<expected.Length;i++)if(chamber.Seals[i].Element!=expected[i]){Debug.LogError("Dungeon audit: wrong rune type");errors++;}
                 }
                 if(run.Cages.Count!=(level>=7?2:level>=1?1:0)||run.Mirrors.Count!=(level>=7?2:level>=2?1:0)){Debug.LogError("Dungeon audit: cage/mirror count mismatch at "+level);errors++;}
-                foreach(var mirror in run.Mirrors){int expectedMirrors=level==2?2:level>=9?6:level>=7?5:level>=5?4:3;if(mirror.MirrorCount!=expectedMirrors||mirror.OrientationCount!=(level>=7?8:4)){Debug.LogError("RC2 mirror count/orientation mismatch");errors++;}}
+                foreach(var mirror in run.Mirrors){int expectedMirrors=level>=9?6:level>=7?5:level>=5?4:3;if(mirror.MirrorCount!=expectedMirrors||mirror.OrientationCount!=(level>=7?8:4)){Debug.LogError("RC2 mirror count/orientation mismatch");errors++;}}
                 int receivers=level==2?1:level>=2?2:0;for(int r=0;r<2;r++){var table=r==0?DungeonDesign.First[level]:DungeonDesign.Second[level];for(int i=0;i<table.Length;i++)if(DungeonDesign.ExtraWeapon(level,r,i).HasValue)receivers++;}
                 if(run.ArrowTargets.Count!=receivers){Debug.LogError("Dungeon audit: missing arrow targets");errors++;}
                 int elevated=0;foreach(var chamber in run.Rooms){if(chamber.ChestVisible){Debug.LogError("Dungeon audit: chest visible before combat");errors++;}foreach(var seal in chamber.Seals)if(seal.Elevated)elevated++;}
@@ -49,10 +49,17 @@ namespace BoxPusher
                 int reactions=0;for(int r=0;r<2;r++){var list=r==0?DungeonDesign.First[level]:DungeonDesign.Second[level];for(int i=0;i<list.Length;i++)if((int)list[i]>=5||(level>=3&&r==0&&i==0&&(list[i]==Rune.Flame||list[i]==Rune.Frost||list[i]==Rune.Storm)))reactions++;}
                 if(level==3)reactions++;if(FindObjectsByType<DungeonElementBarrier>().Length!=reactions){Debug.LogError("Dungeon audit: reaction count mismatch at "+level);errors++;}
                 if(level==2){
-                    if(run.CrystalStations.Count!=2||FindObjectsByType<CrystalPoweredLift>().Length!=1||FindObjectsByType<CrystalShortcut>().Length!=1||run.LaddersV12.Count!=6){Debug.LogError("Crystal audit: missing station, lift, shortcut or ladder");errors++;}
+                    if(run.CrystalStations.Count!=2||FindObjectsByType<CrystalPoweredLift>().Length!=1||FindObjectsByType<CrystalShortcut>().Length!=1||run.LaddersV12.Count!=7){Debug.LogError("Crystal audit: missing station, lift, shortcut or ladder");errors++;}
                     var bridge=GameObject.Find("BRIDGE • cầu Băng");if(!bridge||bridge.GetComponent<Collider2D>().enabled){Debug.LogError("Crystal audit: bridge must start locked");errors++;}
+                    var alcove = GameObject.Find("Sàn hốc pha lê bí mật");
+                    if (!alcove || !alcove.TryGetComponent<Collider2D>(out var alcoveFloor) || alcoveFloor.enabled ||
+                        !alcoveFloor.usedByEffector || !alcove.TryGetComponent<PlatformEffector2D>(out var alcoveEffector) || !alcoveEffector.useOneWay)
+                    {
+                        Debug.LogError("Crystal audit: alcove floor must be one-way and start locked");
+                        errors++;
+                    }
                     foreach(var c in run.Crates)if((c.Element==Rune.Storm||c.Element==Rune.Frost)&&(c.Charged||c.Charge(c.Element==Rune.Frost?2:3))){Debug.LogError("Crystal audit: station-only box charged without station");errors++;}
-                    if(run.BonusChests.Count!=2||run.BowSupplies.Count!=2){Debug.LogError("Crystal audit: missing optional reward/free bow");errors++;}
+                    if(run.BonusChests.Count!=3||run.BowSupplies.Count!=2){Debug.LogError("Crystal audit: missing optional reward/free bow");errors++;}
                 }
                 if(!Camera.main||!Camera.main.orthographic){Debug.LogError("Dungeon audit: camera missing");errors++;}
                 for(int talent=0;talent<Mathf.Min(level,6);talent++)if(!run.Has((Talent)talent)){Debug.LogError("V10 audit: missing free progression talent");errors++;}

@@ -8,6 +8,9 @@ namespace BoxPusher
         private DungeonRelay prerequisite;
         private Rune element;
         private float floorY; private SpriteRenderer view;
+        private Level04CircuitPrerequisite level04Circuit;
+        public void RequireLevel04Circuit(Level04CircuitPrerequisite circuit) => level04Circuit = circuit;
+        public string CircuitHint => level04Circuit && !level04Circuit.Ready ? level04Circuit.Hint : null;
         public bool Lit {get;private set;}
         private DungeonSeal[] kongRequired;
         private string kongName, kongInstruction;
@@ -39,6 +42,12 @@ namespace BoxPusher
         public bool TryActivate()
         {
             if (!Nearby || !run.CanTarget(transform.position, .65f)) return false;
+            if (CircuitHint is string circuitHint)
+            {
+                run.Notice(circuitHint);
+                DemoAudio.Play("Warn");
+                return true;
+            }
             if (!PrerequisitesMet())
             {
                 var hint = KongHint;

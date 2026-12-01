@@ -45,7 +45,8 @@ new Plan20(51f,41f,8f,3f,7f,2.6f,new Slot20[]{new Slot20(12f,0f,false),new Slot2
    // Distinct landmark and environmental motion per biome, entirely decorative.
    Draw("Landmark v0.20 • "+biome,"P20Landmark"+biome,new Vector2(start+7f,3.5f),new Vector2(7.2f,6.4f),-10);
    for(int j=0;j<plan.Slots.Length;j++){float x=start+plan.Slots[j].X+3.9f,y=plan.Slots[j].Y;Draw("Vòm khu cơ quan","V12Arch"+biome,new Vector2(x,y+2.45f),new Vector2(5.8f,4.9f),-11);Draw("Đuốc động","DTorch",new Vector2(x+2.6f,y+2.0f),new Vector2(.4f,.8f),-3).gameObject.AddComponent<DungeonTorch>();Draw("Ánh đuốc","V09Light",new Vector2(x+2.6f,y+2.15f),Vector2.one*2.6f,-2,new Color(1,.57f,.3f,.18f)).gameObject.AddComponent<DungeonGlow>().Setup(.18f);Draw("Chi tiết vật liệu","P15Prop"+biome,new Vector2(x-2.1f,y+.5f),new Vector2(1.5f,1f),-4);}
-   if(level==3||level==4||level==5){var h=Draw("Bẫy có báo trước","DHazard"+biome,new Vector2(start+11.6f,.12f),new Vector2(.82f,.15f),4);h.gameObject.AddComponent<DungeonTrap>().Setup(run,n*.9f);}
+   if(level==4||level==5){var h=Draw("Bẫy có báo trước","DHazard"+biome,new Vector2(start+11.6f,.12f),new Vector2(.82f,.15f),4);h.gameObject.AddComponent<DungeonTrap>().Setup(run,n*.9f);}
+   if(level==3){var flame=Draw("Miệng phun lửa Ngục Lửa","DHazard"+biome,new Vector2(start+11.6f,.12f),new Vector2(.82f,.13f),4);var halo=Draw("Ánh cảnh báo phun lửa","V09Light",new Vector2(start+11.6f,.65f),new Vector2(2.2f,2.2f),3);flame.gameObject.AddComponent<Level04FlameJet>().Setup(run,n*.65f,halo);TutorialMark(new Vector2(start+8.5f,1.6f),"Quan sát đèn đỏ → lửa phun → tắt; chờ tắt rồi đi qua");}
    if(level==4){run.IceLanes20.Add(new Vector2(start+1.5f,start+11.2f));Draw("Mặt băng trơn","DTileIce",new Vector2(start+6.35f,.035f),new Vector2(9.7f,.09f),3,null,true);TutorialMark(new Vector2(start+2,1.6f),"Sàn trơn • thả phím sớm • Box Băng làm nguội bẫy");}
    if(level==6){run.WaterLanes20.Add(new Vector2(px,px+plan.PitW));Draw("Dòng nước hầm","P16FallWater0",new Vector2(px+plan.PitW*.5f,-.65f),new Vector2(plan.PitW,1.25f),-8).gameObject.AddComponent<LivingSurface16>().Setup("P16FallWater",12,n*4);}
    CrystalSupply(new Vector2(start+1.15f,.55f));CrystalSupply(new Vector2(gx+1.0f,plan.GalleryY+.55f));
@@ -65,24 +66,37 @@ new Plan20(51f,41f,8f,3f,7f,2.6f,new Slot20[]{new Slot20(12f,0f,false),new Slot2
     var seal=CrystalBox(room,"L"+(level+1).ToString("00")+"-B"+(i+1+(n==1?DungeonDesign.First[level].Length:0)).ToString("00"),rune,from,to);seal.Elevated=y>0;
     var crate=seal.PuzzleCrate;Vector2 p=from+Vector2.up*.7f;
     if(n==1&&(i==0||(level>=7&&i==2))){var cage=Draw("Lồng chìa vàng","DCage",p,new Vector2(1.38f,1.5f),6,new Color(1,.8f,.44f));var c=cage.gameObject.AddComponent<DungeonCage>();c.Setup(room,crate);run.Cages.Add(c);if(i>0)room.LinkKey(c.KeyId,room.Seals[i-1]);}
-    if(i==0&&(n==0||level>=7&&n==1))Mirror20(crate,gx,plan.GalleryY,p,n);
+    DungeonMirror optical=null;
+    if(i==0&&(n==0||level>=7&&n==1))optical=Mirror20(crate,gx,plan.GalleryY,p,n);
     if(i==1)Receiver20(room,seal,x,y,p,Weapon.Bow);
     Weapon? extra=DungeonDesign.ExtraWeapon(level,n,i);if(extra.HasValue)Receiver20(room,seal,x,y,p,extra.Value);
     if(reaction){var v=Draw("Phản ứng "+rune,"V07Barrier"+(rune==Rune.Flame&&level>=7?"Melt":rune.ToString()),new Vector2(x+3.65f,y+.66f),new Vector2(.55f,1.32f),5);v.gameObject.AddComponent<BoxCollider2D>().size=new Vector2(.42f,1.32f);var r=v.gameObject.AddComponent<DungeonElementBarrier>();r.Setup(run,crate,rune==Rune.Flame&&level>=7);seal.Reaction=r;}
     if(i>0&&(DungeonDesign.SealUnlock(level,n,i)||DungeonDesign.SealCharge(level,n,i,rune))){var link=Draw("Liên kết ấn trước","V10Link",p+Vector2.up,Vector2.one*.45f,8);link.gameObject.AddComponent<DungeonSealLink>().Setup(run,room.Seals[i-1],crate,DungeonDesign.SealUnlock(level,n,i),DungeonDesign.SealCharge(level,n,i,rune));}
     if(level==3&&rune==Rune.Frost){crate.RequireStation20();BuildCrystalChargeStation("Trạm làm nguội miễn phí",from+new Vector2(-.65f,.65f),crate);}
     if(i==0&&n==0){
-     CrystalRelay(seal,"R1 • cần gạt kho cao",new Vector2(gx+plan.GalleryW-(level<5?1.7f:.95f),plan.GalleryY));
+     var upperRelay=CrystalRelay(seal,"R1 • cần gạt kho cao",new Vector2(gx+plan.GalleryW-(level<5?1.7f:.95f),plan.GalleryY));
+     if(level==3&&optical){
+      var sensor=Draw("Cảm biến hộp Lửa","DReceiver",new Vector2(x+4.75f,y+.48f),Vector2.one*.55f,5);
+      var circuit=Obj("Chuỗi Lửa • tia • cần gạt",Vector2.zero).AddComponent<Level04CircuitPrerequisite>();
+      circuit.Setup(run,optical,crate,sensor);upperRelay.RequireLevel04Circuit(circuit);
+      TutorialMark(new Vector2(x+4.8f,1.85f),"1 Tia A→B→C • 2 Nạp Lửa qua cảm biến • 3 Bật cần gạt kho");
+     }
      CrystalRelay(seal,"R2 • cần gạt cuối hầm",new Vector2(px+plan.PitW-(level<5?1.8f:.95f),-1.35f));
      if(level>=6){Slot20 high=null,other=null;foreach(var site in plan.Slots)if(site.Y>0){if(high==null||site.Y>high.Y){other=high;high=site;}else if(other==null||site.Y>other.Y)other=site;}if(high!=null)CrystalRelay(seal,"R3 • cần gạt tầng sâu",new Vector2(start+high.X+7.0f,high.Y));if(level>=8&&other!=null)CrystalRelay(seal,"R4 • cần gạt hành lang xa",new Vector2(start+other.X+.95f,other.Y));}
     }
     TutorialMark(new Vector2(x+.65f,y+1.85f),(i+1)+" • "+DungeonDesign.RuneName(rune)+(reaction?" • phản ứng trước":""));
    }
    CrystalBonus(room,room.Seals[0],new Vector2(gx+plan.GalleryW-.85f,plan.GalleryY+.52f),20+level*4);
+   if(level==3&&n==0){
+    CampaignDeck("Lối thưởng trên cao",start+18.7f,3.7f,2.25f);
+    CampaignLadder("Thang nhánh thưởng",start+19.1f,0,2.25f);
+    CrystalBonus(room,room.Seals[0],new Vector2(start+21f,2.77f),48);
+    TutorialMark(new Vector2(start+19.3f,1.65f),"Nhánh phụ ↑ mở rương sau khi hoàn thành ấn Lửa");
+   }
    CrystalBonus(room,room.Seals[room.Seals.Count-1],new Vector2(px+plan.PitW-.8f,-.83f),25+level*4);
    if(level==8||level==9)BuildKongCircuit(room,n,start,plan.Width);
   }
-  private void Mirror20(DungeonRuneBox box,float x,float y,Vector2 p,int roomIndex){
+  private DungeonMirror Mirror20(DungeonRuneBox box,float x,float y,Vector2 p,int roomIndex){
    int count=level>=9?6:level>=7?5:level>=5?4:3;int steps=level>=7?8:4;
    float left=x+1.15f,span=4.25f;var nodes=new SpriteRenderer[count];
    for(int j=0;j<count;j++){float xx=left+span*j/(count-1),yy=y+.90f+(j%2==0?.0f:.52f);nodes[j]=Draw("Gương "+(char)('A'+j),"DMirror",new Vector2(xx,yy),Vector2.one*.46f,7);}
@@ -93,6 +107,8 @@ new Plan20(51f,41f,8f,3f,7f,2.6f,new Slot20[]{new Slot20(12f,0f,false),new Slot2
    var ward=Draw("Khóa gương","DCage",p,new Vector2(1.38f,1.5f),6,new Color(.45f,.82f,1,.74f));
    TutorialMark(new Vector2(x+3.25f,y+2.9f),"Click gương • dẫn tia tới đích • tránh lõi đỏ");
    var m=Obj("Mạch gương",Vector2.zero).AddComponent<DungeonMirror>();m.SetupChain(run,box,nodes,rec,rays,src,ward,steps,level*17+roomIndex*7);run.Mirrors.Add(m);
+   if(level==3)foreach(var node in nodes)Draw("Ánh gương Ngục Lửa","V09Light",node.transform.position,Vector2.one*1.1f,5).gameObject.AddComponent<LevelPuzzleGlow>().Setup(null,m,new Color(1f,.52f,.18f));
+   return m;
   }
   private void Receiver20(DungeonRoom room,DungeonSeal seal,float x,float y,Vector2 p,Weapon w){Vector2 supply=new Vector2(x+.6f,y+.55f);if(w==Weapon.Bow)CrystalSupply(supply);else{Draw("Giá miễn phí "+w,"DShop"+DungeonWeapons.Arts[(int)w],supply,Vector2.one*.64f,5);run.WeaponSupplies.Add((supply,w));}var target=Draw("Bia "+w,w==Weapon.Bow?"V08Target":"DShop"+DungeonWeapons.Arts[(int)w],new Vector2(x+2.8f,y+(w==Weapon.Bow||w==Weapon.Staff?1.35f:.82f)),Vector2.one*.65f,7);var ward=Draw("Khóa vũ khí","DCage",p,new Vector2(1.38f,1.5f),6,new Color(.4f,1,.6f,.82f));var receiver=target.gameObject.AddComponent<DungeonArrowReceiver>();receiver.Setup(run,room,seal.PuzzleCrate,ward,w);run.ArrowTargets.Add(receiver);seal.ArrowTarget=receiver;}
   private void BuildBoss20(DungeonRoom room,float arena,float end){var g=Draw("Cổng đấu trường","DGate",new Vector2(arena,3.8f),new Vector2(.65f,7.6f),6);g.gameObject.AddComponent<BoxCollider2D>().size=new Vector2(.56f,7.6f);g.gameObject.AddComponent<DungeonArenaGate>().Setup(room);Draw("Đền boss","P20Landmark"+biome,new Vector2(end-7,3.4f),new Vector2(11,6.8f),-9);var ob=SceneFactory.CreateActor(SceneFactory.BoxPrefab,root);Vector2 at=new Vector2(arena+2.5f,.48f);ob.transform.position=at;ob.GetComponent<Rigidbody2D>().position=at;Rune rune=DungeonDesign.BossRune(level,room.Index);var box=ob.AddComponent<DungeonRuneBox>();box.Setup(run,rune,at);box.BossBox=true;box.PrechargeBoss();run.Crates.Add(box);var a=Draw("Ấn phá giáp I","DSeal"+rune,new Vector2(arena+5,0),new Vector2(1.35f,.3f),3);var b=Draw("Ấn phá giáp II","DSeal"+rune,new Vector2(arena+10,0),new Vector2(1.35f,.3f),3);Draw("I","V07PlateI",new Vector2(arena+5,1.08f),Vector2.one*.36f,-2);Draw("II","V07PlateII",new Vector2(arena+10,1.08f),Vector2.one*.36f,-2);room.BossPuzzle=Obj("Boss puzzle",Vector2.zero).AddComponent<DungeonBossPuzzle>();room.BossPuzzle.Setup(run,box,a,b);}

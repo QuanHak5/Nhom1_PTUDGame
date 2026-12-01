@@ -10,13 +10,13 @@ Phòng 1: hạ slime, S xuống hầm và hạ slime dưới hầm x=8–13; đ�
 Phòng 2: hạ tất cả slime và skeleton, gồm cả lính trên cao giữ chìa. Leo kho bằng W ở x=28.6 hoặc 34.4, click nhặt chìa vàng x=32, xuống mở lồng B03 x=25.4, đưa tới x=27.7. B04 x=36.1 → x=38.1. Cổng cuối x=42. Không cần nhảy đôi; rương không bắt buộc.
 
 ## Ải 03 – Hang pha lê
-Ải 3 đã đổi hoàn toàn. Xem docs/PHASE3_CRYSTAL_QA.md mục Implemented và Acceptance. Cung miễn phí → công tắc cao, B01 Đá → bia cung, B02 Gỗ → phòng 2 → hạ quái, lấy chìa trên cao, mở lồng, xoay gương, Z rồi Q nạp Sét gần trạm, B03 → xuống hầm Z rồi Q nạp Băng, B04 → cầu → thang nâng Sét → công tắc cao, B05 → lối tắt, cổng cuối. X reset Box chưa khóa. Không mua phép. Áp dụng mục trên cho ải 3; ải 4–10 theo bố cục v0.20 bên dưới.
+Cung miễn phí → cần gạt kho cao, B01 Đá → bia cung, B02 Gỗ → phòng 2. Hạ quái, lấy chìa trên cao, mở lồng B03 rồi xoay gương A, B và C mỗi gương hai lần từ trạng thái ban đầu. Chọn Z rồi Q tại trạm Sét và neo B03. Xuống hầm, chọn Z rồi Q tại trạm Băng và neo B04 để hiện cầu. Có thể leo thang tại x=35.25 để lấy rương phụ. Dùng thang nâng Sét, bật cần gạt sảnh cao, neo B05 rồi qua cổng cuối. X phục hồi Box chưa neo. [Chi tiết Level 03–04](docs/level_upgrades/LAM_LEVEL03_04.md)
 
 ## Ải 04 – Ngục lửa
 
 ### Phòng 1 – rộng 34 unit (chưa tính đấu trường boss)
-Hạ quái, leo dây tới kho trên cao và hầm; nhặt vũ khí miễn phí nếu cần.
-- **B01 – Lửa** (sàn chính, y=0): từ x=13.35 tới ấn x=17.90. bật tất cả cần gạt theo bảng dưới (kho cao, hầm và tầng xa nếu có); giải toàn bộ mạch gương ở kho tầng cao; chọn đúng hệ (1 Lửa, 2 Băng, 3 Sét) rồi Q nạp bằng phép miễn phí đã mở; đưa Box qua cơ quan phản ứng trước khi neo.
+Hạ quái và nhặt cung miễn phí. Đợi miệng phun lửa ngừng cháy rồi đi qua.
+- **B01 – Lửa** (sàn chính, y=0): từ x=13.35 tới ấn x=17.90. Xoay gương A, B và C mỗi gương ba lần từ trạng thái ban đầu. Chọn Lửa bằng phím 1 rồi nhấn Q nạp Box. Đưa Box qua cơ quan phản ứng tới cảm biến x=16.75, bật cần gạt kho cao và cần gạt dưới hầm, rồi neo B01.
 - **B02 – Gỗ** (hầm, y=-1.35): từ x=28.90 tới ấn x=24.35. hoàn thành B01; bắn bia bằng cung miễn phí; hoàn thành liên kết ấn trước.
 Dọn hết quái và hoàn thành các ấn để mở cổng, qua cầu.
 
@@ -139,7 +139,7 @@ Hạ quái, leo dây tới kho trên cao và hầm; nhặt vũ khí miễn phí 
 - **B11 – Bóng tối** (hầm, y=-1.35): từ x=42.35 tới ấn x=46.90. hoàn thành B10; đưa Box qua cơ quan phản ứng trước khi neo.
 Đấu trường Hư Vô: pha 1 Box Từ tính lên I, pha 2 lên II, pha cuối lên I rồi II và click lõi xanh ở giữa. Né vùng cảnh báo trước khi phát nổ. Hạ boss và vào cổng cuối.
 
-Ải 3: từ trạng thái ban đầu, xoay A hai lần và B ba lần. Ải 4–10: không dùng lời giải hai gương cũ; xem bảng dưới. Chìa của quái xuất hiện trên kho cao; chìa liên kết xuất hiện khi hoàn thành ấn nguồn. Không nhầm ấn boss với ấn Box thường. Nút GỢI Ý phía trên bên phải có 3 cấp, click để chuyển cấp/đóng. Gương dò tia theo điểm va gần nhất; lõi đỏ là vật hấp thụ, không phải đích. Các lượt click trong bảng vẫn là một đường giải thiết kế; có thể có đường khác.
+Xem bảng dưới để biết số lượt xoay từ trạng thái ban đầu. Chìa của quái xuất hiện trên kho cao; chìa liên kết xuất hiện khi hoàn thành ấn nguồn. Không nhầm ấn boss với ấn Box thường. Nút GỢI Ý phía trên bên phải có 3 cấp, click để chuyển cấp/đóng. Gương dò tia theo điểm va gần nhất. Từ ải 5, lõi đỏ hấp thụ tia. Các lượt click trong bảng ghi một nghiệm thiết kế cho mỗi mạch.
 Các chức năng bơi, mực nước động, vật lý nổi, từ trường tự do và toàn bộ bộ quái mới chưa được triển khai.
 
 ## Phụ lục RC4: cần gạt và lời giải gương (chỉ dùng khi test hoặc bị kẹt)
@@ -149,7 +149,7 @@ Cần gạt có tay gạt kim loại, đầu màu nguyên tố; đứng cạnh t
 |---|---|---:|---|
 | 1 | (10.1,1.7) | 0 | — |
 | 2 | (10.5,-1.35) | 0 | — |
-| 3 | P1 (15.5,2.4); P2 (53.8,2.4), tọa độ toàn cảnh | 2 ở P2 | A×2, B×3 |
+| 3 | P1 (15.5,2.4); P2 (53.8,2.4), tọa độ toàn cảnh | 3 ở P2 | A×2, B×2, C×2 |
 | 4 | (8.3,1.8), (29.2,-1.35) | 3 | P1: A×3, B×3, C×3 |
 | 5 | (8.3,2.1), (8.2,-1.35) | 3 | P1: A×1, B×1, C×1 |
 | 6 | (9.05,2.2), (36.05,-1.35) | 4 | P1: A×2, B×2, C×2, D×2 |
@@ -158,4 +158,4 @@ Cần gạt có tay gạt kim loại, đầu màu nguyên tố; đứng cạnh t
 | 9 | (9.05,2.8), (39.05,-1.35), (47,3.4), (21.95,2.5) | 5 | P1: A×4, B×1, C×5, D×2, E×6; P2: A×4, B×1, C×5, D×2, E×6 |
 | 10 | (9.05,2.7), (48.05,-1.35), (38,3.4), (21.95,2.3) | 6 | P1: A×1, B×5, C×2, D×6, E×3, F×7; P2: A×1, B×5, C×2, D×6, E×3, F×7 |
 
-Lời giải tính từ các góc khởi tạo trong source, chưa được kiểm chứng Play Mode. Nếu đã xoay trước đó, điều chỉnh lần lượt để mỗi tia tới gương tiếp theo; không cần xoay lại từ đầu. Trạm miễn phí (ải 3 và Box Băng ải 4): chọn trung tính Z, đứng cạnh trạm và Box, nhấn Q. Nếu chọn sai hệ, trạm không nạp. Các Box có năng lượng từ ấn nguồn và Box boss nạp sẵn là ngoại lệ có chủ đích.
+Các lượt xoay tính từ các góc khởi tạo. Nếu đã xoay trước đó, điều chỉnh lần lượt để mỗi tia tới gương tiếp theo. Để dùng trạm miễn phí ở ải 3 và cho Box Băng ở ải 4, chọn trung tính Z, đứng cạnh trạm và Box rồi nhấn Q. Nếu chọn sai hệ, trạm không nạp. Một số Box nhận năng lượng từ ấn nguồn. Box boss được nạp sẵn.

@@ -35,7 +35,19 @@ namespace BoxPusher
                 mark.AddComponent<DungeonTutorialMark>().Setup(room.Run,"R"+(i+1)+" • "+instruction);
             }
         }
-        public string RelayHintRC4(){foreach(var r in relays)if(r&&!r.Lit)return r.KongHint!=null?r.KongHint+" • X "+r.transform.position.x.ToString("0.0")+", Y "+r.transform.position.y.ToString("0.0"):"Cần còn thiếu tại X "+r.transform.position.x.ToString("0.0")+", Y "+r.transform.position.y.ToString("0.0")+" • leo dây hoặc xuống hầm, click cần.";return "Đã bật đủ cần gạt.";}
+        public string RelayHintRC4()
+        {
+            foreach (var relay in relays)
+            {
+                if (!relay || relay.Lit) continue;
+                var position = relay.transform.position;
+                string coordinates = $"X {position.x:0.0}, Y {position.y:0.0}";
+                if (relay.KongHint is string kongHint) return kongHint + " • " + coordinates;
+                string locationHint = "Cần còn thiếu tại " + coordinates + " • leo dây hoặc xuống hầm, click cần.";
+                return relay.CircuitHint is string circuitHint ? circuitHint + " • " + locationHint : locationHint;
+            }
+            return "Đã bật đủ cần gạt.";
+        }
         public void RequireRelay(DungeonRelay target){if(target&&!relays.Contains(target))relays.Add(target);}
         private float dwell;
         private readonly Collider2D[] hits=new Collider2D[16];

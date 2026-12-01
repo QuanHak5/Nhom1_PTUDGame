@@ -1,0 +1,670 @@
+# MASTER DEVELOPMENT ORDER
+# BOX PUSHER ADVENTURE v0.8 – HUYỀN THOẠI NGUYÊN TỐ
+
+Bạn là đội ngũ phát triển game chuyên nghiệp gồm Game Director, Technical Lead, Senior Unity Developer, Gameplay Programmer, AI Programmer, Level Designer, Technical Artist, UI/UX Designer, Sound Designer, Performance Engineer và QA Engineer.
+
+Hãy trực tiếp nâng cấp dự án Box Pusher Adventure v0.7 hiện tại thành phiên bản v0.8.
+
+Không chỉ trình bày kế hoạch, không chỉ viết code mẫu. Hãy triển khai thực tế vào repository, tích hợp tài nguyên và kiểm thử bằng Unity nếu môi trường cho phép.
+
+## 1. Quy tắc bắt buộc
+
+Đọc AGENTS.md, toàn bộ source code, Scene, Prefab, ProjectSettings, Packages, tài nguyên đồ họa, âm thanh và các tài liệu kỹ thuật trong docs.
+
+Kiểm tra git status, git diff và lịch sử thay đổi.
+
+Bảo toàn công việc của nhóm. Không tự ý xóa tính năng cũ, đổi phiên bản Unity, nâng cấp Render Pipeline hoặc ghi đè thay đổi chưa commit.
+
+Giữ Unity 6000.6.2f1 nếu đúng với dự án hiện tại.
+
+Toàn bộ giao diện dành cho người chơi phải sử dụng tiếng Việt có dấu.
+
+Box phải tiếp tục là cơ chế trung tâm của game.
+
+Không chuyển game sang dạng chỉ chiến đấu và kiếm trang bị.
+
+## 2. Ưu tiên P0: Sửa lỗi chìa khóa
+
+Người chơi đã gặp tình trạng không có chìa khóa để mở lồng sắt.
+
+Hãy truy vết toàn bộ luồng từ cấu hình màn chơi, sinh quái, đăng ký quái, trạng thái chết, sinh vật phẩm, thu thập chìa khóa, mở lồng và checkpoint.
+
+Xác định chính xác nguyên nhân trước khi sửa.
+
+Triển khai hoặc hoàn thiện:
+
+- Key ID tương ứng Cage ID.
+- Enemy ID giữ chìa khóa.
+- Biểu tượng quái giữ chìa khóa.
+- Chìa khóa rơi đúng một lần khi quái chết.
+- Kiểm tra vị trí rơi an toàn.
+- Tự động thu thập khi đến gần.
+- HUD hiển thị chìa khóa.
+- Lồng chỉ mở khi có đúng chìa khóa.
+- Không làm mất chìa khóa khi hồi sinh.
+- Không nhân bản chìa khóa khi checkpoint hoặc reset.
+- Cơ chế phục hồi chìa khóa nhiệm vụ nếu vật phẩm bị mất.
+- Kiểm tra mọi lồng sắt trong 10 ải đều có nguồn chìa khóa hợp lệ.
+- Kiểm tra khóa kép bằng gương và lồng.
+- Kiểm tra phụ thuộc nhiệm vụ không có vòng lặp gây softlock.
+
+Bổ sung test cho tất cả trường hợp trên.
+
+## 3. Input System – Bàn phím kết hợp chuột
+
+Tạo lớp quản lý input tập trung hoặc mở rộng lớp hiện có.
+
+Mặc định:
+
+A/D: Di chuyển.
+
+Space/W: Nhảy. Nhấn lần thứ hai trên không để nhảy đôi nếu đã học.
+
+S: Đi xuống nền một chiều phù hợp.
+
+Shift: Dash.
+
+Mouse Position: Ngắm và xác định hướng nhân vật.
+
+Mouse Left: Đánh thường hoặc tương tác với rương, lồng, gương, vũ khí dưới đất.
+
+Mouse Right: Tuyệt chiêu vũ khí.
+
+Q: Phép đã học hoặc nạp nguyên tố cho hộp.
+
+Giữ E: Đẩy/kéo hộp.
+
+F: Nhấc/đặt hộp.
+
+Mouse Wheel hoặc Tab: Đổi giữa hai vũ khí.
+
+1/2/3: Chọn Lửa/Băng/Sét.
+
+G: Vứt vũ khí.
+
+P: Cửa hàng.
+
+I: Hồ sơ nhân vật.
+
+T: Reset hộp chưa giải.
+
+R: Restart có xác nhận.
+
+Esc: Pause.
+
+Giữ tùy chọn điều khiển bàn phím cũ.
+
+Nếu khả thi, bổ sung Key Rebinding và lưu cấu hình phím.
+
+Chuyển tọa độ chuột sang World Space chính xác.
+
+Cung, phép và đạn phải đi theo góc ngắm chuột, kể cả hướng chéo lên hoặc xuống.
+
+Vũ khí cận chiến phải có phạm vi đánh phù hợp với hoạt ảnh.
+
+Không để nhấp chuột trên UI gây tấn công.
+
+Không để click cùng một lần vừa mở rương vừa đánh quái.
+
+Khi giữ hoặc nhấc hộp, không tự lật hướng vật lý theo chuột.
+
+Ưu tiên tương tác theo con trỏ, khoảng cách, tầm nhìn và điều kiện nhiệm vụ.
+
+Tạo biểu tượng ngắm và thông báo tương tác gần vật thể.
+
+## 4. Player Movement và Game Feel
+
+Rà soát Rigidbody2D, Collider, Ground Check, Physics Material và Collision Layers.
+
+Nâng cấp:
+
+- Gia tốc và giảm tốc.
+- Coyote Time.
+- Jump Buffer.
+- Variable Jump Height.
+- Double Jump.
+- Dash ổn định.
+- Input Buffer cho đòn đánh.
+- Attack Recovery.
+- Air Control.
+- Land Animation.
+- Hiệu ứng bụi.
+- Vệt lướt.
+- Hit Stop ngắn, có giới hạn.
+- Camera Shake tùy chỉnh.
+- Knockback hợp lý.
+- Miễn sát thương sau khi trúng đòn.
+- Camera theo nhân vật mượt.
+- Camera Look Ahead theo hướng di chuyển hoặc ngắm.
+
+Không cho phép tốc độ đòn đánh vượt giới hạn chỉ vì người chơi nhấn chuột liên tục.
+
+Tất cả coroutine, timer, animation state và hitbox phải được dọn đúng khi chết, chuyển phòng, đổi vũ khí hoặc mở menu.
+
+## 5. AI quái vật
+
+Thiết kế AI theo State Machine:
+
+Idle, Patrol, Detect, Chase, Windup, Attack, Recovery, Return, Hurt, Death.
+
+Mỗi quái có:
+
+- Patrol bounds.
+- Detection radius.
+- Attack range.
+- Chase limit.
+- Line of sight.
+- Attack cooldown.
+- Home position.
+- Enemy type.
+- Loot configuration.
+- Key drop configuration.
+
+Không cho quái truy đuổi xuyên toàn bộ map.
+
+Quái mặt đất kiểm tra vực, tường và giới hạn tuần tra.
+
+Quái bay có vùng hoạt động riêng theo chiều ngang và chiều cao.
+
+Quái bay phải ngắm và bắn đạn từ trên cao xuống người chơi.
+
+Đạn quái phải va chạm với địa hình và vật cản thích hợp.
+
+Nâng cấp Slime, Skeleton, Bat, Dark Mage, Guardian.
+
+Bổ sung cung thủ, vệ binh giữ khiên và quái tinh anh nếu phù hợp với kiến trúc.
+
+Mỗi loại có hoạt ảnh di chuyển, lấy đà, đánh, nhận sát thương và chết.
+
+Mọi đòn mạnh phải có tín hiệu báo trước rõ ràng.
+
+Khi tiêu diệt hết quái trong phòng, rương thưởng mới xuất hiện.
+
+## 6. Hệ thống vũ khí
+
+Giữ hai ô vũ khí, nhặt, vứt, đổi và kho dự trữ từ v0.7.
+
+Thiết kế sáu nhóm vũ khí:
+
+Lam Kiếm – xanh lam.
+
+Lục Ảnh Cung – xanh lá.
+
+Trượng Hư Không – tím.
+
+Hàn Băng Thương – xanh ngọc.
+
+Nhật Viêm Đao – cam vàng.
+
+Huyết Nham Phủ – đỏ.
+
+Mỗi vũ khí phải có sprite cầm trên tay riêng.
+
+Không được xuất hiện kiếm mặc định khi đang sử dụng cung hoặc gậy phép.
+
+Tách thân người, cánh tay hoặc weapon pivot, vũ khí chính và vũ khí phụ nếu phù hợp.
+
+Đảm bảo hình ảnh vũ khí khớp hướng ngắm và tư thế.
+
+Kiếm đánh thường bằng nhát chém, tuyệt chiêu ba nhát kiếm khí.
+
+Cung đánh thường bắn tên theo góc ngắm, tuyệt chiêu liên tiễn xuyên mục tiêu hợp lệ.
+
+Gậy phép bắn cầu năng lượng, tuyệt chiêu bão ma pháp.
+
+Giáo đâm dài, tuyệt chiêu xuyên kích.
+
+Đao chém diện rộng, tuyệt chiêu trăng khuyết.
+
+Rìu đánh nặng, tuyệt chiêu địa chấn khi đứng trên mặt đất.
+
+Tuyệt chiêu tiêu hao mana, có cooldown và hiệu ứng riêng.
+
+Đánh thường, tuyệt chiêu và phép học là ba hệ thống phân biệt.
+
+Không cho đạn xuyên tường hoặc gây sát thương lặp trên cùng mục tiêu trái với thiết kế.
+
+## 7. Vũ khí tương tác với câu đố
+
+Bổ sung hệ thống Puzzle Receiver và phân loại tác động.
+
+Cung có thể kích hoạt công tắc từ xa.
+
+Kiếm có thể cắt dây thừng hoặc dây leo được đánh dấu.
+
+Gậy phép có thể kích hoạt tinh thể phù hợp.
+
+Giáo có thể tác động cần gạt trong phạm vi đặc biệt.
+
+Đao có thể cắt dây leo.
+
+Rìu có thể phá vật cản đá được thiết kế riêng.
+
+Không cho mọi loại vũ khí tự động kích hoạt mọi công tắc.
+
+Câu đố có vũ khí bắt buộc phải cung cấp vũ khí tương ứng hoặc một phương án chắc chắn để nhận nó.
+
+Không để ngẫu nhiên rơi đồ trở thành điều kiện duy nhất để vượt ải.
+
+## 8. Hệ thống hộp nguyên tố
+
+Giữ đầy đủ chín loại hộp hiện có.
+
+Mở rộng các tương tác hợp lý:
+
+- Lửa đốt dây leo và làm tan vật cản băng.
+- Băng đóng băng nước, dập lửa.
+- Sét dẫn điện, cấp nguồn thang máy.
+- Đá đè công tắc nặng và che chắn.
+- Gió tạo luồng nâng.
+- Ánh sáng dẫn tia qua gương.
+- Bóng tối chặn tia bảo vệ.
+- Từ tính di chuyển cơ quan kim loại.
+- Gỗ làm bậc leo và đè công tắc.
+
+Mỗi phản ứng cần hiệu ứng, âm thanh, điều kiện kích hoạt và trạng thái rõ ràng.
+
+Tối ưu đẩy, kéo, nhấc, mang và đặt hộp.
+
+Kiểm tra vật cản ở vị trí cầm và đặt hộp.
+
+Không cho hộp xuyên nền, xuyên tường hoặc đẩy nhân vật ra ngoài map.
+
+Kiểm tra va chạm khi mang hộp qua bậc cao.
+
+Giữ cơ chế reset hộp chưa giải.
+
+Nạp hộp phục vụ câu đố không mất mana.
+
+Không reset nhầm hộp đã neo vào ấn.
+
+## 9. Level Design – Làm lại toàn bộ 10 ải
+
+Thiết kế map bằng dữ liệu bố cục riêng, không chỉ tăng số lượng quái trên cùng một mẫu map.
+
+Mục tiêu:
+
+Ải 1: 3 hộp.
+
+Ải 2: 4 hộp.
+
+Ải 3: 5 hộp.
+
+Ải 4: 5 hộp.
+
+Ải 5: 6 hộp.
+
+Ải 6: 6 hộp.
+
+Ải 7: 7 hộp.
+
+Ải 8: 8 hộp.
+
+Ải 9: 9 hộp.
+
+Ải 10: 10 hộp.
+
+Điều chỉnh số lượng nếu cần để đảm bảo chất lượng và khả năng giải.
+
+Tạo địa hình nhiều tầng, vực sâu, bệ di động, nền một chiều, thang máy, cầu, phòng gương, cửa khóa, bẫy, phòng bí mật và đấu trường.
+
+Mỗi map cần khác biệt về bố cục và thử thách.
+
+Áp dụng nguyên tắc giới thiệu cơ chế, luyện tập, kết hợp và thử thách nâng cao.
+
+Tích hợp câu đố trong câu đố:
+
+Tiêu diệt quái lấy chìa khóa.
+
+Mở lồng lấy hộp.
+
+Dùng hộp làm bậc.
+
+Bắn cung vào công tắc xa.
+
+Xoay gương dẫn sáng.
+
+Kích hoạt phản ứng nguyên tố.
+
+Vận chuyển hộp qua địa hình.
+
+Đưa các hộp vào đúng ấn.
+
+Mở cửa sang màn.
+
+Mỗi ải phải có sơ đồ, danh sách nhiệm vụ, điều kiện tiên quyết và lời giải hợp lệ.
+
+Kiểm tra khoảng cách nhảy, chiều cao bậc, quãng đường Dash, đường vận chuyển hộp và vùng hoạt động quái.
+
+Tạo kiểm thử phát hiện nhiệm vụ không có đường giải, công tắc không thể tiếp cận, thiếu chìa khóa, thiếu hộp hoặc thiếu vũ khí bắt buộc.
+
+Không tạo map ngẫu nhiên chưa được xác minh cho chế độ cốt truyện.
+
+## 10. Boss
+
+Giữ cơ chế giải đố phá giáp từ v0.7 và mở rộng thành các boss khác biệt.
+
+Boss Lửa: phá giáp bằng hộp Băng.
+
+Boss Băng: phá tinh thể bằng hộp Lửa.
+
+Boss Sét: dẫn điện tới cơ quan phá giáp.
+
+Boss Bóng tối: sử dụng gương và hộp Ánh sáng.
+
+Boss cuối: phối hợp nhiều nguyên tố và nhiều giai đoạn.
+
+Mỗi boss cần:
+
+- Hoạt ảnh riêng.
+- Thanh máu riêng.
+- Đòn thường.
+- Tuyệt chiêu.
+- Tín hiệu cảnh báo.
+- Giai đoạn chuyển trạng thái.
+- Khoảng thời gian có thể gây sát thương.
+- Cơ quan giải đố.
+- Phần thưởng.
+- Checkpoint hợp lý.
+
+Không để boss giữ chìa khóa duy nhất cần thiết để lấy hộp phá chính lớp giáp của boss đó.
+
+## 11. Art Direction
+
+Phong cách Dark Fantasy Pixel Art chất lượng cao.
+
+Ưu tiên tính nhất quán thay vì kết hợp nhiều asset không cùng phong cách.
+
+Nâng cấp nhân vật tóc xanh, áo giáp, áo choàng, vũ khí và tư thế chiến đấu.
+
+Tạo sprite sheet mới hoặc lựa chọn asset hợp pháp.
+
+Sử dụng kích thước pixel thống nhất, Pixels Per Unit hợp lý, Point Filter và thiết lập import phù hợp.
+
+Nâng cấp toàn bộ nền theo nhiều lớp:
+
+- Background xa.
+- Background gần.
+- Terrain.
+- Decoration.
+- Interactable.
+- Hazard.
+- Foreground.
+
+Tạo Parallax, đuốc động, thác nước, tinh thể phát sáng, bụi môi trường và vật trang trí.
+
+Giữ tỷ lệ 16:9.
+
+Không tự ý chuyển sang URP nếu chưa đánh giá tương thích.
+
+Nếu Built-in Pipeline vẫn đáp ứng mục tiêu, tiếp tục sử dụng.
+
+Tạo tài nguyên nguyên bản hoặc sử dụng giấy phép phù hợp.
+
+Không sử dụng ảnh Shutterstock có watermark hoặc trích xuất tài nguyên bản quyền từ game thương mại.
+
+## 12. Animation và VFX
+
+Tạo hoạt ảnh chất lượng cao cho:
+
+Idle, Run, Jump, Fall, Land, Dash, Push, Pull, Carry, Attack, Ultimate, Cast, Hurt, Death, Victory.
+
+Mỗi vũ khí có bộ đánh thường và tuyệt chiêu riêng.
+
+Tách weapon sprite và weapon pivot để phù hợp hướng ngắm.
+
+Tạo VFX theo màu nhận diện:
+
+Kiếm xanh lam.
+
+Cung xanh lá.
+
+Gậy phép tím.
+
+Giáo xanh ngọc.
+
+Đao cam vàng.
+
+Rìu đỏ.
+
+Tạo vòng năng lượng lúc vận chiêu, projectile trail, impact spark, explosion, shockwave và hạt nguyên tố.
+
+Hiệu ứng va chạm xuất hiện tại điểm trúng thực tế.
+
+Hitbox và sát thương phải đồng bộ với thời điểm hoạt ảnh.
+
+Không để VFX che khuất chướng ngại hoặc tín hiệu boss.
+
+Có tùy chọn giảm hiệu ứng và tắt rung màn hình.
+
+## 13. Audio Redesign
+
+Kiểm tra toàn bộ âm thanh cũ.
+
+Thiết kế lại hoặc thay thế bằng tài nguyên hợp pháp.
+
+Các nhóm:
+
+Main Menu Music.
+
+Exploration Music.
+
+Combat Music.
+
+Boss Music.
+
+Victory Music.
+
+Ambient Sounds.
+
+Player Movement.
+
+Weapon Swing.
+
+Bow Draw and Release.
+
+Magic Cast.
+
+Projectile Impact.
+
+Ultimate Effects.
+
+Enemy Attack.
+
+Enemy Death.
+
+Box Movement.
+
+Elemental Reaction.
+
+Key Pickup.
+
+Chest Open.
+
+Gold Pickup.
+
+Door Open.
+
+Puzzle Success.
+
+UI Sounds.
+
+Mỗi vũ khí phải có âm thanh riêng.
+
+Sử dụng Audio Mixer và các nhóm Master, Music, SFX, Ambient, UI.
+
+Lưu cấu hình âm lượng.
+
+Sử dụng biến thể âm thanh hoặc điều chỉnh pitch hợp lý để tránh lặp đơn điệu.
+
+Nhạc chuyển trạng thái mượt, không phát chồng nhiều bản nhạc.
+
+Giới hạn số âm thanh đồng thời.
+
+Cập nhật ASSET_REGISTRY.md với tác giả, nguồn, giấy phép và vị trí sử dụng.
+
+## 14. UI/UX
+
+Làm lại Main Menu theo hướng tối giản, fantasy, có nhạc và nền động.
+
+Main Menu gồm:
+
+Tiếp tục.
+
+Hành trình mới.
+
+Thử thách.
+
+Cài đặt.
+
+Thoát.
+
+HUD gồm:
+
+Chân dung nhân vật.
+
+Thanh HP.
+
+Thanh Mana.
+
+Vàng.
+
+Chìa khóa.
+
+Tiến độ giải đố.
+
+Hai ô vũ khí.
+
+Kỹ năng đang chọn.
+
+Cooldown.
+
+Mục tiêu nhiệm vụ.
+
+Thiết kế cửa hàng với icon vật phẩm thật, giá vàng, mana, sát thương, thông số và trạng thái trang bị.
+
+Tạo tooltip khi rê chuột.
+
+Tối ưu hồ sơ nhân vật.
+
+Tạo thông báo tương tác ngắn cạnh vật thể.
+
+Ẩn hướng dẫn dài khi người chơi đã biết thao tác.
+
+Đảm bảo giao diện co giãn tốt ở 1280x720 và 1920x1080.
+
+Kiểm tra font tiếng Việt và khả năng đọc.
+
+## 15. Performance
+
+Sử dụng Profiler để đo nếu Unity Editor khả dụng.
+
+Kiểm tra CPU, GPU, GC Alloc, Physics2D, Draw Calls và bộ nhớ.
+
+Tận dụng Sprite Atlas, Object Pooling, Particle Pooling và Audio Pooling khi thực sự cần.
+
+Không gọi FindObjects liên tục mỗi frame.
+
+Cache component và tham chiếu.
+
+Giới hạn cập nhật AI ngoài khu vực hoạt động.
+
+Kiểm tra vòng đời các đối tượng runtime.
+
+Không tối ưu bằng cách xóa tính năng hoặc tắt kiểm tra lỗi.
+
+Mục tiêu 60 FPS trên máy mục tiêu, phải báo cáo số liệu đo thực tế nếu tuyên bố đạt.
+
+## 16. Kiểm thử bắt buộc
+
+Ưu tiên kiểm thử lỗi chìa khóa trước mọi tính năng mới.
+
+Biên dịch toàn bộ C#.
+
+Kiểm tra Console.
+
+Kiểm thử điều khiển chuột và bàn phím.
+
+Kiểm thử tất cả sáu vũ khí.
+
+Kiểm thử mana và cooldown.
+
+Kiểm thử AI và vùng tuần tra.
+
+Kiểm thử quái bay bắn từ trên cao.
+
+Kiểm thử rương và vàng.
+
+Kiểm thử chìa khóa, lồng và khóa kép.
+
+Kiểm thử công tắc nhận mũi tên.
+
+Kiểm thử chín loại hộp.
+
+Kiểm thử đường giải của 10 ải.
+
+Kiểm thử tất cả boss.
+
+Kiểm thử checkpoint và restart.
+
+Kiểm thử lưu tiến trình.
+
+Kiểm thử UI.
+
+Kiểm thử âm thanh.
+
+Kiểm thử hiệu năng.
+
+Không chỉ kiểm tra spawn object rồi kết luận vượt màn thành công.
+
+Phải phân biệt static audit, compile test, Edit Mode test, Play Mode test và manual playtest.
+
+Nếu Unity Editor không khả dụng, ghi rõ giới hạn và tạo hướng dẫn kiểm thử cho tôi.
+
+## 17. Bộ nhớ dự án
+
+Cập nhật AGENTS.md, PROJECT_MEMORY.md, CHANGELOG.md, BUG_TRACKER.md, GAME_DESIGN.md, ARCHITECTURE.md, SCENE_MAP.md, SCRIPT_MAP.md, ASSET_REGISTRY.md, ART_DIRECTION.md, AUDIO_DESIGN.md, ROADMAP.md, TASK_TRACKER.md, SESSION_HANDOVER.md.
+
+Tạo thêm:
+
+CONTROLS_V08.md.
+
+ENEMY_AI_DESIGN.md.
+
+LEVEL_SOLUTION_MAP.md.
+
+PUZZLE_DEPENDENCY_GRAPH.md.
+
+WEAPON_BALANCE.md.
+
+PERFORMANCE_REPORT.md.
+
+QA_REPORT_V08.md.
+
+Ghi lại lỗi chìa khóa, nguyên nhân, giải pháp và cách kiểm thử hồi quy.
+
+## 18. Sản phẩm bàn giao
+
+Sau khi thực hiện, cung cấp:
+
+1. Source code Unity v0.8 đã chỉnh sửa.
+2. Danh sách tính năng triển khai thực tế.
+3. Danh sách file thay đổi.
+4. Hướng dẫn mở và chạy.
+5. Hướng dẫn đầy đủ các phím.
+6. Hướng dẫn sử dụng tất cả vũ khí và kỹ năng.
+7. Hướng dẫn giải từng loại hộp.
+8. Hướng dẫn vượt từng màn từ 1 đến 10.
+9. Hướng dẫn đánh từng boss.
+10. Báo cáo kiểm thử.
+11. Đánh giá chất lượng.
+12. Danh sách lỗi hoặc tính năng còn thiếu.
+13. Đề xuất phát triển tiếp theo.
+
+Nếu có Unity Editor, thực hiện build Windows sau khi kiểm thử thành công.
+
+Không tuyên bố hoàn thành những hạng mục chưa triển khai hoặc chưa kiểm thử.
+
+Hãy bắt đầu bằng Project Audit và sửa lỗi chìa khóa, sau đó thực hiện toàn bộ backlog theo thứ tự phụ thuộc. Không dừng ở việc viết kế hoạch.
+
+Hãy làm việc với tiêu chuẩn của một đội ngũ phát triển indie game chuyên nghiệp.

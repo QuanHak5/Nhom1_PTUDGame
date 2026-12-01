@@ -1,0 +1,2 @@
+# Quan hệ hệ thống v0.4
+Input J -> DungeonRun -> rương đủ điều kiện hoặc kiếm -> DungeonEnemy -> DungeonRoom.OnKill -> Gold. Q -> DungeonRuneBox.Charge hoặc SpellImpact. E + hướng -> Player/Box -> Rigidbody2D; DungeonSeal -> đúng hộp + đủ relay + thứ tự + đứng yên -> Anchor -> DungeonRoom.OnSeal -> mở vách -> cửa phòng -> cầu/bè. Vàng -> Buy -> Talent -> Box.CanMove / Dash / DoubleJump / RuneBox.Charge. Win chỉ khi cả hai phòng Open và đứng gần cổng. Damage hủy đòn pending; RecoverFall/RespawnCheckpoint dùng Player.Teleport. Không cho T thay đổi hộp đã neo.

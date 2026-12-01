@@ -1,0 +1,2 @@
+# Bàn giao v0.6
+Đã sửa source từ v0.5, thêm mana, input mới, J context, đạn và hit VFX, icon shop. Giữ map/scene/physics và tài nguyên v05, thêm sprite và WAV. Mở MainMenu.unity bằng Unity 6000.6.2f1, Console, Validate Campaign Assets và All-Chamber Spawn Audit. Đọc DUNGEON_TEST_PLAN.md, kiểm tra thực tế các phím mới và toàn bộ 10 ải từ save trắng. Đặc biệt kiểm tra double tap khi qua vực, mana 0 vẫn nạp hộp, K rìu trên đất, 3 nhát kiếm, đổi trang bị, J gần lồng/gương có quái, UI 720p/1080p. Chưa có Unity Editor trong môi trường tạo phiên bản. Chưa build EXE.

@@ -1,0 +1,13 @@
+PASS: required PNG sprites and import metadata: 412
+PASS: required WAV clips and metadata: 52
+PASS: unique asset GUIDs: 571
+PASS: scene indices and Build Settings GUIDs: 11
+PASS: lexical delimiter balance for C# files (not compilation)
+PASS: arithmetic lower bound of first chamber chest alone covers mandatory talent for chapters 2–7
+NOT RUN: Unity import/compile, runtime, spawn audit, playthrough, gameplay balance, Windows build.
+
+PASS: v08 key ID/source/recovery, mouse input and ray-based weapon receivers, patrol and boss contracts (source assertions only)
+PASS: normal crate counts by chapter: [3, 4, 5, 5, 6, 6, 7, 8, 9, 10] total 63 plus 5 independent boss crates
+PASS: required talent availability by chapter and arithmetic cell bounds; ideal jump height 1.227 m
+PASS: save isolation, inventory and no-mana puzzle charge contracts
+NOT RUN: Unity compiler, edit/play-mode audit, actual all-level path solving, frame rate, build.

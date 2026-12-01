@@ -1,0 +1,11 @@
+# Kịch bản nghiệm thu v0.5 (chưa chạy trong Unity)
+- Build/import: Unity 6000.6.2f1, Console không lỗi đỏ; Validate Campaign Assets; All-Chamber Spawn Audit. 11 scene, 10 ải, hai phòng mỗi ải. Kiểm tra rương ẩn khi quái còn sống.
+- Vàng: giết từng quái, ví chưa tăng ngay; lại gần vàng mới tăng một lần; rời xa rồi quay lại vẫn nhặt được. Quái cuối hiện rương và chìa nếu NeedsKey. J ưu tiên rương đủ điều kiện; không xuất hiện lại khi mở.
+- 6 vũ khí: mua/đổi đúng giá, không mua lại; J/K khác tầm và hình ảnh; kiếm K 3 nhát, gậy 5 cầu, cung 3 tên, giáo dài, đao 2 phía, rìu địa chấn; va chạm không xuyên địa hình. Kiểm tra hồi chiêu, đệm J, đánh bị ngắt khi trúng đòn. Phép Q không nhầm với K; 1/2/3 chọn đúng; băng làm chậm, lửa/sét bắn đạn.
+- Shop: 3 trang, đủ tiền/thiếu tiền, kỹ năng nhiệm vụ được dự trữ, mua mastery cần điều kiện, Sinh lực và Thể lực nâng máu đúng, không hồi quá max. Pause/Tab không gây sát thương trong overlay. Kiểm tra font tiếng Việt ở 720p/1080p.
+- Hộp: E đẩy/kéo cả hai phía, C nhấc/đặt trên đất và bệ, không xuyên tường, hộp đá thiếu Might không di chuyển, đang nhấc không dash/đánh, rơi vực/hurt buông an toàn. T không dời hộp neo và không mở khóa phụ chưa giải. Kiểm tra khi bị chắn ở chỗ spawn.
+- Lồng: F khi thiếu chìa không mở, nhặt chìa rồi F mở đúng một lần, hộp vẫn khóa nếu còn khóa ánh sáng. Gương: F xoay A/B độc lập, tia phản xạ đúng hướng, receiver sáng khi A hướng phải, B hướng lên; gỡ đúng một khóa. Kiểm tra thứ tự ngược nhau ở ải 8–10.
+- Ấn: sai loại/sai vị trí/chưa nạp/chưa giải phụ/đang nhấc không kích hoạt; đúng điều kiện và yên 0,28s neo hộp; đủ tất cả mới mở cửa. Kiểm tra cầu băng, bè sét, relay trên cao, phân vùng thứ tự và cửa cuối.
+- Boss: ải 5/8/9/10, xem cả 3 pattern, báo trước, dưới nửa máu tăng nhịp, địa chấn né bằng nhảy, đạn bị địa hình cản, kill chỉ trao loot một lần.
+- Tiến trình: ải 1→10 bằng save trắng; R/chết/hồi sinh/checkpoint; lưu vàng/kỹ năng/vũ khí/mastery khi thắng; mở lại game; reset v05 không xóa v04. Sao/điểm và bộ đếm lượt gồm nhấc hộp.
+- Đường đi ải 3–10: kiểm tra bệ cao bằng C và C đặt hướng ấn, bậc 0,73m/1,52m; kiểm tra công tắc cao và đường cuối; xác nhận từng ải thực sự có lời giải bằng thao tác người chơi.

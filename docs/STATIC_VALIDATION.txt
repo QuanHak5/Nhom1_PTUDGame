@@ -1,0 +1,7 @@
+PASS: required PNG sprites and import metadata: 345
+PASS: required WAV clips and metadata: 48
+PASS: unique asset GUIDs: 498
+PASS: scene indices and Build Settings GUIDs: 11
+PASS: lexical delimiter balance for C# files (not compilation)
+PASS: arithmetic lower bound of first chamber chest alone covers mandatory talent for chapters 2–7
+NOT RUN: Unity import/compile, runtime, spawn audit, playthrough, gameplay balance, Windows build.

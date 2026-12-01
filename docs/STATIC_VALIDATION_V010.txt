@@ -1,0 +1,11 @@
+PASS: required PNG sprites and import metadata: 568
+PASS: required WAV clips and metadata: 63
+PASS: unique asset GUIDs: 749
+PASS: scene indices and Build Settings GUIDs: 11
+PASS: lexical delimiter balance for C# files (not compilation)
+NOT RUN: Unity import/compile, runtime, spawn audit, playthrough, gameplay balance, Windows build.
+PASS: no gold / chest predicate in gate and boss; all required rune talents unlocked in table
+PASS: crate counts by chapter: [3, 4, 5, 5, 6, 6, 8, 9, 10, 11] total 67
+PASS: acyclic prior-seal dependencies: 7 unlocks, 5 charges, 3 key sources
+PASS: tutorial fade, additional rewards, DX11 settings, per-boss attack switch, progress map present
+NOT RUN: C# compiler, Unity editor, runtime audit, jump and carry verification, GPU / FPS

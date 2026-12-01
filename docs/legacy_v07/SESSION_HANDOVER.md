@@ -1,0 +1,4 @@
+# Bàn giao v0.7
+Đã chỉnh source từ v0.6, tạo tài nguyên, cập nhật test/điều khiển/guide. Đã chạy validate_project.py + check_v07_contract.py, xem STATIC_VALIDATION.txt và V07_CONTRACT_CHECK.txt. Chưa biên dịch Unity hoặc chơi thử.
+Ưu tiên tiếp theo: (1) import Unity, sửa lỗi đỏ đầu tiên nếu có; (2) Validate Campaign Assets; (3) Run All-Chamber Spawn Audit; (4) chạy ải 1–10 từ save mới, kiểm tra boss I/II, 4 hộp mới, nhấc hộp/bệ và gương; (5) test mua/đổi/thả/nhặt và save; (6) đo CPU/GPU/GC bằng Profiler, cân bằng; (7) cải thiện đồ họa thủ công và UX dựa trên playtest.
+Chưa triển khai: hầm ngục nhiều nhánh độc lập toàn diện, Boss Rush tách đấu trường, Level Creator, leaderboard online, tương tác vật lý nguyên tố tổng quát (ví dụ đá đổi mực nước, sét lan trong nước hoặc nam châm hút mọi hộp). Không đánh dấu DONE cho các phần này.

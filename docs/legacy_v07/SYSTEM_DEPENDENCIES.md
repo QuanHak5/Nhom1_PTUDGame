@@ -1,0 +1,2 @@
+# Phụ thuộc
+Player -> DungeonRun -> DungeonRoom/Enemy/Seal/Crate. Combat loot -> chest/key -> skill/shop -> giải khóa phụ -> phản ứng -> seal -> gate. Boss: hộp gỗ độc lập I -> half HP -> II -> kill, sau đó mới chest/key. ChallengeMode ghi record tách trước khi Win ghi save story. Vũ khí đang cầm/slot phụ/kho -> Player sprite, J/K, save; drop không thuộc kho cho đến khi J nhặt. Hủy strike pending khi swap. Xem ARCHITECTURE.md.

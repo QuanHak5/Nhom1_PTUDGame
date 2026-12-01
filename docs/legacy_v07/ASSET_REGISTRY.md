@@ -1,0 +1,2 @@
+# Tài nguyên
+Tất cả V07* và 12 sprite DBox/DSeal/DIcon của bốn rune mới được tạo bằng tools/generate_v07_assets.py và tools/generate_v07_elements.py; 6 WAV V07Hit được tổng hợp bằng code. Background DBG* và DTile* chỉnh trực tiếp, giữ GUID gốc. Tài nguyên v06 còn lại giữ nguyên; xem legacy_v06/ASSET_REGISTRY.md. Không chép sprite/âm thanh Dead Cells, Soul Knight, Trine hoặc Celeste. Art preview là ảnh ghép từ sprite trong file, không phải screenshot runtime.

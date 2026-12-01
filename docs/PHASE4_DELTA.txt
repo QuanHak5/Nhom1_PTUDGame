@@ -1,0 +1,53 @@
+Base BoxPusherAdventure_v0.13.2_CrystalDungeon_Unity.zip
+Missing 0
+New 32 (before delta report)
+Modified 13
+
+MODIFIED
+AGENTS.md
+Assets/Scripts/DungeonAuditRunner.cs
+Assets/Scripts/DungeonDesign.cs
+Assets/Scripts/DungeonEnemy.cs
+Assets/Scripts/DungeonFactory.Crystal.cs
+Assets/Scripts/DungeonFactory.cs
+Assets/Scripts/DungeonRun.V08.cs
+Assets/Scripts/DungeonRun.cs
+Assets/Scripts/Player.cs
+HUONG_DAN_VUOT_10_AI.md
+ProjectSettings/ProjectSettings.asset
+README.md
+tools/check_v12_contract.py
+
+NEW
+Assets/Resources/Art/P4Bridge.png
+Assets/Resources/Art/P4Bridge.png.meta
+Assets/Resources/Art/P4CryptShrine.png
+Assets/Resources/Art/P4CryptShrine.png.meta
+Assets/Resources/Art/P4FireBurst.png
+Assets/Resources/Art/P4FireBurst.png.meta
+Assets/Resources/Art/P4IceBurst.png
+Assets/Resources/Art/P4IceBurst.png.meta
+Assets/Resources/Art/P4MossRoot.png
+Assets/Resources/Art/P4MossRoot.png.meta
+Assets/Resources/Art/P4ShadowCut.png
+Assets/Resources/Art/P4ShadowCut.png.meta
+Assets/Resources/Art/P4StormStrike.png
+Assets/Resources/Art/P4StormStrike.png.meta
+Assets/Resources/Art/P4StormWarning.png
+Assets/Resources/Art/P4StormWarning.png.meta
+Assets/Resources/Art/P4VoidBurst.png
+Assets/Resources/Art/P4VoidBurst.png.meta
+Assets/Resources/Art/P4WarningRing.png
+Assets/Resources/Art/P4WarningRing.png.meta
+Assets/Scripts/DungeonFactory.Campaign.cs
+Assets/Scripts/DungeonFactory.Campaign.cs.meta
+Assets/Scripts/DungeonRun.CampaignBoss.cs
+Assets/Scripts/DungeonRun.CampaignBoss.cs.meta
+docs/PHASE4_ASSETS.csv
+docs/PHASE4_CAMPAIGN_GRAPH.json
+docs/PHASE4_CAMPAIGN_PREVIEW.png
+docs/PHASE4_CAMPAIGN_QA.md
+docs/PHASE4_STATIC_TESTS.txt
+tools/check_phase4_campaign.py
+tools/phase4_campaign_art.py
+tools/preview_phase4_campaign.py

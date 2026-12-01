@@ -1,0 +1,53 @@
+using UnityEngine;
+namespace BoxPusher
+{
+    public sealed class DungeonSeal : MonoBehaviour
+    {
+        public Rune Element {get; private set;}
+        public bool Lit {get; private set;}
+        public int Number {get; private set;}
+        private DungeonRoom room;
+        private SpriteRenderer view;
+        private DungeonRuneBox candidate;
+        private readonly System.Collections.Generic.List<DungeonRelay> relays=new();
+        public DungeonRuneBox PuzzleCrate {get;set;}
+        public bool LockedByPuzzle=>PuzzleCrate&&PuzzleCrate.Caged;
+        public bool Elevated {get;set;}
+        public DungeonArrowReceiver ArrowTarget{get;set;}
+        public bool ArrowPending=>ArrowTarget&&!ArrowTarget.Lit;
+        public DungeonElementBarrier Reaction {get;set;}
+        public bool ReactionPending=>Reaction&&!Reaction.Open;
+        public int RelayCount=>relays.Count;
+        public int RelaysLit{get{int n=0;foreach(var relay in relays)if(relay&&relay.Lit)n++;return n;}}
+        public bool RelayPending=>RelaysLit<RelayCount;
+        public string RelayHintRC4(){foreach(var r in relays)if(r&&!r.Lit)return "Cần còn thiếu tại X "+r.transform.position.x.ToString("0.0")+", Y "+r.transform.position.y.ToString("0.0")+" • leo dây hoặc xuống hầm, click cần.";return "Đã bật đủ cần gạt.";}
+        public void RequireRelay(DungeonRelay target){if(target&&!relays.Contains(target))relays.Add(target);}
+        private float dwell;
+        private readonly Collider2D[] hits=new Collider2D[16];
+        public void Setup(DungeonRoom owner,Rune element,int number,SpriteRenderer lamp)
+        {room=owner;Element=element;Number=number;view=lamp;}
+        private void FixedUpdate()
+        {
+            if(Lit || !room || !room.Run.Active) return;
+            if(RelayPending||ReactionPending||ArrowPending||LockedByPuzzle||!room.CanSeal(Number)){candidate=null;dwell=0;return;}
+            var filter=new ContactFilter2D {useTriggers=false};
+            int n=Physics2D.OverlapBox((Vector2)transform.position+Vector2.up*.17f,new Vector2(1.20f,.36f),0,filter,hits);
+            DungeonRuneBox match=null;
+            for(int i=0;i<n;i++)
+            {
+                var crate=hits[i].GetComponent<DungeonRuneBox>();
+                if(!crate || (PuzzleCrate&&crate!=PuzzleCrate) || crate.BossBox || crate.Sealed || crate.Element!=Element || !crate.Charged || !crate.CanMove)continue;
+                if(Mathf.Abs(crate.transform.position.x-transform.position.x)>.39f || Mathf.Abs(hits[i].bounds.min.y-transform.position.y)>.17f)continue;
+                if(crate.GetComponent<Rigidbody2D>().linearVelocity.sqrMagnitude>.55f)continue;
+                match=crate;break;
+            }
+            if(!match){candidate=null;dwell=0;return;}
+            if(candidate!=match){candidate=match;dwell=0;}
+            dwell+=Time.fixedDeltaTime;if(dwell<.28f)return;
+            Lit=true;match.Anchor((Vector2)transform.position+Vector2.up*match.GetComponent<Collider2D>().bounds.extents.y);
+            view.sprite=DemoArt.GetSprite("DSealLit");view.color=DungeonDesign.RuneColor(Element);
+            DemoAudio.Play("Rune");room.OnSeal();
+
+        }
+    }
+}

@@ -1,0 +1,2 @@
+# Roadmap v0.5
+P0: Unity import/compile, kiểm thử đầy đủ 10 ải; sửa bất kỳ softlock nào của lồng/gương/carry/địa hình. P1: cân bằng 6 vũ khí, boss và kinh tế, cải thiện phản hồi chiến đấu và HUD qua playtest. P2: thiết kế thủ công nhiều đường đi hơn, thêm animation rig/asset gốc chất lượng cao, bản build Windows. P3: challenge mode/achievement/skin sau khi ổn định. Không bỏ vai trò trung tâm của box.

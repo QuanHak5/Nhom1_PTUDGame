@@ -1,0 +1,4 @@
+PASS: v07 source contracts (Shift; two slots; unique drop/pickup; save; forge; 2-stage boss; elements; challenge isolation).
+PASS: explicit 20 room layout arrays match rune tables; total normal seals: 41
+PASS: ideal jump height 1.227m and dash contribution 3.22m; basic cell bounds and stairs.
+NOT VERIFIED: C# compilation, physical clearance, actual pickup/weapon art, playtest, performance FPS, boss balance and all solutions.

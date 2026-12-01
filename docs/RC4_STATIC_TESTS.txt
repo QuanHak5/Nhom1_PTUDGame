@@ -1,0 +1,6 @@
+PASS 1: 2,328 replaced PNGs decode/hash, all 285 poses x four outfits have distinct body alpha silhouettes, 2,280 body/cape assets.
+PASS 2: 11 optical circuits have an intended solution, scrambled starts not solved, 6 absorber placements verified; 2 one-turn alternative receiver paths observed (allowed optical solutions, not forced sequence).
+PASS 3: 11 boss phases modeled, dual-pad/manual activation routing checked in source; no added mana or shop dependency.
+PASS 4: contextual relay registry, hints, boss retry, AI separation/guard, axe break, exact element gate and RC4 record/backup hooks present.
+PASS 5: RC3 files retained; all metadata, 11 scenes, input, 285 anchors, RuneBox core, campaign definitions and audio unchanged; baseline hashes match.
+NOT RUN: Unity compilation, physics, controls, full campaign, combat timing, subjective art/audio, save restore, profiler, Windows build.

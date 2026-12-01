@@ -1,0 +1,2 @@
+# Bug tracker
+Đã sửa theo source: v06 vũ khí idle đóng cứng kiếm; đổi hai ô hủy strike chờ; thả/nhặt tránh nhân bản; double tap thay Shift; đặt hộp không thả cưỡng ép khi hạ xuống bị cản; đạn quái sweep; trùng bệ chiến đấu và bệ phụ giảm; boss giáp không phụ thuộc rương; challenge không ghi kinh tế. Chưa xác nhận runtime. Mọi lỗi mới ghi: ải, phòng, phím, cách tái hiện, log, nguyên nhân, bản sửa, test.

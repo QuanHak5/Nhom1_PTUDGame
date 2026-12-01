@@ -1,0 +1,2 @@
+PASS: source contracts for input, J, mana, weapon-specific paths, wall ordering, equip cancellation, shop and save namespace.
+NOT RUN: actual Unity input, collision, rendering, audio, mana state or playtest.

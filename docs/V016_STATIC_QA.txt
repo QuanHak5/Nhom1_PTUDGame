@@ -1,0 +1,110 @@
+== validate_project.py ==
+PASS: required PNG sprites and import metadata: 568
+PASS: required WAV clips and metadata: 63
+PASS: unique asset GUIDs: 4608
+PASS: scene indices and Build Settings GUIDs: 11
+PASS: lexical delimiter balance for C# files (not compilation)
+NOT RUN: Unity import/compile, runtime, spawn audit, playthrough, gameplay balance, Windows build.
+
+
+EXIT=0
+== check_v10_contract.py ==
+PASS: no gold / chest predicate in gate and boss; all required rune talents unlocked or Level03 station provided
+PASS: crate counts by chapter: [3, 4, 5, 5, 6, 6, 8, 9, 10, 11] total 67
+PASS: acyclic prior-seal dependencies: 7 unlocks, 5 charges, 3 key sources
+PASS: tutorial fade, additional rewards, DX11 settings, per-boss attack switch, progress map present
+NOT RUN: C# compiler, Unity editor, runtime audit, jump and carry verification, GPU / FPS
+
+
+EXIT=0
+== check_v12_contract.py ==
+PASS: all 4404 PNG and 71 WAV decode and have import metadata
+PASS: 59 indexed transparent hero frames; charge state wired
+PASS: 20 unique upper routes; theoretical jump apex 1.23m; platform gap and elevation checks
+PASS: 20 widened tunnels; intermediate exit step below theoretical apex; recovery threshold checked
+PASS: isolated save, supported version, Windows DX11
+NOT RUN: Unity C# compilation, actual physics, runtime spawn audit, ten-stage playthrough, GPU performance or build.
+PASS: v12 170 transparent PNGs, pickup and cooldown wiring, route relay, ladder and frame animation source contracts (static only)
+
+
+EXIT=0
+== check_ascension_contract.py ==
+PASS: 432 manifest assets, RGBA alpha and import metadata
+PASS: 206 hero frames referenced by state/weapon patterns; 127 unique pixel payloads (shared poses expected)
+PASS: 48 distinct animated projectile frames, pooled swept flight, snapshot and status source wiring
+PASS: 5 x 13 boss frames; 6 normal families x 9 states and 4 death frames
+PASS: 20 unique upper route arrays, 20 lower chambers, theoretical base jump geometry; lift and vertical puzzle source wiring
+NOT RUN: compilation, Play Mode, actual collider and ladder navigation, boss fights, shader/render review, profiler and Windows build.
+
+
+EXIT=0
+== check_combat_fidelity.py ==
+PASS: 728 PNGs / 106 sequences; all sequences have distinct frame payloads, hashes, metadata, transparent backgrounds and opaque pixels.
+PASS: source wiring for neutral selection, puzzle/combat element separation, snapshot, three-event schedule, spear clip, aura, projectile and impact, legacy saves and pool caps.
+PASS: numerical model of three-event schedule at 6 time steps and spear damage split (not C# execution).
+NOT RUN: Unity Editor import, C# compilation, gameplay, physics, actual pool stress, FPS, Windows build, concept parity.
+
+
+EXIT=0
+== check_phase2_acceptance.py ==
+PASS: 619 RGBA PNGs, 285 pose pairs, 225 unique body+cape payloads; component layers intentionally reuse endpoints; metadata and SHA256 match.
+PASS: 18 material variants keep alpha silhouette unchanged, modify tip / blade / bow limb region.
+PASS: runtime source hooks for shared anchors, charge/special pose, two-arm rig, rank persistence, optional shop, capped zones, projectile rank snapshot, shield-aware impacts and bounded enemy movement.
+PASS: numeric active-frame mapping and all 64 packed rank states (Python model, not executed C#).
+NOT RUN: Unity import/compile, editor QA menu, combat physics, 72 combat cases, 48 directional cases, 10-map playthrough, FPS, Windows executable, concept parity.
+
+
+EXIT=0
+== check_phase3_crystal.py ==
+PASS: 14 new art modules, SHA256, RGBA, point filtering, no mipmaps
+PASS: authored source contains 5 boxes on supported surfaces, 6 ladder paths, 5 enemies, independent Level03 entry; 2.4/0/-1.4 tiers
+PASS: authored dependency MODEL has no cycle, reaches EXIT with no gold/chest; removing each mandatory model node blocks EXIT (not a runtime proof).
+PASS: lower floor above fall threshold, lift top matches high floor and horizontal gap 0.025m; mandatory climbs use ladders/lift rather than double jump (ideal geometry only).
+PASS: unique Unity asset GUIDs: 4608
+NOT RUN: Unity compile, input/physics playthrough, cage/mirror interaction, station gameplay, lift contact, actual time 8–12 minutes, frame rate, visual parity.
+
+
+EXIT=0
+== check_phase4_campaign.py ==
+PASS: authored Level01/02 branches; 7 wood boxes, 5 enemies; spawn/seal positions on design surfaces; 6 ladder routes
+PASS: bridge source wiring, cage/key linkage, theoretical dash travel 3.22m and lower floor recovery threshold (not collision test)
+PASS: 2 explicit dependency models have complete exit closure; each mandatory node blocks exit; no gold/chest dependencies
+PASS: 10 PNG assets, alpha mode, SHA256, point filtering and no mipmaps
+PASS: five boss pattern branches, locked target/aim, dedicated telegraph and line-of-sight damage predicate (source check)
+NOT RUN: Unity compile, physics, playthrough, boss warning render, timing, art parity, FPS, Windows build; levels 04–10 layout overhaul pending.
+
+
+EXIT=0
+== check_phase5_rpg.py ==
+PASS: 6 distinct special icons and 1 original footstep, hashes and import metadata
+PASS: source wiring for all 5 confirmations, retained ownership, costs and HUD, rank perks, backup, five audio channels, display and accessibility settings
+PASS: abstract inventory model for 480 two-slot ownership states; drop/pick/scene-commit conservation (not Unity runtime)
+PASS: abstract 60 rank/mastery combinations, positive costs/cooldowns
+PASS: 29 integer and 40 float progression key names, isolated Unity editor QA is included but not executed
+NOT RUN: Unity compile, actual purchases, rank combat, save migration, render 720p/1080p, audio mixer, 10-level gameplay, FPS. Phase 4 map overhaul remains incomplete; optional extended magic excluded.
+
+
+EXIT=0
+== check_v015_upgrade.py ==
+PASS: 63 distinct RGBA sprites, point filtering and metadata
+PASS: 26 distinct Ogg Vorbis stereo loops, 26 editable MIDI scores
+PASS: renderer routing, 10 level-specific music pairs, boss cues, difficulty wiring and legacy save namespace, menu actions, hotfix retained
+NOT RUN: Unity import/compile, visual fidelity, actual crossfade audio, gameplay difficulty and all ten playthroughs
+
+
+EXIT=0
+== check_v016_upgrade.py ==
+PASS: 1741 new PNGs, SHA256, dimensions, point filtering, mipmaps off
+PASS: 285 original pose keys + cape, exact pose dimensions, retained non-idle alpha/anchors, 96 layered hair sprites, 8 blink overlays, scarf and menu idle
+PASS: 24 weapon materials preserve original alpha, 18 distinct 12-frame aura loops, 72 x 8 action frames, 32 impact and 48 projectile frames
+PASS: 10 biome environment sets, crystal landmark modules, 12-frame torch/waterfall and 10 ambient effect types
+PASS: runtime source hooks, no colliders added by visual-only modules, aura off when neutral/locked, culling and reduced VFX limits, save namespace, CS0619 fix retained
+NOT RUN: Unity compiler, editor import, play mode, 72 combat combinations in runtime, 10-level traversal, audio audition, Profiler, art approval or Windows build.
+
+
+EXIT=0
+Baseline files: 6030; missing: 0; changed: 23
+Scenes: 11; changed: []
+OGG audio: 26; changed: []
+Passed suites: 11/11; failures: []
+NOT RUN: Unity editor import/compile, Play Mode, physics and full campaign playthrough, runtime art/audio approval, performance, Windows build.

@@ -22,6 +22,7 @@ namespace BoxPusher
                 if(!run.Hero||run.Rooms.Count!=2){Debug.LogError("Dungeon audit: missing player or rooms at "+level);errors++;continue;}
                 run.Hero.ExternalInput=true;run.Hero.Interactive=false;
                 int total=DungeonDesign.First[level].Length+DungeonDesign.Second[level].Length;
+                if(level<2)total++; // One optional wood crate per upgraded chapter.
                 for(int r=0;r<2;r++)if(System.Array.IndexOf(DungeonDesign.Enemies(level,r),Foe.Guardian)>=0)total++;
                 if(run.Crates.Count!=total){Debug.LogError("Dungeon audit: unexpected crates at "+level);errors++;}
                 foreach(var c in run.Crates)if(c&&!c.Charged&&!c.BossBox){for(int chosen=0;chosen<4;chosen++)if(!DungeonRuneBox.MatchesCast(c.Element,chosen)&&(c.Charge(chosen)||c.Charged)){Debug.LogError("RC2: incorrect element charged a box");errors++;}}
@@ -39,7 +40,7 @@ namespace BoxPusher
                 if(run.ArrowTargets.Count!=receivers){Debug.LogError("Dungeon audit: missing arrow targets");errors++;}
                 int elevated=0;foreach(var chamber in run.Rooms){if(chamber.ChestVisible){Debug.LogError("Dungeon audit: chest visible before combat");errors++;}foreach(var seal in chamber.Seals)if(seal.Elevated)elevated++;}
                 if(elevated!=(level>=3?DungeonFactory.ElevatedCount20(level):level>=2?1:0)){Debug.LogError("Dungeon audit: elevated seal mismatch");errors++;}
-                int expectedRelays=level<=1?1:level>=8?4:level>=6?3:2;
+                int expectedRelays=level>=8?4:level>=6?3:2;
                 if(FindObjectsByType<DungeonRelay>().Length!=expectedRelays){Debug.LogError("Dungeon audit: relay count mismatch at "+level);errors++;}
                 int expectedGates=0; // v0.20 uses room gates and seal ordering, not cell partitions.
                 if(FindObjectsByType<DungeonPuzzleGate>().Length!=expectedGates){Debug.LogError("Dungeon audit: partition count mismatch at "+level);errors++;}
@@ -55,7 +56,7 @@ namespace BoxPusher
                 }
                 if(!Camera.main||!Camera.main.orthographic){Debug.LogError("Dungeon audit: camera missing");errors++;}
                 for(int talent=0;talent<Mathf.Min(level,6);talent++)if(!run.Has((Talent)talent)){Debug.LogError("V10 audit: missing free progression talent");errors++;}
-                if(level==0){var relay=FindAnyObjectByType<DungeonRelay>();if(relay){run.Hero.Teleport((Vector2)relay.transform.position+Vector2.up*.35f);yield return new WaitForSeconds(.4f);if(!relay.TryActivate()&&!relay.Lit){Debug.LogError("RC4 audit: manual relay did not activate");errors++;}}foreach(var chamber in run.Rooms){foreach(var enemy in chamber.Enemies)if(enemy&&enemy.Alive)enemy.Hit(999);foreach(var seal in chamber.Seals){var box=seal.PuzzleCrate;var rb=box.GetComponent<Rigidbody2D>();var at=(Vector2)seal.transform.position+Vector2.up*box.GetComponent<Collider2D>().bounds.extents.y;rb.position=at;box.transform.position=at;rb.linearVelocity=Vector2.zero;yield return new WaitForSeconds(.65f);if(!seal.Lit){Debug.LogError("V10 audit: first chapter seal did not light");errors++;}}yield return new WaitForSeconds(.25f);if(!chamber.Open||chamber.ChestOpened){Debug.LogError("V10 audit: gate failed without opening chest");errors++;}}}
+                if(level==0){var leverObject=GameObject.Find("L01-R01 • cần gạt cầu");var relay=leverObject?leverObject.GetComponent<DungeonRelay>():null;if(!relay){Debug.LogError("RC6 audit: main bridge lever missing");errors++;}else{run.Hero.Teleport((Vector2)relay.transform.position+Vector2.up*.35f);yield return new WaitForSeconds(.4f);if(!relay.TryActivate()&&!relay.Lit){Debug.LogError("RC4 audit: manual relay did not activate");errors++;}}foreach(var chamber in run.Rooms){foreach(var enemy in chamber.Enemies)if(enemy&&enemy.Alive)enemy.Hit(999);foreach(var seal in chamber.Seals){var box=seal.PuzzleCrate;var rb=box.GetComponent<Rigidbody2D>();var at=(Vector2)seal.transform.position+Vector2.up*box.GetComponent<Collider2D>().bounds.extents.y;rb.position=at;box.transform.position=at;rb.linearVelocity=Vector2.zero;yield return new WaitForSeconds(.65f);if(!seal.Lit){Debug.LogError("V10 audit: first chapter seal did not light");errors++;}}yield return new WaitForSeconds(.25f);if(!chamber.Open||chamber.ChestOpened){Debug.LogError("V10 audit: gate failed without opening chest");errors++;}}}
                 Debug.Log("Dungeon spawn audit checked chapter "+(level+1));
             }
             Debug.Log(errors==0?"Dungeon spawn audit passed all ten chapters. Manual combat and puzzle playthrough still required.":"Dungeon spawn audit completed with "+errors+" errors.");

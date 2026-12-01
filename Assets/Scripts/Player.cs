@@ -64,7 +64,18 @@ namespace BoxPusher
             bool right=DungeonKeys.Held(1)||(DungeonKeys.Alias(KeyCode.RightArrow)&&Input.GetKey(KeyCode.RightArrow));
             if(left!=right)facing=right?1f:-1f;
         }
-        public void SetDungeon(DungeonRun run) { dungeon=run; if(sprite){sprite.sprite=DemoArt.GetSprite(Outfit1.Art("P16HeroIdle0"));sprite.size=new Vector2(1.62f,1.56f);} }
+        public void SetDungeon(DungeonRun run)
+        {
+            dungeon = run;
+            if (sprite)
+                PaintDungeonIdle(sprite);
+        }
+
+        public static void PaintDungeonIdle(SpriteRenderer view)
+        {
+            view.sprite = DemoArt.GetSprite(Outfit1.Art("P16HeroIdle0"));
+            view.size = new Vector2(1.62f, 1.56f);
+        }
         public void DropHeld() { ReleaseBox(); grab=false; move=0; jumpBuffer=0; dashTimer=0; dashQueued=false; }
 
         public bool Interactive { get; set; } = true;

@@ -9,6 +9,7 @@ namespace BoxPusher
         private DungeonRoom room;
         private SpriteRenderer view;
         private DungeonRuneBox candidate;
+        private bool optional;
         private readonly System.Collections.Generic.List<DungeonRelay> relays=new();
         public DungeonRuneBox PuzzleCrate {get;set;}
         public bool LockedByPuzzle=>PuzzleCrate&&PuzzleCrate.Caged;
@@ -24,12 +25,12 @@ namespace BoxPusher
         public void RequireRelay(DungeonRelay target){if(target&&!relays.Contains(target))relays.Add(target);}
         private float dwell;
         private readonly Collider2D[] hits=new Collider2D[16];
-        public void Setup(DungeonRoom owner,Rune element,int number,SpriteRenderer lamp)
-        {room=owner;Element=element;Number=number;view=lamp;}
+        public void Setup(DungeonRoom owner,Rune element,int number,SpriteRenderer lamp,bool sidePuzzle=false)
+        {room=owner;Element=element;Number=number;view=lamp;optional=sidePuzzle;}
         private void FixedUpdate()
         {
             if(Lit || !room || !room.Run.Active) return;
-            if(RelayPending||ReactionPending||ArrowPending||LockedByPuzzle||!room.CanSeal(Number)){candidate=null;dwell=0;return;}
+            if(RelayPending||ReactionPending||ArrowPending||LockedByPuzzle||(!optional&&!room.CanSeal(Number))){candidate=null;dwell=0;return;}
             var filter=new ContactFilter2D {useTriggers=false};
             int n=Physics2D.OverlapBox((Vector2)transform.position+Vector2.up*.17f,new Vector2(1.20f,.36f),0,filter,hits);
             DungeonRuneBox match=null;
@@ -46,7 +47,7 @@ namespace BoxPusher
             dwell+=Time.fixedDeltaTime;if(dwell<.28f)return;
             Lit=true;match.Anchor((Vector2)transform.position+Vector2.up*match.GetComponent<Collider2D>().bounds.extents.y);
             view.sprite=DemoArt.GetSprite("DSealLit");view.color=DungeonDesign.RuneColor(Element);
-            DemoAudio.Play("Rune");room.OnSeal();
+            DemoAudio.Play("Rune");if(!optional)room.OnSeal();
 
         }
     }

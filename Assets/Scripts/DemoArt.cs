@@ -25,10 +25,11 @@ namespace BoxPusher
             if (sprites.TryGetValue(name, out Sprite graphic) && graphic) return graphic;
             if (missing.Contains(name)) return null;
             graphic = Resources.Load<Sprite>("Art/" + name);
-            if (graphic){sprites[name] = graphic;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-                if(PlayerPrefs.GetInt("BPA.RC3.AssetTrace",0)!=0)Debug.Log("[RC3 Asset] Art/"+name);
-#endif
+            if (graphic)
+            {
+                sprites[name] = graphic;
+                if ((Application.isEditor || Debug.isDebugBuild) && PlayerPrefs.GetInt("BPA.RC3.AssetTrace", 0) != 0)
+                    Debug.Log("[RC3 Asset] Art/" + name);
             }
             else if (missing.Add(name)) Debug.LogWarning("[RC3] Missing sprite Art/" + name);
             return graphic;

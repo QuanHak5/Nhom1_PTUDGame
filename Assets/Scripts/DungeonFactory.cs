@@ -7,7 +7,11 @@ namespace BoxPusher
         private readonly int level;
         private DungeonRun run;
         private string biome;
-        public DungeonFactory(Transform parent,int index){root=parent;level=index;biome=DungeonDesign.Biomes[Mathf.Max(0,index)];}
+        public DungeonFactory(Transform parent,int index)
+        {
+            root=parent;level=index;biome=DungeonDesign.Biomes[Mathf.Max(0,index)];
+            levelOverrides=DungeonLevelOverrides.Load(index);
+        }
         public void Build()
         {
             var cameraObj=Obj("Main Camera",new Vector2(8,3.3f));cameraObj.transform.position=new Vector3(8,3.3f,-10);cameraObj.tag="MainCamera";

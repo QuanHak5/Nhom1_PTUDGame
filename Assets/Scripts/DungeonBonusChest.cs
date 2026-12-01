@@ -7,9 +7,11 @@ namespace BoxPusher
         private SpriteRenderer view;
         private int reward;
         private bool opened;private DungeonRoom room;public DungeonSeal RequiredSeal;
+        internal DungeonRelay RequiredRelay {get;set;}
+        private bool Ready=>room&&room.ExplorationCleared&&(!RequiredSeal||RequiredSeal.Lit)&&(!RequiredRelay||RequiredRelay.Lit);
         public void Setup(DungeonRun owner,int gold,DungeonRoom source){run=owner;room=source;reward=gold;view=GetComponent<SpriteRenderer>();view.enabled=false;}
-        public bool Nearby => room.ExplorationCleared && (!RequiredSeal||RequiredSeal.Lit) && !opened && Vector2.Distance(run.Hero.transform.position,transform.position)<=1.45f;
-        private void Update(){if(room&&room.ExplorationCleared&&(!RequiredSeal||RequiredSeal.Lit))view.enabled=true;}
+        public bool Nearby => Ready && !opened && Vector2.Distance(run.Hero.transform.position,transform.position)<=1.45f;
+        private void Update(){if(Ready)view.enabled=true;}
         public bool TryOpen()
         {
             if(!Nearby||!run.CanTarget(transform.position))return false;

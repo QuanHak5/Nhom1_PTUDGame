@@ -15,6 +15,7 @@ namespace BoxPusher
         public bool OnIce20(Vector2 pos){if(pos.y<.3f||pos.y>.85f)return false;foreach(var lane in IceLanes20)if(pos.x>=lane.x&&pos.x<=lane.y)return true;return false;}
         public readonly List<DungeonRuneBox> Crates=new();
         public readonly List<DungeonBonusChest> BonusChests=new();
+        internal DungeonEarlyGuidance EarlyGuidance {get;set;}
         public bool Active=>Level>=0&&!paused&&!shop&&!dead&&!won;
         public bool Has(Talent talent)=>(skills&(1<<(int)talent))!=0;
         public int Gold {get;private set;}
@@ -50,11 +51,13 @@ namespace BoxPusher
         public static int Unlocked=>Mathf.Clamp(PlayerPrefs.GetInt(Save+"unlocked",0),0,DungeonDesign.Count-1);
         public void Setup(int level,Player hero,float endX,float endY)
         {
-            Level=level;Hero=hero;exitX=endX;exitY=endY;challengeMode=level>=0?challengeChoice:0;DungeonDifficulty.Begin(challengeMode>0);relic1=level>=0&&challengeMode==0?SelectedRelic1:0;
+            Level=level;Hero=hero;exitX=endX;exitY=endY;challengeMode=level>=0?challengeChoice:0;
+            if(Application.isPlaying)DungeonDifficulty.Begin(challengeMode>0);
+            relic1=level>=0&&challengeMode==0?SelectedRelic1:0;
             Gold=Mathf.Max(0,PlayerPrefs.GetInt(Save+"gold",0));skills=PlayerPrefs.GetInt(Save+"skills",0)|DungeonDesign.FreeTalentMask(level);Health=MaxHealth;
             element=Has(Talent.Flame)?1:Has(Talent.Frost)?2:Has(Talent.Storm)?3:0;
             LoadWeapons();Health=MaxHealth;Mana=MaxMana;if(Hero) Hero.SetDungeon(this);
-            Time.timeScale=1;
+            if(Application.isPlaying)Time.timeScale=1;
         }
         public void Gain(int gold){Gold+=gold;earnedGold+=gold;}
         public void Heal(int amount){Health=Mathf.Min(MaxHealth,Health+amount);}
@@ -120,8 +123,11 @@ namespace BoxPusher
             var here=CurrentRoom();if(here&&here.ExplorationCleared){
             foreach(var cage in Cages)if(cage&&cage.Nearby)return "Chuột trái • Mở lồng sắt";
             foreach(var mirror in Mirrors)if(mirror&&mirror.Nearby)return "Chuột trái • Xoay gương";
-            foreach(var relay in RelaysRC4)if(relay&&relay.Nearby)return "Chuột trái • Gạt cần";
+            foreach(var relay in RelaysRC4)if(relay&&relay.Nearby)
+                return EarlyGuidance?.At(Hero.transform.position) ?? "Chuột trái • Gạt cần";
             }
+            string lesson=EarlyGuidance?.At(Hero.transform.position);
+            if(lesson!=null)return lesson;
             var dropped=NearWeapon();if(dropped&&SafeToPickWeapon(here))return "Chuột trái • Nhặt "+DungeonWeapons.Names[dropped.Index];
             return (Carrying?DungeonKeys.Text(6)+" • Đặt hộp   ":"")+"Chuột trái • "+DungeonWeapons.Names[(int)Equipped]+"   Chuột phải • "+DungeonWeapons.Specials[(int)Equipped];
         }

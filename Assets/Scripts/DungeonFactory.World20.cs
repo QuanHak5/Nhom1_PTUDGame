@@ -80,7 +80,7 @@ new Plan20(51f,41f,8f,3f,7f,2.6f,new Slot20[]{new Slot20(12f,0f,false),new Slot2
    }
    CrystalBonus(room,room.Seals[0],new Vector2(gx+plan.GalleryW-.85f,plan.GalleryY+.52f),20+level*4);
    CrystalBonus(room,room.Seals[room.Seals.Count-1],new Vector2(px+plan.PitW-.8f,-.83f),25+level*4);
-   if(n==0&&level==9)TutorialMark(new Vector2(start+5,1.8f),"Ba tuyến • sàn chính, tầng cao, hầm • giải theo thứ tự tùy chọn, giữ liên kết ấn");
+   if(level==8||level==9)BuildKongCircuit(room,n,start,plan.Width);
   }
   private void Mirror20(DungeonRuneBox box,float x,float y,Vector2 p,int roomIndex){
    int count=level>=9?6:level>=7?5:level>=5?4:3;int steps=level>=7?8:4;

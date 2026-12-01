@@ -145,7 +145,7 @@ namespace BoxPusher
                 string rune=DungeonDesign.RuneName(seal.Element);
                 if(seal.ArrowPending)return "Cơ quan: dùng "+DungeonWeapons.Names[(int)seal.ArrowTarget.RequiredWeapon]+" từ giá đồ miễn phí. Ngắm đúng biểu tượng rồi đánh.";
                 if(seal.LockedByPuzzle)return "Lồng vàng: chìa khóa. Khóa ánh sáng: xoay từng gương nối tia tới đích.";
-                if(seal.RelayPending)return "Cần gạt "+rune+" • "+seal.RelaysLit+"/"+seal.RelayCount+". Click cần gạt ở tầng cao hoặc hầm.";
+                if(seal.KongPending)return seal.KongHint;if(seal.RelayPending)return Level>=8?seal.RelayHintRC4():"Cần gạt "+rune+" • "+seal.RelaysLit+"/"+seal.RelayCount+". Click cần gạt ở tầng cao hoặc hầm.";
                 if(seal.ReactionPending)return seal.Reaction.Hint;
                 if(Level==2&&seal.Elevated)return "Thang Sét: lên sảnh cao, click cần gạt và đưa Box Gỗ tới ấn.";
                 if(Level==2&&seal.PuzzleCrate&&!seal.PuzzleCrate.Charged)return "Đưa Box đến trạm cùng hệ, chọn "+DungeonKeys.Text(20)+" rồi nhấn "+DungeonKeys.Text(7)+" (miễn phí).";
@@ -351,7 +351,7 @@ namespace BoxPusher
             Panel(new Rect(w-330,220,318,68));Label(w-320,224,298,60,text,small);
         }
         private string DetailedHintRC4(DungeonRoom room){
-            foreach(var seal in room.Seals)if(!seal.Lit){if(seal.RelayPending)return seal.RelayHintRC4();if(seal.LockedByPuzzle)return "Tìm lồng vàng hoặc mạch gương xanh; tia phải tới tinh thể đích, không tới vật hấp thụ đỏ.";if(seal.ReactionPending)return seal.Reaction.Hint;return PuzzleHint(room);}
+            foreach(var seal in room.Seals)if(!seal.Lit){if(seal.KongPending)return seal.KongHint;if(seal.RelayPending)return seal.RelayHintRC4();if(seal.LockedByPuzzle)return "Tìm lồng vàng hoặc mạch gương xanh; tia phải tới tinh thể đích, không tới vật hấp thụ đỏ.";if(seal.ReactionPending)return seal.Reaction.Hint;return PuzzleHint(room);}
             return PuzzleHint(room);
         }
         private void DrawProgressMap(float w,float h){if(Rooms.Count!=2)return;float x=w-325,y=166,ww=310;float end=Rooms[1].EndX;if(end<=0)return;Fill(new Rect(x,y,ww,22),new Color(.025f,.045f,.075f,.80f));foreach(var room in Rooms){float rx=x+room.StartX/end*ww;float rw=(room.EndX-room.StartX)/end*ww;Fill(new Rect(rx+2,y+9,Mathf.Max(1,rw-4),5),room.Open?new Color(.30f,.73f,.56f):new Color(.23f,.33f,.47f));}float hx=x+Mathf.Clamp01(Hero.transform.position.x/end)*ww;Fill(new Rect(hx-2,y+5,4,13),new Color(1,.85f,.45f));}
@@ -381,6 +381,7 @@ namespace BoxPusher
         }
         private void Overlay(float w,float h)
         {
+            if(won&&Level==9&&challengeMode==0){DrawKongEnding(w,h);return;}
             Fill(new Rect(0,0,w,h),new Color(0,0,0,.72f));float x=(w-620)/2,y=(h-390)/2;Panel(new Rect(x,y,620,390));
             Label(x+35,y+25,550,65,won?(Level==9?"HÀNH TRÌNH HOÀN TẤT":"HOÀN THÀNH ẢI"):dead?"THẤT BẠI":"TẠM DỪNG",title);
             Label(x+35,y+95,550,50,won?(challengeMode>0?"KẾT QUẢ THỬ THÁCH":(Level==9?"Cổ ngữ đã thức tỉnh • ":"")+"SAO "+stars+"/3    ĐIỂM "+score+"    VÀNG "+Gold):dead?(checkpoint?"Có điểm hồi sinh. Tiếp tục hoặc chơi lại ải.":"Chơi lại từ đầu. Phần thưởng chưa lưu sẽ mất."):"Tiếp tục hành trình khi bạn sẵn sàng.",body);

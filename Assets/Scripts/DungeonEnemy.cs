@@ -54,13 +54,14 @@ namespace BoxPusher
             if(kind==Foe.Shield&&breakGuard){windup=0;stagger=Mathf.Max(stagger,.65f);recovery=Mathf.Max(recovery,.65f);room.Run.Notice("Phá thế thủ!");}
             if(kind==Foe.Shield&&!breakGuard&&windup<=0&&recovery<=0&&stagger<=0&&Mathf.Sign(room.Run.Hero.transform.position.x-transform.position.x)==direction){damage=Mathf.Max(1,damage-(room.Run.Level>=6?2:1));room.Run.ImpactBurst(transform.position,new Color32(168,199,220,255),false);}
             if(kind==Foe.Guardian&&room.BossPuzzle&&(!room.BossReady||!room.BossPuzzle.Unshielded)){if(flash<=0){flash=.16f;room.Run.Notice(room.BossPuzzle.Hint);room.Run.ImpactBurst(transform.position,Color.cyan,false); }return;}
-            int before=hp;hp-=damage;if(kind==Foe.Guardian&&room.BossPuzzle){int phase=room.BossPuzzle.Stage,phases=room.BossPuzzle.Phases;int cut=maxHp*(phases-phase-1)/phases;if(phase<phases-1&&before>cut&&hp<=cut){hp=cut;windup=0;if(campaignWarning)campaignWarning.enabled=false;room.BossPuzzle.NextPhase();attackPattern=3;attackWait=1.4f;}}flash=.18f;stagger=Mathf.Max(stagger,kind==Foe.Guardian?.10f:.25f);if(frost)slow=2.1f;
+            int before=hp;hp-=damage;if(kind==Foe.Guardian&&room.BossPuzzle){int phase=room.BossPuzzle.Stage,phases=room.BossPuzzle.Phases;int cut=maxHp*(phases-phase-1)/phases;if(phase<phases-1&&before>cut&&hp<=cut){hp=cut;windup=0;if(campaignWarning)campaignWarning.enabled=false;room.BossPuzzle.NextPhase();attackPattern=3;attackWait=room.Run.Level>=8?2.2f:1.4f;}}flash=.18f;stagger=Mathf.Max(stagger,kind==Foe.Guardian?.10f:.25f);if(frost)slow=2.1f;
             room.Run.Burst(transform.position,frost?new Color32(95,215,255,255):new Color32(255,157,95,255));
             DemoAudio.Play("Hit");
             if(hp>0)return;
             dead=true;if(normalWarning20)normalWarning20.enabled=false;if(idleAura)idleAura.Show(0,Color.clear,Vector2.zero,false);if(campaignWarning)campaignWarning.enabled=false;deathTimer=.32f;if(keyMark)keyMark.enabled=false;
             room.OnKill(kind==Foe.Guardian?60:kind==Foe.Mage?25:kind==Foe.Archer?23:kind==Foe.Shield?28:kind==Foe.Skeleton?18:kind==Foe.Bat?15:12,transform.position,this);
             DemoAudio.Play("FoeDeath");
+            if(IsBoss&&room.Run.Level==9){room.Run.Burst(transform.position,new Color32(255,220,115,255),16);room.Run.Burst(transform.position+Vector3.up,Color.cyan,12);room.Run.Notice("Vua Cổ ngữ đã gục! Tiến tới cổng cuối để khép lại hành trình.");}
         }
         private void Update()
         {
@@ -105,7 +106,7 @@ namespace BoxPusher
                     direction=hero.x>=pos.x?1:-1;
                     bool ranged=kind==Foe.Mage||kind==Foe.Guardian||kind==Foe.Bat||kind==Foe.Archer;
                     if(attackWait<=0 && room.CanAttack20(this) && (rangedNormal||Mathf.Abs(hero.x-origin.x)<(kind==Foe.Guardian?11f:5.7f)) && Vector2.Distance(hero,pos)<=(IsBoss?6f:rangedNormal?DungeonWeapons.EnemyRange(kind):1.0f))
-                    {windup=DungeonDifficulty.Windup(kind==Foe.Guardian?(hp<=maxHp/2?.60f:.85f):kind==Foe.Shield?.58f:ranged?.62f:.42f);attackWait=(kind==Foe.Guardian?(hp<=maxHp/2?1.8f:2.6f):ranged?2.7f:1.2f)*DungeonDifficulty.AttackInterval(run.Level,IsBoss);lockedAim=(hero-pos).normalized;lockedTarget=hero;DemoAudio.Play("Warn");if(kind==Foe.Guardian&&!run.CampaignBossWarning(campaignWarning,pos,lockedAim,lockedTarget,attackPattern))run.BossWarning(pos,attackPattern);}
+                    {windup=DungeonDifficulty.Windup(kind==Foe.Guardian?(hp<=maxHp/2?.60f:.85f):kind==Foe.Shield?.58f:ranged?.62f:.42f);if(IsBoss&&run.Level>=8&&(attackPattern==2||attackPattern==3))windup=Mathf.Max(windup,attackPattern==3?1.15f:1.0f);attackWait=(kind==Foe.Guardian?(hp<=maxHp/2?1.8f:2.6f):ranged?2.7f:1.2f)*DungeonDifficulty.AttackInterval(run.Level,IsBoss);lockedAim=(hero-pos).normalized;lockedTarget=hero;DemoAudio.Play("Warn");if(kind==Foe.Guardian&&!run.CampaignBossWarning(campaignWarning,pos,lockedAim,lockedTarget,attackPattern))run.BossWarning(pos,attackPattern);}
                     else if((kind==Foe.Mage||kind==Foe.Archer)&&run.Level>=3&&Mathf.Abs(hero.x-pos.x)<(DungeonDifficulty.Current>=2?3.0f:2.1f))pos.x-=direction*speed*.8f*dt;
                     else if(kind==Foe.Shield&&run.Level>=4&&room.TryGuardPointRC4(this,hero,out float guardX)&&Mathf.Abs(guardX-pos.x)>.35f)pos.x+=Mathf.Sign(guardX-pos.x)*speed*dt;
                     else if(Mathf.Abs(hero.x-pos.x)>(kind==Foe.Mage||kind==Foe.Bat||kind==Foe.Archer?3.2f:.55f))pos.x+=direction*speed*dt;

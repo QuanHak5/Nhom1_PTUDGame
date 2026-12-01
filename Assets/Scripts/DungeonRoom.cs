@@ -58,7 +58,8 @@ namespace BoxPusher
         public void SetGate(BoxCollider2D col,SpriteRenderer sprite){blocker=col;gate=sprite;}
         public void SetChest(SpriteRenderer sprite,Vector2 position,int gold){chest=sprite;chestPosition=position;reward=gold;chest.enabled=false;}
         public bool CanSeal(int number)=>!Ordered || number==LitCount;
-        public void OnSeal(){LitCount++;EnsureKeys();Run.Notice("Đã kích hoạt ấn! "+LitCount+"/"+Seals.Count);}
+        public void OnSeal(){LitCount++;EnsureKeys();if(Run.Level==8||Run.Level==9){Run.Notice("Mạch phòng "+(Index+1)+" • "+LitCount+"/"+Seals.Count+" ấn đã neo"+(LitCount==Seals.Count?" • Mạch hoàn tất!":""));}
+            else Run.Notice("Đã kích hoạt ấn! "+LitCount+"/"+Seals.Count);}
         public void OnKill(int gold,Vector2 pos,DungeonEnemy enemy=null)
         {
             Defeated++;if(enemy&&carriers.TryGetValue(enemy,out var ids)){foreach(int id in ids)releasedKeys.Add(id);EnsureKeys();Run.Notice("Quái giữ chìa đã bị hạ! Tìm chìa khóa vàng ở kho tầng cao.");}Drop(gold,false,new Vector2(Mathf.Clamp(pos.x,StartX+1,EndX-1),Run.Level==2?pos.y:Mathf.Min(pos.y,.78f)));Run.Burst(pos,new Color32(255,206,82,255));

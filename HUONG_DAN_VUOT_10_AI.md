@@ -96,6 +96,8 @@ Hạ quái, leo dây tới kho trên cao và hầm; nhặt vũ khí miễn phí 
 
 ## Ải 09 – Vực ma thuật
 
+**RC6 KONG:** Giữ các bước Box bên dưới, bổ sung thứ tự R1 → R2 → R3 → R4 và các cần A/B/C/D. Xem [hướng dẫn mới](docs/level_upgrades/KONG_LEVEL09_10.md) trước khi chơi.
+
 ### Phòng 1 – rộng 50 unit (chưa tính đấu trường boss)
 Hạ quái, leo dây tới kho trên cao và hầm; nhặt vũ khí miễn phí nếu cần.
 - **B01 – Sét** (sàn chính, y=0): từ x=13.35 tới ấn x=17.90. bật tất cả cần gạt theo bảng dưới (kho cao, hầm và tầng xa nếu có); giải toàn bộ mạch gương ở kho tầng cao; chọn đúng hệ (1 Lửa, 2 Băng, 3 Sét) rồi Q nạp bằng phép miễn phí đã mở; đưa Box qua cơ quan phản ứng trước khi neo.
@@ -115,6 +117,8 @@ Hạ quái, leo dây tới kho trên cao và hầm; nhặt vũ khí miễn phí 
 Đấu trường Vệ binh: pha 1 đặt Box Sét lên I rồi II; pha 2 đặt II rồi I (mỗi lần giữ yên 0,30 giây), sau đó đánh khi giáp vỡ. Né vùng cảnh báo trước khi phát nổ. Hạ boss và vào cổng cuối.
 
 ## Ải 10 – Thánh điện Hư Vô
+
+**RC6 KONG:** Phòng 1 không còn tự do hoàn toàn: B01 → B02 → A → B03 → B04 và B05 (tùy thứ tự) → B → B06. Phòng 2 có cần C/D. Xem [hướng dẫn mới](docs/level_upgrades/KONG_LEVEL09_10.md).
 
 ### Phòng 1 – rộng 51 unit (chưa tính đấu trường boss)
 Hạ quái, leo dây tới kho trên cao và hầm; nhặt vũ khí miễn phí nếu cần.

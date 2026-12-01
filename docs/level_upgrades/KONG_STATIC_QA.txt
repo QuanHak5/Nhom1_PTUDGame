@@ -1,0 +1,20 @@
+PASS 1: baseline files retained; only 9 existing C# files + walkthrough changed; 3 new C# files + meta; all existing GUIDs/scenes/assets/settings unchanged.
+BASELINE: historical validate_project.py expects missing legacy DHeroPSaber1.png: True
+PASS 2: 5662 unique asset GUIDs; added mechanisms reference existing valid sprites.
+PASS 3: C# lexical delimiter balance (not compiler).
+PASS 4: scoped factory, exact-element seal, mandatory relay/room/exit conditions, reset and original save path verified in source.
+PASS 5.9.1: 12 reachable dependency states; 55 invalid transitions rejected in model; solution R1 -> R2 -> R3 -> R4 -> S1 -> S2 -> A -> S3 -> S4 -> B -> S5
+PASS 5.9.2: 8 reachable dependency states; 21 invalid transitions rejected in model; solution S1 -> S2 -> C -> S3 -> S4 -> D -> S5
+PASS 5.10.1: 14 reachable dependency states; 67 invalid transitions rejected in model; solution R1 -> R2 -> R3 -> R4 -> S1 -> S2 -> A -> S3 -> S4 -> S5 -> B -> S6
+PASS 5.10.2: 8 reachable dependency states; 21 invalid transitions rejected in model; solution S1 -> S2 -> C -> S3 -> S4 -> D -> S5
+PASS 6: relay/deck coordinates and optional chest dependencies checked; hazard disabled during shield phases (not physics test).
+PASS 2: 11 optical circuits have an intended solution, scrambled starts not solved, 6 absorber placements verified; 2 one-turn alternative receiver paths observed (allowed optical solutions, not forced sequence).
+PASS 3: 11 boss phases modeled, dual-pad/manual activation routing checked in source; no added mana or shop dependency.
+PASS 7: inherited optical and boss circuit models executed; stage sequences unchanged.
+NOT RUN: Unity import/compiler, actual input, collisions, physics, reset/respawn, boss fights, ending screen, save/reload, full 01–10 regression, Windows build.
+
+RC6 art subset (no RC5 comparison):
+PASS: 2280 valid nonempty pose sprites on the existing 285-key rig.
+PASS: 128 nonempty VFX frames, 32 menu frames, 12 arm textures, 4 portraits, 4 sword materials.
+PASS: retired generic scarf overlay has no live C# reference.
+PASS: 5662 unique GUIDs, metadata present.

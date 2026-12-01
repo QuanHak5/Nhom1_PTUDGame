@@ -20,7 +20,21 @@ namespace BoxPusher
         public int RelayCount=>relays.Count;
         public int RelaysLit{get{int n=0;foreach(var relay in relays)if(relay&&relay.Lit)n++;return n;}}
         public bool RelayPending=>RelaysLit<RelayCount;
-        public string RelayHintRC4(){foreach(var r in relays)if(r&&!r.Lit)return "Cần còn thiếu tại X "+r.transform.position.x.ToString("0.0")+", Y "+r.transform.position.y.ToString("0.0")+" • leo dây hoặc xuống hầm, click cần.";return "Đã bật đủ cần gạt.";}
+        private DungeonSeal kongBefore;
+        public bool KongPending=>kongBefore&&!kongBefore.Lit;
+        public string KongHint=>KongPending?"Hoàn thành ấn "+DungeonDesign.RuneName(kongBefore.Element)+" trước.":null;
+        public void RequireKongSeal(DungeonSeal previous){kongBefore=previous;}
+        public void ConfigureKongRelayOrder(){
+            DungeonRelay previous=null;
+            for(int i=0;i<relays.Count;i++){
+                var relay=relays[i];string instruction=i==0?"Bắt đầu tại kho cao":"Bật R"+i+" trước";
+                relay.ConfigureKong("R"+(i+1),instruction,previous);previous=relay;
+                var mark=new GameObject("KONG • Nhãn R"+(i+1));mark.transform.SetParent(relay.transform,false);
+                mark.transform.position=relay.transform.position+Vector3.up*1.05f;
+                mark.AddComponent<DungeonTutorialMark>().Setup(room.Run,"R"+(i+1)+" • "+instruction);
+            }
+        }
+        public string RelayHintRC4(){foreach(var r in relays)if(r&&!r.Lit)return r.KongHint!=null?r.KongHint+" • X "+r.transform.position.x.ToString("0.0")+", Y "+r.transform.position.y.ToString("0.0"):"Cần còn thiếu tại X "+r.transform.position.x.ToString("0.0")+", Y "+r.transform.position.y.ToString("0.0")+" • leo dây hoặc xuống hầm, click cần.";return "Đã bật đủ cần gạt.";}
         public void RequireRelay(DungeonRelay target){if(target&&!relays.Contains(target))relays.Add(target);}
         private float dwell;
         private readonly Collider2D[] hits=new Collider2D[16];
@@ -29,7 +43,7 @@ namespace BoxPusher
         private void FixedUpdate()
         {
             if(Lit || !room || !room.Run.Active) return;
-            if(RelayPending||ReactionPending||ArrowPending||LockedByPuzzle||!room.CanSeal(Number)){candidate=null;dwell=0;return;}
+            if(KongPending||RelayPending||ReactionPending||ArrowPending||LockedByPuzzle||!room.CanSeal(Number)){candidate=null;dwell=0;return;}
             var filter=new ContactFilter2D {useTriggers=false};
             int n=Physics2D.OverlapBox((Vector2)transform.position+Vector2.up*.17f,new Vector2(1.20f,.36f),0,filter,hits);
             DungeonRuneBox match=null;
@@ -47,6 +61,7 @@ namespace BoxPusher
             Lit=true;match.Anchor((Vector2)transform.position+Vector2.up*match.GetComponent<Collider2D>().bounds.extents.y);
             view.sprite=DemoArt.GetSprite("DSealLit");view.color=DungeonDesign.RuneColor(Element);
             DemoAudio.Play("Rune");room.OnSeal();
+            if(room.Run.Level==8||room.Run.Level==9)room.Run.Burst(transform.position,DungeonDesign.RuneColor(Element),room.LitCount==room.Seals.Count?16:8);
 
         }
     }

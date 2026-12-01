@@ -39,7 +39,7 @@ namespace BoxPusher
                 if(run.ArrowTargets.Count!=receivers){Debug.LogError("Dungeon audit: missing arrow targets");errors++;}
                 int elevated=0;foreach(var chamber in run.Rooms){if(chamber.ChestVisible){Debug.LogError("Dungeon audit: chest visible before combat");errors++;}foreach(var seal in chamber.Seals)if(seal.Elevated)elevated++;}
                 if(elevated!=(level>=3?DungeonFactory.ElevatedCount20(level):level>=2?1:0)){Debug.LogError("Dungeon audit: elevated seal mismatch");errors++;}
-                int expectedRelays=level<=1?1:level>=8?4:level>=6?3:2;
+                int expectedRelays=level<=1?1:level>=8?8:level>=6?3:2;
                 if(FindObjectsByType<DungeonRelay>().Length!=expectedRelays){Debug.LogError("Dungeon audit: relay count mismatch at "+level);errors++;}
                 int expectedGates=0; // v0.20 uses room gates and seal ordering, not cell partitions.
                 if(FindObjectsByType<DungeonPuzzleGate>().Length!=expectedGates){Debug.LogError("Dungeon audit: partition count mismatch at "+level);errors++;}

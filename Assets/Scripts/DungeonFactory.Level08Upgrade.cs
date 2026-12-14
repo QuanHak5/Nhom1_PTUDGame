@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Reflection;
 using UnityEngine;
 
 namespace BoxPusher
@@ -17,7 +16,7 @@ namespace BoxPusher
 
             var firstRoom = run.Rooms[0];
             var bossRoom = run.Rooms[run.Rooms.Count - 1];
-            var hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            var hero = run.Hero;
             float startX = (hero != null ? hero.transform.position.x : 1.7f) + L8GalleryOffsetX;
 
             // Hạng mục 1, 2, 3, 4: Khu vực tối -> Hộp Ánh sáng + Gương -> Chuỗi 3 công tắc phụ thuộc -> Phòng bí mật
@@ -129,28 +128,7 @@ namespace BoxPusher
 
         private void BuildLevel08DarkKnightArena(Camera cam, DungeonRoom bossRoom)
         {
-            DungeonEnemy boss = null;
-            if (bossRoom != null && bossRoom.Enemies != null)
-            {
-                float maxX = float.MinValue;
-                foreach (var foe in bossRoom.Enemies)
-                {
-                    if (foe == null) continue;
-                    string n = foe.gameObject.name;
-                    if (n.IndexOf("Guardian", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        n.IndexOf("Boss", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        n.IndexOf("Knight", StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        boss = foe;
-                        break;
-                    }
-                    if (foe.transform.position.x > maxX)
-                    {
-                        maxX = foe.transform.position.x;
-                        boss = foe;
-                    }
-                }
-            }
+            var boss = bossRoom ? bossRoom.Enemies.Find(foe => foe && foe.IsBoss) : null;
             if (boss == null) return;
 
             float centerX = boss.transform.position.x - 4.2f;
@@ -280,7 +258,7 @@ namespace BoxPusher
             rayOut = rOut;
             darkZone = dz;
             switchChain = chain;
-            hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            hero = UnityEngine.Object.FindAnyObjectByType<Player>();
 
             rayInUnitScale = rayIn != null ? rayIn.transform.localScale : Vector3.one;
             rayOutUnitScale = rayOut != null ? rayOut.transform.localScale : Vector3.one;
@@ -289,7 +267,7 @@ namespace BoxPusher
         private void Update()
         {
             if (lightBox == null || pedestal == null || mirror == null) return;
-            if (hero == null) hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            if (hero == null) hero = UnityEngine.Object.FindAnyObjectByType<Player>();
 
             powered = solved || Vector2.Distance(lightBox.transform.position, pedestal.transform.position) < 0.95f;
             pedestal.color = powered ? new Color(1f, 0.92f, 0.45f, 1f) : Color.white;
@@ -379,7 +357,7 @@ namespace BoxPusher
             secretGate = gate;
             gateCollider = col;
             darkZone = dz;
-            hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            hero = UnityEngine.Object.FindAnyObjectByType<Player>();
         }
 
         public void UnlockChain() => chainUnlocked = true;
@@ -387,7 +365,7 @@ namespace BoxPusher
         private void Update()
         {
             if (switches == null || nextIndex >= switches.Length) return;
-            if (hero == null) hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            if (hero == null) hero = UnityEngine.Object.FindAnyObjectByType<Player>();
             if (hintCooldown > 0f) hintCooldown -= Time.deltaTime;
 
             // Cập nhật màu phản hồi trực quan cho từng công tắc
@@ -463,14 +441,14 @@ namespace BoxPusher
         public void Setup()
         {
             startPos = transform.position;
-            hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            hero = UnityEngine.Object.FindAnyObjectByType<Player>();
         }
 
         private void Update()
         {
             if (collected) return;
             transform.position = startPos + new Vector3(0f, Mathf.Sin(Time.time * 3.5f) * 0.13f, 0f);
-            if (hero == null) hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            if (hero == null) hero = UnityEngine.Object.FindAnyObjectByType<Player>();
             if (hero != null && Vector2.Distance(hero.transform.position, transform.position) < 0.85f)
             {
                 collected = true;
@@ -505,7 +483,6 @@ namespace BoxPusher
         private GameObject dodgeR;
 
         private int currentPhase = 1;
-        private float maxHpDetected = -1f;
         private float attackTimer = 3.8f;
 
         public void Setup(DungeonEnemy guardian, Camera mainCam, Transform parentRoot, float centerX, SpriteRenderer mood, SpriteRenderer bL, SpriteRenderer bR, GameObject ledgeL, GameObject ledgeR)
@@ -523,9 +500,9 @@ namespace BoxPusher
 
         private void Update()
         {
-            if (boss == null || !boss.gameObject.activeInHierarchy) return;
+            if (!boss || !boss.Alive || !boss.gameObject.activeInHierarchy) return;
 
-            float ratio = ReadHpRatioSafe(boss);
+            float ratio = boss.HP / (float)Mathf.Max(1, boss.MaxHP);
 
             // Chuyển Pha II (<= 65% HP): Huyết Nguyệt + Đài lửa + Mở 2 bệ né trên cao
             if (currentPhase == 1 && ratio <= 0.65f)
@@ -552,7 +529,7 @@ namespace BoxPusher
                     float telegraph = currentPhase == 3 ? Phase3TelegraphDuration : Phase2TelegraphDuration;
 
                     // Chọn vị trí gần người chơi trong phạm vi đấu trường để buộc di chuyển hợp lý
-                    var hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+                    var hero = UnityEngine.Object.FindAnyObjectByType<Player>();
                     float targetX = hero != null
                         ? Mathf.Clamp(hero.transform.position.x, arenaCenterX - 5.0f, arenaCenterX + 5.0f)
                         : arenaCenterX + UnityEngine.Random.Range(-4.2f, 4.2f);
@@ -669,7 +646,7 @@ namespace BoxPusher
             DemoArt.Paint(pillarObj, "DHazardBlood", new Vector2(1.85f, 2.0f), 11, new Color(1f, 0.38f, 0.48f, 1f));
 
             // Đẩy lùi vừa phải nếu người chơi vẫn đứng trong tâm trụ (tránh lỗi đột tử bất công)
-            var hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            var hero = UnityEngine.Object.FindAnyObjectByType<Player>();
             if (hero != null && Mathf.Abs(hero.transform.position.x - pos.x) < 0.95f && hero.transform.position.y < pos.y + 1.6f)
             {
                 var rb = hero.GetComponent<Rigidbody2D>();
@@ -678,30 +655,6 @@ namespace BoxPusher
 
             yield return new WaitForSeconds(0.40f);
             if (zone != null) UnityEngine.Object.Destroy(zone);
-        }
-
-        private float ReadHpRatioSafe(DungeonEnemy target)
-        {
-            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-            var type = target.GetType();
-            float hp = -1f;
-            float maxHp = -1f;
-
-            foreach (var f in type.GetFields(flags))
-            {
-                if (f.FieldType != typeof(float) && f.FieldType != typeof(int)) continue;
-                string n = f.Name.ToLowerInvariant();
-                float val = Convert.ToSingle(f.GetValue(target));
-                if ((n == "hp" || n == "health" || n == "currenthp") && hp < 0f) hp = val;
-                if ((n == "maxhp" || n == "maxhealth") && maxHp < 0f) maxHp = val;
-            }
-            if (hp < 0f) return 1f;
-            if (maxHp <= 0f)
-            {
-                if (maxHpDetected < hp) maxHpDetected = hp;
-                maxHp = Mathf.Max(1f, maxHpDetected);
-            }
-            return Mathf.Clamp01(hp / maxHp);
         }
     }
 

@@ -23,6 +23,8 @@ namespace BoxPusher
                 run.Hero.ExternalInput=true;run.Hero.Interactive=false;
                 int total=DungeonDesign.First[level].Length+DungeonDesign.Second[level].Length;
                 if(level<2)total++; // One optional wood crate per upgraded chapter.
+                if(level==6)total+=2; // Optional wind and frost boxes.
+                if(level==7)total++;  // Optional light box.
                 for(int r=0;r<2;r++)if(System.Array.IndexOf(DungeonDesign.Enemies(level,r),Foe.Guardian)>=0)total++;
                 if(run.Crates.Count!=total){Debug.LogError("Dungeon audit: unexpected crates at "+level);errors++;}
                 foreach(var c in run.Crates)if(c&&!c.Charged&&!c.BossBox){for(int chosen=0;chosen<4;chosen++)if(!DungeonRuneBox.MatchesCast(c.Element,chosen)&&(c.Charge(chosen)||c.Charged)){Debug.LogError("RC2: incorrect element charged a box");errors++;}}

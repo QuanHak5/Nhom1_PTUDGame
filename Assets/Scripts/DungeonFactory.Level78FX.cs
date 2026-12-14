@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Reflection;
 using UnityEngine;
 
 namespace BoxPusher
@@ -51,7 +50,7 @@ namespace BoxPusher
 
             var firstRoom = run.Rooms[0];
             var bossRoom = run.Rooms[run.Rooms.Count - 1];
-            var hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            var hero = run.Hero;
             float startX = (hero != null ? hero.transform.position.x : 1.7f) + L7GalleryOffsetX;
 
             // Hạng mục 1, 2, 3, 4: Hành lang phụ trên cao (Gió + Băng -> Nhảy đôi địa hình động -> Gương bí mật -> Rương thưởng)
@@ -77,7 +76,7 @@ namespace BoxPusher
             var iceBox = SpawnSideRuneBox(Rune.Frost, new Vector2(originX + 4.4f, baseY + 0.62f));
 
             // Làm sàn trượt băng ma sát thấp ở nửa sau bệ giải đố
-            var iceTrack = Draw("Đường trượt băng phụ", "V10Edge" + biome, new Vector2(originX + 7.4f, baseY + 0.08f), new Vector2(5.2f, 0.18f), 3, new Color(0.72f, 0.94f, 1f, 0.95f), true);
+            var iceTrack = Draw("Đường trượt băng phụ", "V10Edge" + biome, new Vector2(originX + 7.4f, baseY + 0.02f), new Vector2(5.2f, 0.18f), 3, new Color(0.72f, 0.94f, 1f, 0.95f), true);
             var iceCol = iceTrack.gameObject.AddComponent<BoxCollider2D>();
             iceCol.size = new Vector2(5.2f, 0.18f);
             iceCol.usedByEffector = true;
@@ -89,9 +88,9 @@ namespace BoxPusher
             // Ấn kích hoạt luồng gió (Bước 1) & Ấn nhận hộp Băng (Bước 2)
             var windPadPos = new Vector2(originX + 2.85f, baseY + 0.18f);
             var icePadPos = new Vector2(originX + 9.85f, baseY + 0.18f);
-            var windPad = Draw("Ấn Gió phụ", "DSealStorm", windPadPos, new Vector2(1.25f, 0.30f), 3);
+            var windPad = Draw("Ấn Gió phụ", "DSealWind", windPadPos, new Vector2(1.25f, 0.30f), 3);
             var icePad = Draw("Ấn Băng phụ", "DSealFrost", icePadPos, new Vector2(1.25f, 0.30f), 3);
-            Draw("Biểu tượng Gió phụ", "DIconStorm", windPadPos + new Vector2(0f, 1.55f), Vector2.one * 0.48f, -2);
+            Draw("Biểu tượng Gió phụ", "DIconWind", windPadPos + new Vector2(0f, 1.55f), Vector2.one * 0.48f, -2);
             Draw("Biểu tượng Băng phụ", "DIconFrost", icePadPos + new Vector2(0f, 1.55f), Vector2.one * 0.48f, -2);
 
             // Vùng luồng gió đẩy hộp Băng trượt qua rãnh về phía Ấn Băng
@@ -171,29 +170,7 @@ namespace BoxPusher
 
         private void BuildLevel07IceQueenArena(Camera cam, DungeonRoom bossRoom)
         {
-            DungeonEnemy boss = null;
-            if (bossRoom != null && bossRoom.Enemies != null)
-            {
-                float maxX = float.MinValue;
-                foreach (var foe in bossRoom.Enemies)
-                {
-                    if (foe == null) continue;
-                    string n = foe.gameObject.name;
-                    if (n.IndexOf("Guardian", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        n.IndexOf("Boss", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        n.IndexOf("Queen", StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        boss = foe;
-                        break;
-                    }
-                    if (foe.transform.position.x > maxX)
-                    {
-                        maxX = foe.transform.position.x;
-                        boss = foe;
-                    }
-                }
-            }
-
+            var boss = bossRoom ? bossRoom.Enemies.Find(foe => foe && foe.IsBoss) : null;
             if (boss == null) return;
 
             float bossX = boss.transform.position.x;
@@ -254,23 +231,24 @@ namespace BoxPusher
             }
 
             // Khi hộp Gió đã vào ấn, luồng gió đẩy hộp Băng trượt mạnh sang Ấn Băng
-            if (windActive && !solved)
+            if (!windActive || solved || !iceBox.CanMove) return;
+            var icePos = (Vector2)iceBox.transform.position;
+            var rb = iceBox.GetComponent<Rigidbody2D>();
+            if (!rb) return;
+            // Brake at the receiver so the optional box cannot coast onto the main route.
+            Vector2 delta = icePos - (Vector2)icePad.transform.position;
+            if (Mathf.Abs(delta.x) <= 0.22f && Mathf.Abs(delta.y) < 0.65f)
             {
-                var icePos = (Vector2)iceBox.transform.position;
-                if (Mathf.Abs(icePos.x - windCenter.x) < 3.4f && Mathf.Abs(icePos.y - windCenter.y) < 1.3f)
-                {
-                    var rb = iceBox.GetComponent<Rigidbody2D>();
-                    if (rb != null) rb.AddForce(new Vector2(18f, 0f), ForceMode2D.Force);
-                }
-            }
-
-            if (!solved && Vector2.Distance(iceBox.transform.position, icePad.transform.position) < 0.95f)
-            {
+                rb.linearVelocity = Vector2.zero;
                 solved = true;
                 if (icePad != null) icePad.color = new Color(0.45f, 0.92f, 1f, 1f);
                 if (platA != null) platA.Activate();
                 if (platB != null) platB.Activate();
                 Level07ToastUI.Show("Cơ quan Gió - Băng đã mở! Bệ di chuyển đã kích hoạt.");
+            }
+            else if (delta.x < 0f && Mathf.Abs(icePos.x - windCenter.x) < 3.4f && Mathf.Abs(icePos.y - windCenter.y) < 1.3f)
+            {
+                rb.AddForce(new Vector2(18f, 0f), ForceMode2D.Force);
             }
         }
     }
@@ -325,14 +303,14 @@ namespace BoxPusher
             ray = beam;
             wall = gate;
             wallCollider = col;
-            hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            hero = UnityEngine.Object.FindAnyObjectByType<Player>();
             ApplyBeamVisual();
         }
 
         private void Update()
         {
             if (unlocked || mirror == null) return;
-            if (hero == null) hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            if (hero == null) hero = UnityEngine.Object.FindAnyObjectByType<Player>();
             if (hero == null) return;
 
             if (cooldown > 0f) cooldown -= Time.deltaTime;
@@ -384,14 +362,14 @@ namespace BoxPusher
         public void Setup()
         {
             basePos = transform.position;
-            hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            hero = UnityEngine.Object.FindAnyObjectByType<Player>();
         }
 
         private void Update()
         {
             if (collected) return;
             transform.position = basePos + new Vector3(0f, Mathf.Sin(Time.time * 3.2f) * 0.12f, 0f);
-            if (hero == null) hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            if (hero == null) hero = UnityEngine.Object.FindAnyObjectByType<Player>();
             if (hero != null && Vector2.Distance(hero.transform.position, transform.position) < 0.85f)
             {
                 collected = true;
@@ -417,7 +395,6 @@ namespace BoxPusher
         private Vector2 crystalPosLeft;
         private Vector2 crystalPosRight;
         private int currentPhase = 1;
-        private float maxHpDetected = -1f;
         private float dangerTimer = 3.2f;
         private float dangerPauseUntil;
         private int crystalsBroken;
@@ -435,9 +412,9 @@ namespace BoxPusher
 
         private void Update()
         {
-            if (boss == null || !boss.gameObject.activeInHierarchy) return;
+            if (!boss || !boss.Alive || !boss.gameObject.activeInHierarchy) return;
 
-            float ratio = ReadHpRatioSafe(boss);
+            float ratio = boss.HP / (float)Mathf.Max(1, boss.MaxHP);
 
             // Hạng mục 5: Tín hiệu chuyển pha (65% -> Pha II, 30% -> Pha III)
             if (currentPhase == 1 && ratio <= 0.65f)
@@ -541,7 +518,7 @@ namespace BoxPusher
             DemoArt.Paint(spikeObj, "DHazardIce", new Vector2(2.1f, 1.15f), 11, new Color(0.75f, 0.98f, 1f, 1f));
 
             // Đẩy nhẹ người chơi nếu đứng ngay trong vùng lúc nổ (không làm lỗi điều kiện thắng)
-            var hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            var hero = UnityEngine.Object.FindAnyObjectByType<Player>();
             if (hero != null && Mathf.Abs(hero.transform.position.x - pos.x) < 1.15f && hero.transform.position.y < pos.y + 1.2f)
             {
                 var rb = hero.GetComponent<Rigidbody2D>();
@@ -584,31 +561,6 @@ namespace BoxPusher
                 Level07ToastUI.Show("Hoàn thành thử thách phụ! Tạm ngưng vùng nguy hiểm 10 giây.");
             }
         }
-
-        // Đọc tỉ lệ máu boss an toàn bằng Reflection để không lỗi biên dịch dù tên biến khác nhau
-        private float ReadHpRatioSafe(DungeonEnemy target)
-        {
-            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-            var type = target.GetType();
-            float hp = -1f;
-            float maxHp = -1f;
-
-            foreach (var f in type.GetFields(flags))
-            {
-                if (f.FieldType != typeof(float) && f.FieldType != typeof(int)) continue;
-                string n = f.Name.ToLowerInvariant();
-                float val = Convert.ToSingle(f.GetValue(target));
-                if ((n == "hp" || n == "health" || n == "currenthp") && hp < 0f) hp = val;
-                if ((n == "maxhp" || n == "maxhealth") && maxHp < 0f) maxHp = val;
-            }
-            if (hp < 0f) return 1f;
-            if (maxHp <= 0f)
-            {
-                if (maxHpDetected < hp) maxHpDetected = hp;
-                maxHp = Mathf.Max(1f, maxHpDetected);
-            }
-            return Mathf.Clamp01(hp / maxHp);
-        }
     }
 
     public sealed class Level07ArenaCrystal : MonoBehaviour
@@ -622,14 +574,14 @@ namespace BoxPusher
         {
             onBroken = callback;
             startPos = transform.position;
-            hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            hero = UnityEngine.Object.FindAnyObjectByType<Player>();
         }
 
         private void Update()
         {
             if (broken) return;
             transform.position = startPos + new Vector3(0f, Mathf.Sin(Time.time * 4f) * 0.1f, 0f);
-            if (hero == null) hero = UnityEngine.Object.FindFirstObjectByType<Player>();
+            if (hero == null) hero = UnityEngine.Object.FindAnyObjectByType<Player>();
             if (hero != null && Vector2.Distance(hero.transform.position, transform.position) < 0.95f)
             {
                 broken = true;

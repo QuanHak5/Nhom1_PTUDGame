@@ -15,7 +15,7 @@ Toàn bộ nâng cấp được thiết kế độc lập theo hướng cộng t
 
 ### 1.1. Level 07 — Đền Chìm (`Level07`)
 * **Bảo toàn cốt lõi:** Giữ nguyên chuỗi ấn cổ ngữ chính và cấu trúc phá giáp/hạ gục **Nữ hoàng Băng**.
-* **Câu đố nhiều bước Gió + Băng:** Bổ sung hành lang phụ trên cao kết hợp hộp Gió (`Rune.Storm`), vùng luồng khí đẩy ngang, mặt sàn trượt băng ma sát thấp (`friction = 0.03f`) và hộp Băng (`Rune.Frost`).
+* **Câu đố nhiều bước Gió + Băng:** Bổ sung hành lang phụ trên cao kết hợp hộp Gió (`Rune.Wind`), vùng luồng khí đẩy ngang, mặt sàn trượt băng ma sát thấp (`friction = 0.03f`) và hộp Băng (`Rune.Frost`).
 * **Thử thách nhảy đôi kết hợp địa hình di chuyển:** Bổ sung 2 bệ di chuyển (1 bệ trượt ngang, 1 bệ nâng dọc) kết hợp gờ cao trung gian chỉ mở sau khi hoàn tất câu đố Gió + Băng.
 * **Khu vực bí mật với gương phụ:** Thêm cơ chế xoay gương phản chiếu ánh sáng vào bộ thu để mở cổng tường ẩn phía cuối hành lang.
 * **Rương vật phẩm thưởng tùy chọn:** Đặt rương huyền thoại (`V11ChestLegend`, +75 vàng vào `run.BonusChests`) cùng vật phẩm tùy chọn **Tinh thể Hộ Giáp Băng** tạo hào quang bảo vệ quanh người chơi.
@@ -98,11 +98,13 @@ Toàn bộ nâng cấp được thiết kế độc lập theo hướng cộng t
 
 ## 3. Cách giải từng thử thách
 
+Dọn quái ở phòng đầu của mỗi màn để rương thưởng hiện ra. Mở cổng riêng của từng hành lang theo các bước dưới đây.
+
 ### 3.1. Level 07 — Đền Chìm
 1. **Lên hành lang phụ:** Từ khu vực khởi đầu của phòng đầu tiên, leo thang dây `Thang lên hành lang Gió - Băng` lên bệ cao.
 2. **Giải câu đố Gió + Băng:**
-   * Đẩy **Hộp Gió (`Rune.Storm`)** vào đúng **Ấn Gió** để ấn đổi màu xanh ngọc và kích hoạt luồng khí phía trước.
-   * Đẩy **Hộp Băng (`Rune.Frost`)** vào vùng luồng khí trên đoạn sàn trượt băng ma sát thấp; lực gió sẽ đẩy hộp Băng trượt thẳng vào **Ấn Băng**.
+   * Đẩy **Hộp Gió (`Rune.Wind`)** vào đúng **Ấn Gió** để ấn đổi màu xanh ngọc và kích hoạt luồng khí phía trước.
+   * Để **Hộp Băng (`Rune.Frost`)** ở vị trí ban đầu. Gió sẽ đẩy hộp trượt và dừng trên **Ấn Băng**. Cả hai hộp phải ở đúng ấn khi kích hoạt.
    * Khi thông báo mở cơ quan hiện lên, cả 2 bệ di chuyển phía bên phải sẽ bắt đầu hoạt động.
 3. **Vượt thử thách nhảy đôi + địa hình di chuyển:**
    * Canh nhịp bước lên **Bệ trượt ngang**, dùng **nhảy đôi** để lên **Gờ cao trung gian**.
@@ -164,23 +166,24 @@ Toàn bộ nâng cấp được thiết kế độc lập theo hướng cộng t
 
 ---
 
-## 6. Kết quả kiểm thử và vấn đề còn lại
+## 6. Kiểm thử tích hợp ngày 14/12/2026
 
-### 6.1. Bảng kiểm thử (QA Checklist)
+Đã chạy trên bản sao riêng của nhánh `feature/ha-level-01-02` bằng Unity 6000.6.2f1. Bản thử dùng vùng PlayerPrefs riêng. Mã thử tạm và tên sản phẩm dùng cho QA được loại bỏ trước khi build.
 
-| Hạng mục kiểm thử | Màn | Trạng thái | Ghi chú |
-| :--- | :--- | :---: | :--- |
-| Biên dịch sạch, không lỗi Console khi mở `Level07` và `Level08` | 07 & 08 | `[x]` | Đã tách project test riêng và chạy Play Mode thành công. |
-| Câu đố Gió + Băng kích hoạt bệ di chuyển & nhảy đôi | 07 | `[ ]` | Cần kiểm tra trực tiếp cảm giác ma sát sàn băng và khoảng nhảy đôi trên địa hình thực tế. |
-| Xoay gương mở khu bí mật, nhận rương + Tinh thể Hộ Giáp | 07 | `[ ]` | Kiểm tra không bị chồng va chạm với `BuildWorld20`. |
-| Tín hiệu chuyển pha Nữ hoàng Băng, vùng nguy hiểm, phá 2 Tinh thể | 07 | `[ ]` | Kiểm tra kích hoạt đúng mốc 65% / 30% HP và điều kiện thắng gốc không bị ảnh hưởng. |
-| Khu vực tối giãn sáng theo Hộp Ánh sáng & tan khi giải xong gương | 08 | `[ ]` | Kiểm tra độ dễ nhìn của hộp và nền trong bóng tối (`alpha = 0.84`). |
-| Chuỗi 3 Huyết Ấn phụ thuộc (chặn bật sai thứ tự) & mở phòng bí mật | 08 | `[ ]` | Kiểm tra tương tác ở cả 3 công tắc và phần thưởng Lõi Huyết Quang. |
-| Đổi môi trường Huyết Nguyệt / Nhật Thực Đỏ & cảnh báo Trụ Huyết Ảnh | 08 | `[ ]` | Kiểm tra thời gian phản ứng `1.15s / 0.95s` và 2 bệ né Pha II. |
-| Kiểm thử gộp trên repo chung đầy đủ 10 màn | Toàn dự án | `[ ]` | Thực hiện sau khi copy các file nâng cấp sang nhánh `feature/level-7-8-fx` trên repo nhóm. |
+| Phạm vi | Kết quả quan sát |
+| --- | --- |
+| Tài nguyên | RC3 Active Asset check đạt. Kiểm tra RC6 xác nhận 2.280 sprite tư thế và 5.700 GUID duy nhất. Thiếu hai ZIP lịch sử để so sánh với RC5. |
+| Preview và Play Mode | Cả 10 màn qua kiểm tra Schematic, Visual và DungeonAuditRunner. Kiểm tra số hộp đã tính thêm hai hộp phụ ở Level07 và một ở Level08. |
+| Level07 | Hộp Băng riêng lẻ không kích hoạt bệ. Sau khi đặt Gió lên ấn, vật lý đẩy Băng từ X 10,60 tới 15,90, dừng gần tâm ấn X 16,05. Cả hai bệ di chuyển, gương mở cổng, rương thưởng đúng 75 vàng một lần. Đã thử đặt lại cả hai hộp và nhặt tinh thể. |
+| Level08 | Hộp Ánh sáng và gương mở khóa chuỗi, vùng tối chuyển sang trạng thái sáng. Chạm sai thứ tự không mở cửa. I → II → III mở cửa, rương thưởng 100 vàng một lần. Đã thử đặt lại hộp và nhặt lõi. |
+| Boss và FX | Cả hai bộ điều khiển dùng `IsBoss`, `HP` và `MaxHP`. Đã thử pha II, III và cảnh báo bằng cách đặt máu và bộ đếm trong bài thử. Hai tinh thể và hai bệ né xuất hiện đúng màn. Cả hai màn có hạt đang phát với vật liệu URP. |
+| Nạp lại | Mỗi màn 07 và 08 có đúng một Player, một DungeonRun và một hệ hạt môi trường sau khi nạp lại. Cổng phụ trở về trạng thái đóng. |
+| Windows x64 | Unity build thành công. Báo cáo có cả ba prefab FX. Tệp chạy khởi tạo Direct3D 11, vật lý và đầu vào trong lần thử ẩn. ZIP gồm 200 tệp, qua kiểm tra CRC và có 11 scene. Chưa chơi trực tiếp trên bản Windows. |
 
-### 6.2. Vấn đề còn lại và hướng tinh chỉnh tiếp theo
-1. **Căn chỉnh tọa độ theo địa hình thực tế của `BuildWorld20`:** Hai hành lang phụ hiện đặt ở cao độ `L7GalleryBaseY = 4.65f` và `L8GalleryBaseY = 4.75f`. Nếu khi chạy thử thấy chạm trần hoặc giao với bệ sẵn có của `BuildWorld20`, cần tinh chỉnh lại các hằng số `L7GalleryOffsetX / L7GalleryBaseY` và `L8GalleryOffsetX / L8GalleryBaseY` ở đầu hai tệp nâng cấp.
-2. **Xác nhận tên biến máu của `DungeonEnemy`:** Bộ giám sát pha boss hiện đọc tỉ lệ máu qua Reflection (tìm `hp`, `health`, `currentHp`, `maxHp`, `maxHealth`) để đảm bảo không lỗi biên dịch. Nếu `DungeonEnemy` dùng tên trường khác khiến boss chưa tự kích hoạt Pha II/III khi tụt máu, cần cập nhật chính xác tên trường máu vào hàm `ReadHpRatioSafe`.
-3. **Đồng bộ tài nguyên Sprite & Prefab tùy biến:** Kiểm tra hiển thị của `DHazardIce`, `DHazardBlood` và các Prefab trong `Assets/Resources/Level07_08_FX/`; bổ sung thêm hiệu ứng hạt (Particle) và âm thanh (SFX) riêng khi chuyển pha boss để tăng độ hoàn thiện trước khi gửi Pull Request.
-4. **Kiểm thử hồi quy sau khi merge:** Đảm bảo không đẩy nhầm thư mục bản tách đã xóa 8 Scene lên GitHub; sau khi merge cần chạy lại ít nhất `MainMenu`, `Level01`, `Level07`, `Level08` và `Level09` để xác nhận không ảnh hưởng tiến trình 10 màn của cả nhóm.
+Bài thử Play Mode có 33 kiểm tra đạt, gồm kết quả kiểm tra khởi tạo 10 màn. Bài thử đặt nhân vật và hộp vào một số vị trí để kiểm tra tương tác. Chưa chơi thủ công trọn tuyến, đánh bại boss hoặc đánh giá độ khó nhảy đôi. Nhật ký batch có ngoại lệ khi UnityEditor.Search lập chỉ mục và lỗi kết nối dịch vụ đám mây Unity. Các lỗi này được tách khỏi kết quả gameplay.
+
+### Chạy lại trong Unity
+
+1. Chọn **Tools → Box Pusher Dungeon → Validate Level Preview**.
+2. Dừng Play Mode rồi chọn **Tools → Box Pusher Dungeon → Run All-Chamber Spawn Audit**. Công cụ tự vào Play Mode. Kiểm tra thông báo hoàn thành 10 màn trong Console.
+3. Mở Level07 và Level08, làm theo mục 3. Kiểm tra thêm việc leo lên từ sảnh, nhảy giữa bệ, phá hai tinh thể, chiến đấu và chuyển sang màn kế tiếp bằng điều khiển thật.

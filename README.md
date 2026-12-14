@@ -1,51 +1,89 @@
-# RC6 – Reference Edition
+# Box Pusher Adventure
 
-Current version: RC6, see docs/RC6_QA.md; run KIEM_TRA_RC6.bat. Previous text below is historical.
+<img src="Assets/Resources/Art/P20DBoxWood.png" width="44" alt="Hộp Gỗ">
+<img src="Assets/Resources/Art/P20DBoxStone.png" width="44" alt="Hộp Đá">
+<img src="Assets/Resources/Art/P20DBoxFlame.png" width="44" alt="Hộp Lửa">
+<img src="Assets/Resources/Art/P20DBoxFrost.png" width="44" alt="Hộp Băng">
+<img src="Assets/Resources/Art/P20DBoxStorm.png" width="44" alt="Hộp Sét">
+<img src="Assets/Resources/Art/P20DBoxWind.png" width="44" alt="Hộp Gió">
+<img src="Assets/Resources/Art/P20DBoxLight.png" width="44" alt="Hộp Ánh sáng">
+<img src="Assets/Resources/Art/P20DBoxShadow.png" width="44" alt="Hộp Bóng tối">
+<img src="Assets/Resources/Art/P20DBoxMagnet.png" width="44" alt="Hộp Từ tính">
 
-# Box Pusher Adventure v1.0 RC5 – Elemental Regalia (candidate)
-Unity 6000.6.2f1. Giải nén thư mục mới, đọc docs/RC5_QA.md. Chạy KIEM_TRA_RC5.bat để import/validate. BUILD_WINDOWS_RC5.bat chỉ build sau kiểm tra trên máy có Unity và Windows Build Support. Giữ nguyên gameplay, save và kỷ lục RC4. Không chạy lại generator lịch sử. Chưa nghiệm thu Unity.
+**RC6 · Game giải đố và hành động 2D · 10 màn · Windows x64**
 
-# Box Pusher Adventure – Elemental Chronicles v1.0 RC3 (source candidate)
-RC3: Asset cleanup, visual and audio polish. Unity 6000.6.2f1. Read `docs/RC3_QA.md` and `docs/RC3_ART_BIBLE.md`. New current test: `python tools/check_rc3.py`; RC2 gameplay model test `python tools/check_rc2.py`. Historical scripts and manifests below are preserved, not current acceptance gates. Some deliberately fail on archived files / changed hashes. Use original RC2 zip for full rollback. Open in new directory; preserve the old save. Run `KIEM_TRA_RC3.bat` after closing any editor on this project or use Tools > Box Pusher > RC3 > Validate Active Assets. No Unity compilation/Play Mode/Windows build performed here. Layout and RC2 controls/walkthrough unchanged.
+Đẩy hộp lên đúng ấn, xoay gương để dẫn sáng và hạ quái để mở cổng. Từ Cổng lãng quên đến trận chiến với Chúa Tể Hư Vô, bạn sẽ học cách dùng chín loại hộp, vượt các bệ di chuyển và tìm những căn phòng bí mật.
 
-# Box Pusher Adventure – Elemental Chronicles v1.0 RC2
-Bản sửa theo playtest RC1. Unity 6000.6.2f1. Đọc `docs/RC2_QA.md`, `docs/RC2_STATIC_QA.txt` và `HUONG_DAN_VUOT_10_AI.md`. Phím WASD giữ nguyên; Q cần đúng nguyên tố, tại trạm miễn phí chọn Z rồi Q. Dây leo W/S, cần gạt kích hoạt khi đứng cạnh trên mặt sàn. HUD hồi chiêu thu gọn trên cùng. Save giữ nguyên namespace, kỷ lục RC2 tách riêng. Chưa compile/Play Mode/build trên môi trường này. Phần dưới là lịch sử RC1 và cũ hơn.
+**[Tải game cho Windows x64 (ZIP, 92,5 MB)](https://github.com/QuanHak5/Nhom1_PTUDGame/releases/download/v1.0.1-rc.6/BoxPusherAdventure-RC6-Level07-08-Win64.zip)** · [Ghi chú phát hành](https://github.com/QuanHak5/Nhom1_PTUDGame/releases/tag/v1.0.1-rc.6) · [Hướng dẫn vượt 10 ải](HUONG_DAN_VUOT_10_AI.md)
 
-# Box Pusher Adventure – Elemental Chronicles v1.0 RC1
-Release Candidate source, **chưa nghiệm thu Unity**. Unity 6000.6.2f1. Đọc `docs/R1_QA.md`, `docs/R1_CONTROLS.md`, `docs/R1_STATIC_QA.txt`. Preset WASD gọn: C shop, V hồ sơ, X reset Box, Z trung tính; W leo, Space nhảy; chuột trái/phải/giữa chiến đấu và chuyển nguyên tố. Menu Trang phục & Di vật. Giữ namespace save và tên công ty/sản phẩm của v0.20; giữ layout 10 ải. Hướng dẫn hiện hành `HUONG_DAN_VUOT_10_AI.md`. Build Windows: chọn Windows x64 trong File > Build Profiles, Tools > Box Pusher > Build Windows x64. Chỉ thực hiện khi không có lỗi compile và đã playtest. Những nội dung phía dưới là lịch sử, không phải trạng thái của RC1.
+## Chơi ngay
 
-# Box Pusher Adventure v0.20.0 – World & Gameplay Revolution
+1. Tải bản thử nghiệm `v1.0.1-rc.6` ở trên. Nếu tải từ GitHub Releases, chọn tệp có đuôi `Win64.zip` trong **Assets**.
+2. Giải nén toàn bộ ZIP vào một thư mục. Giữ `BoxPusherAdventure_Data`, `UnityPlayer.dll` và các tệp đi kèm cạnh `BoxPusherAdventure.exe`.
+3. Mở **BoxPusherAdventure.exe**. Bạn có thể chơi mà không cần cài Unity.
 
-Development Preview, Unity 6000.6.2f1. Đọc `docs/V020_QA.md` và `docs/V020_STATIC_QA.txt`. Ải 1–3 giữ layout v0.16; ải 4–10 dùng 14 phòng authored mới. Cài đặt menu chọn 4 độ khó; các thử thách thời gian/chính xác dùng Tiêu chuẩn. Hướng dẫn mới: `HUONG_DAN_VUOT_10_AI.md`. Giữ save namespace, tách kỷ lục v0.20. Nội dung dưới đây là lịch sử các bản cũ, không dùng để suy ra trạng thái hiện tại.
+**Gợi ý màn đầu** — Hạ slime, leo dây lên kho rồi bấm vào cần gạt khi đứng gần. Trở xuống, giữ **E** và dùng **A/D** để đưa hộp Gỗ lên ấn. Khi cầu hiện ra, đi qua phòng tiếp theo.
 
-# Box Pusher Adventure v0.16.0 — Visual & Combat Revolution
+## Điều khiển mặc định
 
-Development Preview. Mở bằng Unity 6000.6.2f1. Đọc `docs/V016_QA.md`, `docs/V016_STATIC_QA.txt` và manifest. Nâng cấp hình ảnh và chuyển động runtime; chưa nghiệm thu Unity. Giữ layout, tiến trình và save của v0.15.0.
+| Phím hoặc chuột | Thao tác |
+| --- | --- |
+| **A / D** · **Space** · **Shift trái** | Di chuyển, nhảy và lướt khi đã mở kỹ năng |
+| **W / S** | Leo lên hoặc xuống dây. Nhấn **S** để xuống bệ một chiều |
+| **Giữ E + A / D** · **F** | Đẩy hoặc kéo hộp. Nhấn **F** để nhấc hoặc đặt hộp khi đủ điều kiện |
+| **1 / 2 / 3** · **Z** · **Q** | Chọn Lửa, Băng hoặc Sét. **Z** chọn trung tính. **Q** dùng phép hoặc nạp hộp |
+| **Chuột trái / phải** | Tương tác hoặc đánh thường / dùng tuyệt chiêu |
+| **Tab** · **G** | Đổi hoặc thả vũ khí |
+| **C** · **V** | Mở cửa hàng hoặc hồ sơ nhân vật |
+| **X** · **R** · **Esc** | Đặt lại hộp chưa neo, yêu cầu chơi lại màn hoặc tạm dừng |
 
-# Box Pusher Adventure v0.14.0 — RPG & Interface (Development Preview)
+Nếu **X** báo vướng, hãy di chuyển nhân vật hoặc hộp khác ra khỏi điểm xuất phát của hộp rồi thử lại. Các hộp đã neo vào ấn vẫn ở nguyên vị trí.
 
-Phase 5: ownership retained across G drops, five purchase confirmation types, rank perks, HUD special icons, five audio volumes, shared settings, one-generation save backup. Read `docs/PHASE5_RPG_QA.md` and `docs/PHASE5_STATIC_TESTS.txt`; Unity menu `Box Pusher > QA > Phase 5 - RPG and Save`. No Unity runtime verification. Phase 4 remains incomplete.
+## Chiến dịch và hướng dẫn từng màn
 
-## Previous version v0.13.3 — Campaign Foundations
+| Màn | Địa điểm | Cơ chế nổi bật | Hướng dẫn của nhóm |
+| --- | --- | --- | --- |
+| 01–02 | Cổng lãng quên · Tàn tích rêu phong | Hộp Gỗ, cầu, cần gạt, chìa khóa và lướt | [Hà](docs/level_upgrades/HA_LEVEL01_02.md) |
+| 03–04 | Hang pha lê · Ngục lửa | Cung, gương, trạm nạp và thang nâng | [Lâm](docs/level_upgrades/LAM_LEVEL03_04.md) |
+| 05–06 | Vực băng giá · Điện sấm sét | Sàn trượt, hộp Băng và bè Sét | [Thụ](docs/level_upgrades/THU_LEVEL05_06.md) |
+| 07–08 | Đền chìm · Hầm mộ đỏ | Gió và Băng, gương Ánh sáng, Huyết Ấn | [Tuấn Anh](docs/level_upgrades/TUANANH_LEVEL07_08.md) |
+| 09–10 | Vực ma thuật · Chúa Tể Hư Vô | Chuỗi cần gạt, phối hợp nguyên tố và boss cuối | [Kong](docs/level_upgrades/KONG_LEVEL09_10.md) |
 
-**Phase 4, increment A:** compact authored Level01 and Level02, a latched wooden bridge, lower moss tunnel, high key gallery, and five new guardian attack patterns with dedicated telegraphs. Read `docs/PHASE4_CAMPAIGN_QA.md`. Levels 04–10 keep their existing layouts; full campaign overhaul is pending. Level03 retains its Phase 3 authored slice.
+<details>
+<summary>Cách tìm hai rương phụ ở Level07 và Level08</summary>
 
-**Phase 3:** Level03 has a new authored three-tier layout, five Box, two free local charge stations, keyed/mirror lock, frost bridge, storm lift and shortcut. Read `docs/PHASE3_CRYSTAL_QA.md` for known limitations and acceptance steps. Open `Assets/Scenes/Level03.unity` to test the slice directly. Unity runtime not verified. The remaining README describes inherited v0.13.1 features.
+Ở cả hai màn, hãy dọn quái trong phòng đầu để rương hiện ra, rồi tìm dây leo dẫn lên hành lang phụ.
 
-Continue from v0.13.0. New layered hero, cape, anchors, material variants, rank tree and spell effects. See `docs/PHASE2_ACCEPTANCE_QA.md`, `docs/PHASE2_STATIC_TESTS.txt`, `docs/PHASE2_CHARACTER_PREVIEW.png`, `docs/PHASE2_SPELL_PREVIEW.png`. Editor menu: `Box Pusher > QA > Phase 2 - Assets Anchors Geometry`. All previous static gates retained; Unity import/compile and gameplay have not been verified.
+- **Level07 — Đền chìm.** Đặt hộp Gió lên ấn Gió. Để luồng khí đẩy hộp Băng đến ấn còn lại, vượt hai bệ di chuyển rồi đứng cạnh gương cho đến khi cổng mở. Rương thưởng **75 vàng**.
+- **Level08 — Hầm mộ đỏ.** Đưa hộp Ánh sáng lên bệ tụ sáng rồi đứng cạnh gương để chiếu tia vào tinh thể. Chạm Huyết Ấn **I → II → III** theo thứ tự. Ấn II nằm trên bệ cao. Rương thưởng **100 vàng**.
 
+</details>
 
-Derivative of the exact uploaded v0.12.3 Ascension source; not a reconstruction of the earlier missing historical v0.13.2. Open the project root in Unity 6000.6.2f1, Windows DX11 (`MO_GAME_DX11.bat`), scene `Assets/Scenes/MainMenu.unity`. Save namespace BPA.Dungeon.v012. retained. Existing 10 maps, 67 Boxes, scene IDs and puzzle supply paths preserved.
+## Mở dự án trong Unity
 
-- `docs/COMBAT_FIDELITY_QA.md`: new work, limitations, acceptance checklist.
-- `docs/COMBAT_FIDELITY_STATIC.txt`: executed static tests.
-- `docs/COMBAT_FIDELITY_SPRITES.png`: contact sheet of actual newly integrated PNG files, not a gameplay screenshot.
-- `docs/COMBAT_FIDELITY_ASSETS.csv`: 728 new PNG files, hashes and sizes.
-- `docs/COMBAT_FIDELITY_CHANGED_FILES.txt`: delta versus uploaded ZIP.
-- `tools/combat_fidelity_art.py`: reproducible source generator.
-- Editor menu `Box Pusher > QA > Combat Fidelity - Assets and Pool`: run after import (not executed here).
+1. Dùng **Unity 6000.6.2f1** theo [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt). Trong Unity Hub, thêm thư mục chứa `Assets`, `Packages` và `ProjectSettings`.
+2. Chờ Unity nhập tài nguyên và biên dịch. Mở [MainMenu.unity](Assets/Scenes/MainMenu.unity) rồi nhấn **Play** để chạy từ menu. Để thử riêng một màn, mở scene tương ứng trong [Assets/Scenes](Assets/Scenes).
+3. Nếu Scene View chỉ hiện lưới và một đối tượng gốc, chọn **Tools → Box Pusher Dungeon → Preview Level**. [DemoScene.Awake](Assets/Scripts/DemoScene.cs) gọi [DungeonFactory](Assets/Scripts/DungeonFactory.cs) để dựng bản đồ lúc chạy.
 
-New key 0 = neutral (rebindable). 1/2/3 select learned elements. Existing inputs remain unchanged. See historical guides for the existing campaign. No Unity installation in build environment; compile, runtime and Windows build are unverified. Back up local saves before testing.
+### Xem và chỉnh màn
 
-## v0.15.0 – Art, Sound & Challenge
-Bộ cảnh 10 biome, menu mới, 26 bản nhạc gốc và độ khó tăng dần. Xem `docs/V015_ART_AUDIO_QA.md`. Giữ 67 Box, 11 scene, save cũ. Unity runtime chưa nghiệm thu.
+- **Schematic Preview** hiển thị sơ đồ, vị trí và collider. **Visual Preview** hiển thị nền và sprite.
+- Chọn đối tượng có mũi tên vàng để chỉnh trục X. **Apply** lưu vào [LevelOverrides](Assets/Resources/LevelOverrides) của màn đang chọn. **Revert** hủy bản nháp. **Về mặc định** xóa giá trị đã lưu.
+- Xem [hướng dẫn Level Preview Editor](docs/LEVEL_PREVIEW_EDITOR.md) để biết đối tượng nào hỗ trợ chỉnh sửa và cách phối hợp giữa các thành viên.
+
+### Kiểm thử và build Windows
+
+| Mục đích | Cách thực hiện |
+| --- | --- |
+| Kiểm tra tài nguyên | Đóng project trong Unity rồi chạy [KIEM_TRA_RC6.bat](KIEM_TRA_RC6.bat). Xem `QA/RC6_Editor.log` |
+| Kiểm tra sơ đồ và đồ họa 10 màn | Mở một scene đã lưu. Chọn **Tools → Box Pusher Dungeon → Validate Level Preview** |
+| Kiểm tra khởi tạo 10 màn | Dừng Play Mode. Chọn **Tools → Box Pusher Dungeon → Run All-Chamber Spawn Audit**. Công cụ tự vào Play Mode và ghi kết quả trong Console |
+| Build Windows x64 | Chọn Windows x64 trong **File → Build Profiles**, rồi chọn **Tools → Box Pusher → Build Windows x64**. Hoặc đóng project và chạy [BUILD_WINDOWS_RC6.bat](BUILD_WINDOWS_RC6.bat) |
+
+Bản build nằm ở `Builds/Windows/BoxPusherAdventure.exe`. Nếu Unity được cài ở vị trí khác, truyền đường dẫn đầy đủ tới `Unity.exe` làm tham số đầu tiên cho tệp BAT.
+
+Bản `v1.0.1-rc.6` đã qua kiểm tra Preview và khởi tạo cả 10 màn. [Báo cáo Level07–08](docs/level_upgrades/TUANANH_LEVEL07_08.md) ghi lại 33 kiểm tra tự động, trong đó một số ca đặt sẵn vị trí hoặc máu boss. Nhóm vẫn cần chơi thử trọn tuyến để đánh giá độ khó và nhịp chiến đấu.
+
+### Vị trí mã nguồn Level07–08
+
+[DungeonFactory.Level78FX.cs](Assets/Scripts/DungeonFactory.Level78FX.cs) điều phối hiệu ứng cho hai màn và dựng phần mở rộng Level07. [DungeonFactory.Level08Upgrade.cs](Assets/Scripts/DungeonFactory.Level08Upgrade.cs) dựng phần mở rộng Level08. Ba prefab hiệu ứng nằm trong [Assets/Resources/Level07_08_FX](Assets/Resources/Level07_08_FX). Khi thay đổi prefab, giữ tệp `.meta` tương ứng để bảo toàn GUID.

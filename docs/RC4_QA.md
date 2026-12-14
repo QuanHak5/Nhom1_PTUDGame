@@ -15,7 +15,7 @@ Run `python tools/check_rc4.py <RC3 zip>` (Pillow required). See RC4_STATIC_TEST
 
 ## Test on Windows
 1. Extract into separate directory. Close other editors on project. Backup save, preserve RC3 ZIP.
-2. `KIEM_TRA_RC3.bat` still valid for active asset import (legacy tool name). Run `Tools > Box Pusher Dungeon > Run All-Chamber Spawn Audit` from editor; inspect Console. Then run full Play Mode.
+2. `KIEM_TRA_RC6.bat` runs the active asset import check in RC6. Run `Tools > Box Pusher Dungeon > Run All-Chamber Spawn Audit` from editor; inspect Console. Then run full Play Mode.
 3. Test all four outfits, menu, idle, run, dash, climb, carry/put, cast, death/victory, six weapons. Check hair/armor overlap and weapon grip.
 4. Level01: walking past lever must NOT trigger. Defeat mobs, stand by, click handle; seal opens. Level03: mirrors A twice/B three times from initial, station Z+Q. Levels05–10: inspect red absorber when present; solve standard path using walkthrough.
 5. Try wrong element on uncharged Flame box, correct element, station exception. Reset and fall test; verify sealed Box retained.

@@ -5,7 +5,7 @@
 
 # CHANGELOG — cập nhật v0.8
 
-Tài liệu hiện hành: `../README.md`, `../HUONG_DAN_VUOT_10_AI.md`, `QA_REPORT_V08.md`, `CONTROLS_V08.md`, `PUZZLE_DEPENDENCY_GRAPH.md`. Bản trước lưu ở `legacy_v07/CHANGELOG.md`.
+Xem [hướng dẫn hiện tại](../README.md) và [kho tài liệu các bản trước](https://github.com/QuanHak5/Nhom1_PTUDGame/tree/16fd52c4fca0295babbe37d7f026b1fa0e145a7a/docs).
 
 Thay đổi: khóa theo ID và điểm rơi an toàn; chuột + bàn phím, receiver vũ khí, 63 hộp thường, 5 hộp boss riêng; AI vùng, 7 nhóm quái; 5 boss biến thể; tài nguyên đồ họa/WAV procedural; menu HUD và save v08.
 
@@ -30,7 +30,7 @@ Không có Unity Editor/biên dịch C# trong môi trường tạo bản này, c
 
 
 ## v0.9 current update
-See QA_REPORT_V09.md, STATIC_VALIDATION_V09.txt and root instructions. v0.9 overrides v0.8 design where changed: end-of-map arenas (5/7/8/9/10), directional charge, grip sprites, layered backgrounds, optional reward branches, ambient, key rebind and VFX pool. Runtime/Profiler/Mixer setup not yet verified.
+See STATIC_VALIDATION_V09.txt. v0.9 overrides v0.8 design where changed: end-of-map arenas (5/7/8/9/10), directional charge, grip sprites, layered backgrounds, optional reward branches, ambient, key rebind and VFX pool. Runtime/Profiler/Mixer setup not yet verified.
 
 
 # v0.9.1 — Hotfix CS0136
@@ -44,10 +44,10 @@ Kiểm tra: đối chiếu source và ZIP; chưa biên dịch bằng Unity. Mở
 - P0: cấu hình DX11 + launcher, bỏ rương và mua skill khỏi tiến trình, mở skill miễn phí, hồi sức checkpoint. Lưu prefix riêng.
 - 67 hộp thường, phụ thuộc ấn trước mở hộp/nạp năng lượng/sinh chìa, bệ thưởng hai tầng, tinh thể tự nhặt, một số hộp ở kệ cao. Không còn vách ngăn từng cell bắt buộc; giữ gate chính và boss cuối.
 - Gợi ý mờ ải 1–3, ải 4+ tự khám phá; HUD thanh tiến độ. 83 PNG mới (10 bộ nền, mid, tile, edge, column; hero texture/VFX/icons), 10 ambient loop, đòn boss theo nguyên tố, debounce đổi nhạc.
-- Kiểm tra tĩnh và bổ sung hồi quy Unity audit; chưa chạy Unity. Xem QA_REPORT_V010.md.
+- Kiểm tra tĩnh và bổ sung hồi quy Unity audit; chưa chạy Unity.
 
 ## v0.11 – Thức tỉnh nguyên tố (Alpha)
 - Hero ImageGen atlas, frame sprite tích hợp và charge pose; icon/held/grip, Box, chest và foe/boss art cập nhật.
 - 20 layout tầng cao khai báo riêng, 15 hầm nông, 16 ban công seal, cell rộng hơn. Giữ 67 + 5 Box và các phụ thuộc v0.10.
 - Nền, gạch, vòm, cờ, khung UI, VFX halo, ba SFX, camera/parallax; save v011 và launcher DX11.
-- Static checks PASS. Unity runtime/compile/build/FPS chưa chạy. Xem QA_REPORT_V011.md.
+- Static checks PASS. Unity runtime/compile/build/FPS chưa chạy.

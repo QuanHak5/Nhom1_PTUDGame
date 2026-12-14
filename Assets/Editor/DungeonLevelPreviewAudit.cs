@@ -29,7 +29,7 @@ namespace BoxPusher.Editor
                 Require(data.Items.Count(item => item.Layer == PreviewLayer.Player) == 1, name + " player spawn");
                 Require(data.Items.Count(item => item.Layer == PreviewLayer.Crate) ==
                     DungeonDesign.First[level].Length + DungeonDesign.Second[level].Length +
-                    (level < 2 ? 1 : 0) + (DungeonDesign.HasBoss(level, 1) ? 1 : 0), name + " crates");
+                    (level < 2 ? 1 : 0) + (DungeonDesign.HasBoss(level, 1) ? 1 : 0) + (level == 6 ? 2 : level == 7 ? 1 : 0), name + " crates");
                 Require(Has(data, PreviewLayer.Terrain) && Has(data, PreviewLayer.Switch)
                     && Has(data, PreviewLayer.Gate) && Has(data, PreviewLayer.Enemy)
                     && Has(data, PreviewLayer.Route) && Has(data, PreviewLayer.Reward), name + " required layers");

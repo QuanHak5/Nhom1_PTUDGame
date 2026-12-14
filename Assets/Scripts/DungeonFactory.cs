@@ -27,6 +27,7 @@ namespace BoxPusher
             if(level==1){BuildMossRuins(cam);return;}
             if(level==2){BuildCrystalDungeon(cam);return;}
             BuildWorld20(cam);
+            if (level == 6 || level == 7) BuildLevel78FX(cam);
         }
         private void BuildLegacyWorld(Camera cam)
         {
